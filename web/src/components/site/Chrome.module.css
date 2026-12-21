@@ -1,0 +1,131 @@
+.logo {
+  position: fixed;
+  z-index: 30;
+  left: 48px;
+  top: 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ece8de;
+  color: #0b0f0d;
+  display: grid;
+  place-items: center;
+  --accent: #b08f3e;
+  --muted: #0b0f0d;
+}
+
+.dock {
+  position: fixed;
+  z-index: 30;
+  right: 48px;
+  top: 48px;
+  display: grid;
+  gap: 14px;
+  justify-items: end;
+}
+
+.round {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ece8de;
+  display: grid;
+  place-items: center;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.round:hover {
+  transform: scale(0.92);
+}
+
+.dots {
+  display: grid;
+  grid-template-columns: 6px 6px;
+  gap: 4px;
+  transition: gap var(--t-med) var(--ease), transform var(--t-med) var(--ease);
+}
+
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0b0f0d;
+}
+
+.round:hover .dots,
+.dots[data-open="true"] {
+  gap: 0;
+  transform: rotate(45deg);
+}
+
+.prefsWrap {
+  --line-strong: rgba(236, 232, 222, 0.24);
+  --panel: #141a17;
+  --line: rgba(236, 232, 222, 0.12);
+  --btn-bg: #ece8de;
+  --btn-fg: #0b0f0d;
+  --glass: rgba(236, 232, 222, 0.06);
+}
+
+/* menu */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  background: rgba(11, 15, 13, 0.86);
+  backdrop-filter: blur(24px);
+  display: grid;
+  align-items: center;
+  padding: 0 var(--gutter);
+  animation: menuIn 300ms var(--ease);
+}
+@keyframes menuIn {
+  from {
+    opacity: 0;
+  }
+}
+.menu nav {
+  display: grid;
+  gap: 4px;
+}
+.menu a {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  font-size: clamp(44px, 7vw, 104px);
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+  color: var(--fg);
+  animation: rise 500ms var(--ease) both;
+}
+.menu a:hover {
+  color: #dcc48a;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.menu .mono {
+  font-size: 12px;
+}
+@media (max-width: 800px) {
+  .logo {
+    left: 16px;
+    top: 16px;
+  }
+  .dock {
+    right: 16px;
+    top: 16px;
+  }
+}

@@ -1,0 +1,577 @@
+{
+  "meta": {
+    "title": "Duvenmar — an AI agent with a price on every step",
+    "description": "Duvenmar runs research tasks for you and shows what each step cost. Every charge is committed on Robinhood Chain every hour, so you can check it yourself."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "nav": {
+    "product": "Product",
+    "proof": "Proof",
+    "analytics": "Analytics",
+    "docs": "Docs",
+    "roadmap": "Roadmap",
+    "openApp": "Open app"
+  },
+  "prefs": {
+    "language": "Language",
+    "theme": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "system": "System",
+    "time": "Time",
+    "utc": "UTC",
+    "local": "Local"
+  },
+  "hero": {
+    "titleA": "Every price,",
+    "titleB": "plumb.",
+    "lede": "An AI agent that shows what each step costs, and commits every charge on chain, hourly. Check it yourself.",
+    "ctaPrimary": "Run a task",
+    "ctaSecondary": "See the proof",
+    "block": "Block",
+    "root": "Last root",
+    "status": "Verified",
+    "slot": "Hour slot",
+    "pending": "Awaiting first settle",
+    "kicker": "AI agent · Robinhood Chain"
+  },
+  "footer": {
+    "tagline": "Held true.",
+    "product": "Product",
+    "resources": "Resources",
+    "legal": "Legal",
+    "brand": "Brand",
+    "status": "Status",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "security": "Security",
+    "seed": "We never ask for your seed phrase.",
+    "chain": "Robinhood Chain · 4663"
+  },
+  "sig": {
+    "brandTag": "DUVENMAR®",
+    "tr1": "AN AI AGENT WITH",
+    "tr2": "A PRICE ON EVERY STEP",
+    "topWord": "measure",
+    "cta": "RUN A TASK",
+    "lead": "Every price",
+    "words": [
+      "plumb.",
+      "checked.",
+      "settled.",
+      "on chain."
+    ],
+    "watch": "WATCH LOT",
+    "slot": "SLOT",
+    "menu": "Menu",
+    "prefs": "Preferences"
+  },
+  "land": {
+    "run": {
+      "no": "01",
+      "kicker": "A task, measured",
+      "title": "Watch the meter run.",
+      "body": "Every step the agent takes has a price. You see it as it happens, next to what the provider charged. When your cap is reached, the agent stops and asks.",
+      "task": "Summarize the three most traded Pons tokens on Robinhood Chain today.",
+      "tier": "Balanced",
+      "cap": "Cap $0.25",
+      "cols": [
+        "Step",
+        "Tool",
+        "Tokens",
+        "Provider",
+        "You pay"
+      ],
+      "steps": [
+        [
+          "Plan the task",
+          "Model",
+          "1,240"
+        ],
+        [
+          "Read token data",
+          "Chain",
+          "—"
+        ],
+        [
+          "Search the web",
+          "Search",
+          "—"
+        ],
+        [
+          "Read 2 sources",
+          "Model",
+          "6,930"
+        ],
+        [
+          "Write the answer",
+          "Model",
+          "3,410"
+        ]
+      ],
+      "total": "Total",
+      "note": "Example run. Prices are illustrative; live runs show real provider charges plus an 8% margin."
+    },
+    "how": {
+      "no": "02",
+      "kicker": "How it works",
+      "title": "Three moves. All of them checkable.",
+      "steps": [
+        [
+          "Deposit USDG",
+          "Fund the Vault on Robinhood Chain. What you don't spend stays yours, and you can withdraw it even if our servers go dark."
+        ],
+        [
+          "Run a task",
+          "Pick a tier, set a cap, describe the work. Each step shows its tokens, the provider's price and yours."
+        ],
+        [
+          "Check the hour",
+          "Every hour, the charges are committed on chain as a Merkle root with a running total. Match your records against it in one click."
+        ]
+      ]
+    },
+    "feed": {
+      "no": "03",
+      "kicker": "24/7 ledger",
+      "title": "The ledger never sleeps.",
+      "body": "Each hour closes as one slot on chain. Empty hours are skipped; every root points to the one before.",
+      "cols": [
+        "Slot (UTC)",
+        "Steps",
+        "Charged",
+        "Root",
+        "Status"
+      ],
+      "open": "Open",
+      "pending": "Pre-launch",
+      "now": "Current block"
+    },
+    "tiers": {
+      "no": "04",
+      "kicker": "Tiers",
+      "title": "Pick the depth. We pick the models.",
+      "items": [
+        [
+          "Fast",
+          "Quick lookups and short answers. Lowest cost per step.",
+          "Small, fast models"
+        ],
+        [
+          "Balanced",
+          "Research with sources. The default for most work.",
+          "Mid-size models + web"
+        ],
+        [
+          "Deep",
+          "Long reads, many sources, careful synthesis.",
+          "Frontier models, more steps"
+        ]
+      ],
+      "overnight": [
+        "Overnight",
+        "Deep work batched while you sleep. Up to 50% cheaper on model cost, done within 24 hours."
+      ],
+      "soon": "Coming"
+    },
+    "diff": {
+      "no": "05",
+      "kicker": "Why it holds",
+      "title": "Built so you don't have to trust us.",
+      "items": [
+        [
+          "Committed hourly",
+          "Every charge is part of an hourly root in the Vault contract: root, total and the previous root."
+        ],
+        [
+          "Yours to withdraw",
+          "Unspent balance can be withdrawn on chain after a 3-hour delay, with or without our servers."
+        ],
+        [
+          "No proxy, no upgrade",
+          "The contracts cannot be swapped out from under you. Limits are written in code."
+        ],
+        [
+          "Honest edges",
+          "USDG can be frozen by its issuer. Prompts pass through our servers and model providers. We say so."
+        ]
+      ]
+    },
+    "token": {
+      "no": "06",
+      "kicker": "After launch",
+      "title": "CREDIT is usage. Not yield.",
+      "body": "Creator fees flow three ways. CREDIT is backed one-to-one by USDG and can only be spent on tasks or sold on the Desk. There is no APR.",
+      "split": [
+        [
+          "30%",
+          "Burn"
+        ],
+        [
+          "40%",
+          "CREDIT"
+        ],
+        [
+          "30%",
+          "Team"
+        ]
+      ],
+      "desk": "Desk price",
+      "deskVal": "0.80 USDG"
+    },
+    "road": {
+      "no": "07",
+      "kicker": "Roadmap",
+      "title": "What ships, in order.",
+      "items": [
+        [
+          "Now",
+          "Vault, Duven Agent with three tools, Records, Balance, public proof."
+        ],
+        [
+          "Launch",
+          "Fee splitter, burn, staking for CREDIT, the Desk."
+        ],
+        [
+          "Next",
+          "Overnight mode, scheduled tasks, API and MCP access."
+        ],
+        [
+          "Later",
+          "x402 payments, ERC-8004 agent identity."
+        ]
+      ]
+    },
+    "faq": {
+      "no": "08",
+      "kicker": "Questions and limits",
+      "title": "Read this before you deposit.",
+      "items": [
+        [
+          "Is this private AI?",
+          "No. Prompts and files pass through Duvenmar and the model and search providers."
+        ],
+        [
+          "Can the agent be wrong?",
+          "Yes. Answers can be wrong and are never investment advice. Coin answers contain facts, risk flags and sources only."
+        ],
+        [
+          "What is public on chain?",
+          "Hourly roots and per-wallet charges per hour. Anyone can see how much a wallet spent in a given hour."
+        ],
+        [
+          "What if the keeper fails?",
+          "The keeper is trusted within hard caps written in the contract. The maximum loss is shown on the proof page."
+        ],
+        [
+          "Is the contract audited?",
+          "Not externally. It went through two independent review rounds and a security audit, all published."
+        ]
+      ]
+    },
+    "footer": {
+      "big": "Held true.",
+      "clocks": [
+        "UTC",
+        "New York",
+        "Seoul",
+        "Tokyo"
+      ]
+    }
+  },
+  "pg": {
+    "proof": {
+      "kicker": "Proof",
+      "title": "Check it yourself.",
+      "lede": "Everything that protects your balance is written in the contract and visible on chain. This page lists it, with live reads from Robinhood Chain.",
+      "contracts": "Contracts",
+      "vault": "DuvenVault",
+      "atLaunch": "Deploys at launch",
+      "usdg": "USDG (deposit token)",
+      "chain": "Chain",
+      "limits": "Limits written in code",
+      "capAcc": "Max charge per wallet per hour",
+      "capHour": "Max charge for everyone per hour",
+      "lag": "How late an hour can still be settled",
+      "delay": "Withdraw delay",
+      "slot": "Slot length",
+      "upgrade": "Proxy / upgrade",
+      "none": "None",
+      "renounce": "Ownership renounce",
+      "disabled": "Disabled",
+      "loss": "Maximum loss",
+      "lossBody": "If the keeper key were stolen and you react at once, the most it can charge is six hourly slots: 120 USDG for one wallet, 600 USDG across everyone. Charged funds go to the treasury, not to the attacker, and can be returned on chain.",
+      "verify": "Verify a record",
+      "verifyBody": "Paste a record you exported from the app. Your browser rebuilds the hourly Merkle root and compares it with the root stored in the Vault. No server involved.",
+      "slotLabel": "Slot (UTC hour)",
+      "recordLabel": "Record JSON",
+      "verifyBtn": "Verify",
+      "verifyOff": "Available once the Vault is live.",
+      "reviews": "Reviews",
+      "reviewsBody": "Two independent review rounds and a focused security audit. No external audit yet; we say so everywhere.",
+      "live": "Live from chain",
+      "block": "Current block",
+      "supply": "USDG total supply",
+      "gas": "Gas price"
+    },
+    "analytics": {
+      "kicker": "Analytics",
+      "title": "The numbers, as they are.",
+      "lede": "Usage numbers start at launch and come straight from settled hours on chain. Network numbers below are live now.",
+      "usage": "Usage",
+      "tasks": "Tasks run",
+      "steps": "Steps charged",
+      "charged": "USDG charged",
+      "wallets": "Paying wallets",
+      "roots": "Hourly roots",
+      "atLaunch": "Starts at launch",
+      "network": "Network, live",
+      "block": "Block",
+      "gas": "Gas price",
+      "supply": "USDG supply",
+      "slot": "Current slot closes in",
+      "method": "How we count",
+      "methodBody": "Every figure on this page is recomputed from public settle events in the Vault. The JSON behind it will be served at /api/analytics with the exact formula next to each number."
+    },
+    "status": {
+      "kicker": "Status",
+      "title": "Every part, right now.",
+      "lede": "Live checks of each piece Duvenmar runs on. Parts that have not launched say so.",
+      "web": "Website",
+      "rpc": "Robinhood Chain RPC",
+      "gateway": "Agent gateway",
+      "indexer": "Chain indexer",
+      "keeper": "Hourly keeper",
+      "ok": "Operational",
+      "down": "Unreachable",
+      "notYet": "Not launched",
+      "latency": "latency",
+      "incidents": "Incidents",
+      "noIncidents": "No incidents recorded."
+    },
+    "roadmap": {
+      "kicker": "Roadmap",
+      "title": "What ships, and when it did.",
+      "lede": "Phases in order, then a changelog of what actually landed. Dates are UTC.",
+      "changelog": "Changelog"
+    },
+    "docs": {
+      "kicker": "Docs",
+      "title": "How Duvenmar works.",
+      "lede": "Using the agent, reading your costs, and checking the chain. Technical docs are in English."
+    },
+    "brand": {
+      "kicker": "Brand",
+      "title": "Lot, and the rules.",
+      "lede": "Logo, colours, type and the mascot. Download what you need; keep the rules."
+    },
+    "security": {
+      "kicker": "Security",
+      "title": "What protects you, and what doesn't.",
+      "lede": "Contract facts, review history and how to report a problem."
+    },
+    "terms": {
+      "kicker": "Legal",
+      "title": "Terms of use.",
+      "lede": "Draft. Final terms are published before launch."
+    },
+    "privacy": {
+      "kicker": "Legal",
+      "title": "Privacy.",
+      "lede": "What we keep, what is public on chain, and what we never ask for."
+    },
+    "links": {
+      "kicker": "Links",
+      "title": "Official links only.",
+      "lede": "If it is not listed here, it is not us."
+    },
+    "nf": {
+      "title": "Off plumb.",
+      "lede": "This page does not exist. Lot is still swinging.",
+      "home": "Back home"
+    }
+  },
+  "app": {
+    "nav": {
+      "agent": "Agent",
+      "balance": "Balance",
+      "records": "Records",
+      "credits": "Credits",
+      "settings": "Settings",
+      "site": "Back to site"
+    },
+    "preLaunch": "Preview · the Vault and the agent open at launch",
+    "w": {
+      "connect": "Connect wallet",
+      "connecting": "Connecting…",
+      "choose": "Choose a wallet",
+      "none": "No browser wallet found.",
+      "noneHint": "Install a wallet that supports Robinhood Chain, then reload this page.",
+      "rejected": "You closed the request in your wallet.",
+      "failed": "The wallet did not respond. Try again.",
+      "disconnect": "Disconnect",
+      "copy": "Copy address",
+      "copied": "Copied",
+      "explorer": "View on explorer",
+      "wrong": "Your wallet is on another network.",
+      "switch": "Switch to Robinhood Chain",
+      "siwe": "Signing in only proves you own this wallet. No funds move.",
+      "signIn": "Sign in",
+      "signInLater": "Sign-in opens with the agent at launch.",
+      "rpcDown": "Network trouble. Balances may be out of date.",
+      "neverSeed": "We never ask for your seed phrase.",
+      "signFailed": "Sign-in failed. Try again."
+    },
+    "agent": {
+      "title": "Agent",
+      "placeholder": "What should Duven find out?",
+      "examples": [
+        "Summarise how hourly settlement works",
+        "Is this contract verified, and who owns it?",
+        "Compare two Pons tokens by liquidity and holders"
+      ],
+      "tier": "Tier",
+      "tiers": [
+        "Fast",
+        "Balanced",
+        "Deep"
+      ],
+      "cap": "Cost cap",
+      "tools": "Tools",
+      "toolNames": [
+        "Chain",
+        "Web",
+        "File"
+      ],
+      "run": "Run task",
+      "runOff": "The agent opens at launch.",
+      "example": "Play an example run",
+      "exampleTag": "Example · not a live run",
+      "stop": "Stop",
+      "plan": "Plan",
+      "steps": "Steps",
+      "answer": "Answer",
+      "sources": "Sources",
+      "cost": "Cost, live",
+      "provider": "Provider",
+      "youPay": "You pay",
+      "total": "Total",
+      "tokens": "tokens",
+      "history": "History",
+      "historyEmpty": "Your tasks appear here, each with its cost and a link to its hourly proof.",
+      "capLeft": "left of cap",
+      "shortcut": "Press / to write",
+      "running": "Running",
+      "done": "Done",
+      "stopped": "Stopped",
+      "failed": "Failed",
+      "paused_cap": "Paused at your cost cap. Raise it to continue.",
+      "paused_balance": "Paused: your balance cannot cover the next step.",
+      "raise": "Raise cap and continue",
+      "freeUsed": "Your free try for today is used. Connect a wallet to continue.",
+      "signInToRun": "Sign in with your wallet to run tasks.",
+      "offline": "The agent is offline right now.",
+      "you": "You",
+      "freeTry": "Free try: one Fast task per day, no web search.",
+      "free": "free"
+    },
+    "bal": {
+      "title": "Balance",
+      "vault": "Vault balance",
+      "spendable": "Spendable",
+      "atLaunch": "Opens at launch",
+      "wallet": "In your wallet",
+      "deposit": "Deposit",
+      "withdraw": "Withdraw",
+      "amount": "Amount",
+      "max": "Max",
+      "pay": "Pay with",
+      "over": "More than your wallet holds.",
+      "gasLeft": "Max keeps a little ETH for gas.",
+      "depositBtn": "Deposit to Vault",
+      "withdrawSteps": [
+        "Request an amount",
+        "Wait 3 hours",
+        "Withdraw on chain"
+      ],
+      "withdrawBody": "The 3-hour delay lets charges for work you already ran settle. After it, you can withdraw even if our servers are offline.",
+      "requestBtn": "Request withdrawal",
+      "addUsdg": "Add USDG to wallet",
+      "connectFirst": "Connect a wallet to see your balances.",
+      "lossNote": "Only what you deposit can be charged, and only for work you run. The rest stays withdrawable.",
+      "testBalance": "Test balance (dev)",
+      "unsettled": "Used, not yet settled",
+      "held": "Held for running steps"
+    },
+    "rec": {
+      "title": "Records",
+      "cols": [
+        "Time",
+        "Task",
+        "Tier / tool",
+        "Tokens",
+        "Provider",
+        "Paid",
+        "Proof"
+      ],
+      "empty": "No records yet. Every step you run lands here and is committed on chain within the hour.",
+      "export": "Export JSON",
+      "exportCsv": "Export CSV",
+      "verify": "How to verify",
+      "usage": "Usage by hour",
+      "roots": "Your hourly roots",
+      "proof": "Proof",
+      "open": "Open hour",
+      "closed": "Committed",
+      "settled": "Settled",
+      "leaf": "Leaf",
+      "root": "Root",
+      "path": "Path",
+      "close": "Close"
+    },
+    "cr": {
+      "title": "Credits",
+      "locked": "Opens after the token launches",
+      "body": "Stake to receive CREDIT, which streams in over each hour. CREDIT can only be spent on the agent or sold on the Desk at one fixed price. It is usage, not a yield.",
+      "points": [
+        "Backed 1:1 by USDG in the contract",
+        "Spend it on tasks, or list it on the Desk",
+        "No lock, no APR"
+      ]
+    },
+    "set": {
+      "title": "Settings",
+      "defaults": "Task defaults",
+      "defCap": "Default cost cap",
+      "defTier": "Default tier",
+      "saved": "Saved on this device",
+      "display": "Display",
+      "session": "Session",
+      "shortcuts": "Keyboard shortcuts",
+      "keys": [
+        [
+          "1–5",
+          "Go to a section"
+        ],
+        [
+          "/",
+          "Write a task"
+        ],
+        [
+          "?",
+          "Show shortcuts"
+        ],
+        [
+          "Esc",
+          "Close a dialog"
+        ]
+      ]
+    },
+    "live": "Live",
+    "testMode": "Test mode · mock models, no real charges"
+  }
+}

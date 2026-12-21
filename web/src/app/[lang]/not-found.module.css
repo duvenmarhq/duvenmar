@@ -1,0 +1,65 @@
+.wrap {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+  padding: 40px var(--gutter);
+  background: radial-gradient(70% 60% at 50% 30%, #12302b, #0b0f0d 70%);
+  color: #ece8de;
+}
+.swing {
+  display: grid;
+  justify-items: center;
+  transform-origin: 50% 0;
+  animation: swing 2.8s ease-in-out infinite alternate;
+  margin-bottom: 12px;
+}
+.thread {
+  width: 1px;
+  height: 80px;
+  background: #8c928c;
+}
+.swing img {
+  width: 200px;
+  margin-top: -36px;
+  mask-image: radial-gradient(closest-side, #000 62%, transparent);
+}
+@keyframes swing {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+.h1 {
+  font-size: clamp(64px, 10vw, 160px);
+  font-weight: 300;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+}
+.lede {
+  color: rgba(236, 232, 222, 0.72);
+  font-size: 18px;
+}
+.btn {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #ece8de;
+  color: #0b0f0d;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .swing {
+    animation: none;
+  }
+}

@@ -1,0 +1,32 @@
+# Only the product code is public. Research, brand working files and internal notes stay local.
+/riset/
+/marketing/
+/brand/
+/*.md
+!/README.md
+!/SECURITY.md
+/.claude/
+
+# Secrets and local state
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+**/data/
+*.db
+*.db-*
+
+# Build output and deps
+node_modules/
+.next/
+out/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+/.deploy-host
+/.impeccable/

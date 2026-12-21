@@ -1,0 +1,227 @@
+/* Duvenmar design tokens — world "True" (measuring room). */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0f0d;
+  --panel: #141a17;
+  --panel-2: #1a211d;
+  --fg: #ece8de;
+  --fg-2: rgba(236, 232, 222, 0.72);
+  --muted: #8c928c; /* 6.1:1 on bg */
+  --line: rgba(236, 232, 222, 0.12);
+  --line-strong: rgba(236, 232, 222, 0.22);
+  --accent: #dcc48a; /* brass — one per screen */
+  --ok: #5fcb8e;
+  --warn: #e0b45f;
+  --err: #e0705f;
+  --btn-bg: #ece8de;
+  --btn-fg: #0b0f0d;
+  --glass: rgba(236, 232, 222, 0.05);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ece8de;
+  --panel: #f5f2ea;
+  --panel-2: #e4dfd2;
+  --fg: #0b0f0d;
+  --fg-2: rgba(11, 15, 13, 0.74);
+  --muted: #5a605a; /* 5.3:1 on bg */
+  --line: rgba(11, 15, 13, 0.12);
+  --line-strong: rgba(11, 15, 13, 0.24);
+  --accent: #735e26; /* darkened brass, 4.8:1 */
+  --ok: #1e7346;
+  --warn: #8a5a12;
+  --err: #a8382c;
+  --btn-bg: #0b0f0d;
+  --btn-fg: #ece8de;
+  --glass: rgba(11, 15, 13, 0.04);
+}
+
+:root {
+  --font-sans: var(--f-zalando), var(--f-cjk, ui-sans-serif), system-ui, sans-serif;
+  --font-mono: var(--f-reddit-mono), ui-monospace, "SFMono-Regular", monospace;
+  --ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --t-fast: 150ms;
+  --t-med: 300ms;
+  --t-slow: 500ms;
+  --gutter: clamp(16px, 8.3vw, 160px);
+  --maxw: 1920px;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--t-med) var(--ease), color var(--t-med) var(--ease);
+}
+
+:lang(zh),
+:lang(ja),
+:lang(ko) {
+  line-break: strict;
+}
+/* Korean uses spaces between words; Japanese/Chinese do not. */
+:lang(ko) {
+  word-break: keep-all;
+}
+:lang(ja) {
+  word-break: normal;
+  word-break: auto-phrase;
+}
+:lang(zh) {
+  word-break: normal;
+}
+
+:lang(zh) h1,
+:lang(ja) h1,
+:lang(ko) h1 {
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 16px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border-radius: 999px;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.page-fog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  z-index: -1;
+  background: radial-gradient(80% 70% at 40% 30%, #12302b, #0b0f0d 70%);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ui-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.ui-badge[data-s="ok"]::before {
+  background: var(--ok);
+  box-shadow: 0 0 0 4px rgba(95, 203, 142, 0.15);
+}
+.ui-badge[data-s="warn"]::before {
+  background: var(--warn);
+}
+.ui-badge[data-s="err"]::before {
+  background: var(--err);
+}

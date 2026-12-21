@@ -1,0 +1,121 @@
+import { Shell } from "@/components/page/Shell";
+import { loadPage, pageMeta } from "@/lib/page";
+import u from "@/components/page/ui.module.css";
+import d from "./docs.module.css";
+
+export const generateMetadata = ({ params }: PageProps<"/[lang]/docs">) => pageMeta(params, "docs", "/docs");
+
+const SECTIONS = [
+  ["quickstart", "Quickstart"],
+  ["tiers", "Tiers and models"],
+  ["costs", "Costs and the cap"],
+  ["balance", "Balance and withdrawals"],
+  ["records", "Records and proof"],
+  ["contracts", "The Vault contract"],
+  ["limits", "Limits and honesty"],
+] as const;
+
+export default async function Docs({ params }: PageProps<"/[lang]/docs">) {
+  const { lang, t } = await loadPage(params);
+  const p = t.pg.docs;
+  return (
+    <Shell lang={lang} t={t} tone="ink" no="D" kicker={p.kicker} title={p.title} lede={p.lede}>
+      <div className={d.layout}>
+        <nav className={d.nav} aria-label="Docs">
+          <p className="mono">On this page</p>
+          {SECTIONS.map(([id, label], i) => (
+            <a key={id} href={`#${id}`}>
+              <span className="num">{String(i + 1).padStart(2, "0")}</span>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <article className={`${u.prose} ${d.article}`} lang="en">
+          <section id="quickstart">
+            <h2>Quickstart</h2>
+            <ol>
+              <li>Connect a wallet on Robinhood Chain (4663) and sign in. Your account is your wallet; there is no email and no card.</li>
+              <li>Deposit USDG into the Vault, or pay with ETH and let the app swap it first.</li>
+              <li>Write a task, pick a tier, set a cost cap (default $0.25) and run it.</li>
+              <li>Watch each step: the tool or tier used, tokens, the provider&apos;s price and the price you pay.</li>
+            </ol>
+            <p>
+              No wallet yet? One small task per day is free on the Fast tier, without web search.
+            </p>
+          </section>
+
+          <section id="tiers">
+            <h2>Tiers and models</h2>
+            <p>
+              You choose depth, not a model. <strong>Fast</strong> uses small, quick models. <strong>Balanced</strong> adds mid-size models and web
+              search. <strong>Deep</strong> uses frontier models and more steps. Overnight (Deep only) batches sub-questions while you sleep for up
+              to 50% lower model cost and finishes within 24 hours.
+            </p>
+            <p>The exact model list per tier is published here at launch and changes only with a changelog entry.</p>
+            <p>The agent has three tools: Robinhood Chain data (indexed Pons tokens and any contract&apos;s status), the web (paid search plus an isolated page reader), and your files (PDF, MD, CSV or pasted text, up to 10 MB, deleted after 7 days).</p>
+          </section>
+
+          <section id="costs">
+            <h2>Costs and the cap</h2>
+            <p>
+              Each step costs what the provider charged (<code>usage.cost</code>, as reported upstream) plus an <strong>8% margin</strong>. Chain reads
+              are free. Before a step runs, its maximum cost is held from your balance; after it finishes, the real cost is charged and the rest is
+              released.
+            </p>
+            <p>When the next step would cross your cap, the agent stops and asks before spending more.</p>
+            <pre className={u.pre}>{`paid = provider_cost × 1.08
+step 04 · model · 6,930 tokens
+provider  $0.0061
+you pay   $0.0066`}</pre>
+          </section>
+
+          <section id="balance">
+            <h2>Balance and withdrawals</h2>
+            <p>
+              Your USDG sits in the Vault contract, not with us. To withdraw, request an amount; after a <strong>3-hour delay</strong> you can withdraw
+              it on chain, even if our servers are offline. During the delay, charges for work you already ran can still settle.
+            </p>
+            <p>The app shows a countdown, and the request survives a page reload.</p>
+          </section>
+
+          <section id="records">
+            <h2>Records and proof</h2>
+            <p>
+              Every step becomes a record: id, task, tier or tool, tokens, provider price, price paid, time and the previous record&apos;s hash. Every hour
+              with usage, the keeper commits one Merkle root of that hour&apos;s records, the hour&apos;s total and the previous root to the Vault. Empty
+              hours are skipped.
+            </p>
+            <p>To check a record, export it from the app and paste it on the proof page. Your browser rebuilds the root and compares it with the chain. You can also run the standalone script that ships with every export.</p>
+            <pre className={u.pre}>{`leaf  = keccak256(record)
+root  = merkle(leaves of slot)
+check = root == Vault.slots(slot).root`}</pre>
+          </section>
+
+          <section id="contracts">
+            <h2>The Vault contract</h2>
+            <p>Solidity 0.8.28, no proxy, no upgrade path. Ownership cannot be renounced, so the keeper can always be rotated.</p>
+            <pre className={u.pre}>{`deposit(amount)              add USDG to your balance
+requestWithdraw(amount)      start the 3-hour delay
+withdraw()                   take it out after the delay
+cancelWithdraw()             cancel a pending request
+spendableOf(account)         balance minus matured requests
+settle(slot, root, …)        keeper only, capped per hour
+sweep()                      move settled fees to treasury`}</pre>
+            <p>Caps written in code: 20 USDG per wallet per hour, 100 USDG for everyone per hour, settle at most 3 hours late.</p>
+          </section>
+
+          <section id="limits">
+            <h2>Limits and honesty</h2>
+            <ul>
+              <li>Prompts and files pass through Duvenmar and the model and search providers. This is not private AI.</li>
+              <li>Answers can be wrong. Nothing here is investment advice. Coin answers are facts, risk flags and sources only.</li>
+              <li>Per-wallet usage per hour is public in settle data.</li>
+              <li>USDG can be frozen by its issuer.</li>
+              <li>The contracts have had two review rounds and a security audit, but no external audit yet.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </Shell>
+  );
+}
