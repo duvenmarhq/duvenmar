@@ -20,7 +20,7 @@ export async function onchainMicro(address) {
 /** Charged in records but not yet taken on chain by settle. */
 export function unsettledMicro(address) {
   return db
-    .prepare("SELECT COALESCE(SUM(r.paid_micro),0) s FROM records r LEFT JOIN slots s ON s.slot = r.slot WHERE r.account = ? AND (s.status IS NULL OR s.status != 'settled')")
+    .prepare("SELECT COALESCE(SUM(r.paid_micro),0) s FROM records r LEFT JOIN slots s ON s.slot = r.slot WHERE r.account = ? AND (s.status IS NULL OR s.status NOT IN ('settled','expired'))")
     .get(address).s;
 }
 export const heldMicro = (address) => db.prepare("SELECT COALESCE(SUM(micro),0) s FROM holds WHERE account = ?").get(address).s;
@@ -45,3 +45,12 @@ export const releaseTask = (taskId) => db.prepare("DELETE FROM holds WHERE task_
 
 /** Price paid for an upstream cost (USD float) in micro-USD, margin applied, rounded up. */
 export const paidMicro = (usd) => (usd > 0 ? Math.ceil(usd * 1e6 * (1 + config.marginBps / 10_000)) : 0);
+
+/** Room left in the current hour under the Vault's caps: per wallet and for everyone. */
+export function hourRoom(address, slot) {
+  const mine = db.prepare("SELECT COALESCE(SUM(paid_micro),0) s FROM records WHERE account = ? AND slot = ?").get(address, slot).s + heldMicro(address);
+  const all =
+    db.prepare("SELECT COALESCE(SUM(paid_micro),0) s FROM records WHERE account != '' AND slot = ?").get(slot).s +
+    db.prepare("SELECT COALESCE(SUM(micro),0) s FROM holds").get().s;
+  return Math.min(config.capPerAccountMicro - mine, config.capPerHourMicro - all);
+}

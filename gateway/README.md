@@ -9,7 +9,8 @@ hourly Merkle roots, public proof endpoints. Node ≥ 22.13 (built-in `node:sqli
 cp .env.example .env     # then fill it in yourself; the OpenRouter key never leaves this file
 npm install
 npm start                # 127.0.0.1:8787
-npm test                 # 10 end-to-end tests, mock models, throwaway DB
+npm test                 # gateway e2e (mock models) + keeper against the real Vault on anvil
+npm run keeper           # separate process; reads keeper.env (see keeper.env.example)
 ```
 
 The web app proxies `/api/*` to `GATEWAY_URL` (default `http://127.0.0.1:8787`). In production nginx can send
@@ -29,6 +30,20 @@ The web app proxies `/api/*` to `GATEWAY_URL` (default `http://127.0.0.1:8787`).
   and per-wallet totals — exactly what `DuvenVault.settle` takes. Free-try records (`account: ""`) are in the root but never charged.
 - Public: `GET /api/roots/{slot}`, `GET /api/analytics`. Owner only: `GET /api/records`, `GET /api/records/{id}/proof`.
 
+## Keeper
+
+A separate process with its own key (`keeper.env`, chmod 600, its own OS user in production). Every minute it:
+
+1. closes finished hours into roots;
+2. calls `settle(slot, root, prevRoot, count, accounts, amounts)` in batches of 50 — `prevRoot` is read from the
+   Vault, and a batch already applied on chain (`batchApplied`) is never sent again, so a crash mid-way is safe;
+3. marks hours older than the Vault's 3-hour window `expired` (never charged) and records any `shortfall`;
+4. calls `sweep()` once accrued fees pass `KEEPER_SWEEP_MIN_USD`, and alarms when its gas runs low.
+
+On start it refuses to run unless its key is the Vault's `keeper()` and the gateway caps equal the Vault's caps.
+The gateway also stops a task (`paused_hour`) before a wallet or the whole service would pass the hourly caps,
+so no work is ever run that the chain cannot charge.
+
 ## Security notes
 
 - Writes need our own `Origin`; session cookie is HttpOnly, SameSite=Lax, `__Host-` + Secure in production.
@@ -40,6 +55,5 @@ The web app proxies `/api/*` to `GATEWAY_URL` (default `http://127.0.0.1:8787`).
 
 ## Not done yet
 
-- Keeper (closes → `settle` on chain → `sweep`), as its own process with its own key.
 - Web search provider (off until a provider's terms are checked), PDF reading, Pons token indexer.
 - Overnight (batch) mode.

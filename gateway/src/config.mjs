@@ -28,6 +28,9 @@ export const config = {
   searchProvider: e.SEARCH_PROVIDER || "none",
   searchKey: e.SEARCH_API_KEY || "",
   fileTtlDays: num(e.FILE_TTL_DAYS, 7),
+  // Must match the Vault's immutable caps, so the gateway never runs work the chain cannot charge.
+  capPerAccountMicro: Math.round(num(e.CAP_PER_ACCOUNT_USD, 20) * 1e6),
+  capPerHourMicro: Math.round(num(e.CAP_PER_HOUR_USD, 100) * 1e6),
   sessionDays: 7,
   maxFileBytes: 10 * 1024 * 1024,
 };

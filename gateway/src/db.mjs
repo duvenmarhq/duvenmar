@@ -36,6 +36,14 @@ CREATE TABLE IF NOT EXISTS files (
 CREATE TABLE IF NOT EXISTS free_use (day TEXT NOT NULL, ip_key TEXT NOT NULL, PRIMARY KEY (day, ip_key));
 `);
 
+// Columns added after the first schema; ALTER fails harmlessly when they already exist.
+for (const sql of ["ALTER TABLE slots ADD COLUMN shortfall TEXT", "ALTER TABLE slots ADD COLUMN settled INTEGER"]) {
+  try {
+    db.exec(sql);
+  } catch {}
+}
+db.exec("PRAGMA busy_timeout = 5000");
+
 export const tx = (fn) => {
   db.exec("BEGIN IMMEDIATE");
   try {

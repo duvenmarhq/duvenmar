@@ -153,7 +153,7 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
         : !w.address && ss.me?.freeLeft === 0
           ? g.freeUsed
           : g.signInToRun;
-  const statusText: Record<string, string> = { running: g.running, queued: g.running, done: g.done, stopped: g.stopped, failed: g.failed, paused_cap: g.paused_cap, paused_balance: g.paused_balance };
+  const statusText: Record<string, string> = { running: g.running, queued: g.running, done: g.done, stopped: g.stopped, failed: g.failed, paused_cap: g.paused_cap, paused_balance: g.paused_balance, paused_hour: g.paused_hour };
   const errText = err === "free_used" ? g.freeUsed : err === "sign_in" ? g.signInToRun : err ? `${g.failed} · ${err}` : null;
 
   return (

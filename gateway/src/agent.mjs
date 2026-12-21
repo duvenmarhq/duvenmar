@@ -4,8 +4,8 @@ import { db } from "./db.mjs";
 import { config } from "./config.mjs";
 import { TIERS, chat, maxCallUsd, priceOf } from "./models.mjs";
 import { toolDefs, runTool } from "./tools/index.mjs";
-import { addRecord } from "./records.mjs";
-import { hold, release, releaseTask, paidMicro, balanceOf } from "./ledger.mjs";
+import { addRecord, slotOf } from "./records.mjs";
+import { hold, release, releaseTask, paidMicro, balanceOf, hourRoom } from "./ledger.mjs";
 
 export const bus = new EventEmitter();
 bus.setMaxListeners(1000);
@@ -92,6 +92,7 @@ async function run(id) {
       const maxMicro = paidMicro(await maxCallUsd(tier, promptTokens));
       if (spent + maxMicro > t.cap_micro) return finish("paused_cap", { need: spent + maxMicro });
       let holdId = null;
+      if (account && hourRoom(account, slotOf(Date.now())) < maxMicro) return finish("paused_hour", { need: maxMicro });
       if (account) {
         holdId = await hold(account, id, maxMicro);
         if (!holdId) return finish("paused_balance", { need: maxMicro, balance: (await balanceOf(account)).spendable });

@@ -115,7 +115,7 @@ const routes = [
   ["POST", /^\/api\/tasks\/([\w-]+)\/continue$/, async (req, res, [id]) => {
     const t = ownTask(req, id);
     if (!t.account) throw new HttpError(402, "sign_in");
-    if (!["paused_cap", "paused_balance"].includes(t.status)) throw new HttpError(409, "not_paused");
+    if (!["paused_cap", "paused_balance", "paused_hour"].includes(t.status)) throw new HttpError(409, "not_paused");
     const b = await readJson(req);
     const cap = Math.min(MAX_CAP, usdToMicro(b.cap ?? t.cap_micro / 1e6));
     if (cap < t.cap_micro) throw new HttpError(400, "cap_lower");

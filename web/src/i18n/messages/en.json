@@ -477,7 +477,8 @@
       "offline": "The agent is offline right now.",
       "you": "You",
       "freeTry": "Free try: one Fast task per day, no web search.",
-      "free": "free"
+      "free": "free",
+      "paused_hour": "Paused: this hour's limit is reached (20 USDG per wallet). Continue next hour."
     },
     "bal": {
       "title": "Balance",
