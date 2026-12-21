@@ -10,11 +10,11 @@ export function LedgerFeed({ t }: { t: Dictionary["land"]["feed"] }) {
   const block = useBlock();
   const now = useNow();
   const pad = (n: number) => String(n).padStart(2, "0");
-  const rows = Array.from({ length: 6 }, (_, k) => {
-    if (!now) return { label: `--:${k}`, open: k === 0 };
+  const slotLabel = (k: number) => {
+    if (!now) return "----------- --:00";
     const d = new Date(now.getTime() - k * 3600_000);
-    return { label: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:00`, open: k === 0 };
-  });
+    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:00`;
+  };
   const left = now ? 3600 - (now.getUTCMinutes() * 60 + now.getUTCSeconds()) : 0;
   return (
     <div className={s.feed}>
@@ -34,19 +34,31 @@ export function LedgerFeed({ t }: { t: Dictionary["land"]["feed"] }) {
             </span>
           ))}
         </div>
-        {rows.map((r) => (
-          <div key={r.label} className={s.row} role="row" data-on>
-            <span role="cell" className="num">
-              {r.label}
-            </span>
-            <span role="cell" className="num">—</span>
-            <span role="cell" className="num">—</span>
-            <span role="cell" className="num">—</span>
-            <span role="cell">
-              <i className={s.dot} data-open={r.open} /> {r.open ? t.open : t.pending}
-            </span>
-          </div>
-        ))}
+        <div className={s.row} role="row" data-on>
+          <span role="cell" className="num">
+            {slotLabel(0)}
+          </span>
+          <span role="cell" className="num">—</span>
+          <span role="cell" className="num">—</span>
+          <span role="cell" className="num">—</span>
+          <span role="cell">
+            <i className={s.dot} data-open /> {t.pending}
+          </span>
+        </div>
+        {/* One worked row, labelled as an example, so the columns read before real slots exist. */}
+        <div className={`${s.row} ${s.exRow}`} role="row" data-on>
+          <span role="cell" className="num">
+            <em className={s.exTag}>{t.example}</em>
+            {slotLabel(1)}
+          </span>
+          <span role="cell" className="num">42</span>
+          <span role="cell" className="num">$0.3184</span>
+          <span role="cell" className="num">0x9c1e…4a7d</span>
+          <span role="cell">
+            <i className={s.dot} /> {t.example}
+          </span>
+        </div>
+        <p className={s.feedNote}>{t.exampleNote}</p>
       </div>
     </div>
   );

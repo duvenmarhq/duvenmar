@@ -120,15 +120,15 @@ export function SignatureHero({ lang, t }: { lang: Locale; t: Dictionary }) {
             <ScrambleText text={g.brandTag} delay={200} />
           </p>
           <div className={s.headline}>
-            <p className={s.lead}>{g.lead}</p>
-            <h1 className={s.big}>
-              <span className="sr-only">
-                {g.lead} {g.words[0]}
-              </span>
-              <span aria-hidden>
-                <Cycler words={g.words} />
-              </span>
+            <h1 className="sr-only">
+              {g.lead} {g.words[0]}
             </h1>
+            <p className={s.lead} aria-hidden>
+              {g.lead}
+            </p>
+            <p className={s.big} aria-hidden>
+              <Cycler words={g.words} />
+            </p>
           </div>
           <div className={s.bl}>
             <p className={s.mono}>
@@ -138,6 +138,9 @@ export function SignatureHero({ lang, t }: { lang: Locale; t: Dictionary }) {
             </p>
             <Link href={`/${lang}/app`} className={s.pill}>
               <ScrambleText text={g.cta} delay={600} />
+              <span className={s.arrow} aria-hidden>
+                →
+              </span>
             </Link>
           </div>
         </div>
@@ -151,7 +154,7 @@ export function SignatureHero({ lang, t }: { lang: Locale; t: Dictionary }) {
           <div className={s.card}>
             <LotVideo className={s.imgLot} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={s.imgRoom} src="/img/room-wide.webp" alt="" aria-hidden />
+            <img className={s.imgRoom} src="/img/room-wide.webp" width={1584} height={672} alt="" aria-hidden decoding="async" />
             <span className={s.live}>
               <i /> LIVE
             </span>

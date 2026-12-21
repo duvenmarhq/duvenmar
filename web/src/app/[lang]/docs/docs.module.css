@@ -20,15 +20,22 @@
   padding: 8px 0;
   font-size: 15px;
   color: var(--fg-2);
-  transition: color var(--t-fast) var(--ease);
+  transition: color var(--t-fast) var(--ease), transform var(--t-med) var(--ease);
+  min-height: 40px;
+  align-items: center;
 }
 .nav a span {
+  transition: color var(--t-fast) var(--ease);
   color: var(--muted);
   font-size: 12px;
   padding-top: 2px;
 }
 .nav a:hover {
   color: var(--fg);
+  transform: translateX(6px);
+}
+.nav a:hover span {
+  color: var(--accent);
 }
 .article {
   max-width: 720px;

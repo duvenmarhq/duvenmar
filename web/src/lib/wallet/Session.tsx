@@ -31,8 +31,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     try {
       const [h, m] = await Promise.all([gw.health(), gw.me()]);
-      setHealth(h);
-      setMe(m);
+      // The site answers for the gateway when it is down: treat that as unreachable.
+      setHealth(h.offline ? null : h);
+      setMe(m.offline ? null : m);
     } catch {
       setHealth(null);
     }

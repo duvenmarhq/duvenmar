@@ -12,6 +12,25 @@
   place-items: center;
   --accent: #b08f3e;
   --muted: #0b0f0d;
+  transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+}
+.logo:hover {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 6px rgba(236, 232, 222, 0.16);
+}
+.logo:hover svg {
+  animation: nod 900ms var(--ease);
+}
+@keyframes nod {
+  30% {
+    transform: rotate(-9deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+}
+.scrim {
+  display: none;
 }
 
 .dock {
@@ -124,8 +143,36 @@
     left: 16px;
     top: 16px;
   }
+  /* One row on phones: language pill beside the menu button, never over the copy. */
   .dock {
     right: 16px;
     top: 16px;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 10px;
   }
+  .scrim {
+    display: block;
+    position: fixed;
+    z-index: 29;
+    inset: 0 0 auto;
+    height: 88px;
+    pointer-events: none;
+    background: linear-gradient(rgba(11, 15, 13, 0.82), rgba(11, 15, 13, 0.5) 60%, transparent);
+  }
+}
+
+/* Headroom (see Chrome.tsx). Focus inside brings it back for keyboard users. */
+.logo,
+.dock,
+.scrim {
+  transition: transform var(--t-med) var(--ease), opacity var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+}
+:global(html[data-chrome-away]) .logo:not(:focus-within):not(:focus),
+:global(html[data-chrome-away]) .dock:not(:focus-within),
+:global(html[data-chrome-away]) .scrim {
+  transform: translateY(-140%);
+  opacity: 0;
+  pointer-events: none;
 }

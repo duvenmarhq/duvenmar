@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Duvenmar — an AI agent with a price on every step",
+    "title": "Duvenmar: an AI agent with a price on every step",
     "description": "Duvenmar runs research tasks for you and shows what each step cost. Every charge is committed on Robinhood Chain every hour, so you can check it yourself."
   },
   "a11y": {
@@ -149,7 +149,9 @@
       ],
       "open": "Open",
       "pending": "Pre-launch",
-      "now": "Current block"
+      "now": "Current block",
+      "example": "Example",
+      "exampleNote": "Illustrative row. Real slots appear here from the first hour after launch; until then nothing is settled and nothing is shown as settled."
     },
     "tiers": {
       "no": "04",
@@ -377,7 +379,7 @@
     "terms": {
       "kicker": "Legal",
       "title": "Terms of use.",
-      "lede": "Draft. Final terms are published before launch."
+      "lede": "Draft terms of use for Duvenmar: the service, your prepaid balance, fair use and third parties. Final terms are published before launch."
     },
     "privacy": {
       "kicker": "Legal",
@@ -478,7 +480,9 @@
       "you": "You",
       "freeTry": "Free try: one Fast task per day, no web search.",
       "free": "free",
-      "paused_hour": "Paused: this hour's limit is reached (20 USDG per wallet). Continue next hour."
+      "paused_hour": "Paused: this hour's limit is reached (20 USDG per wallet). Continue next hour.",
+      "runWhy": "Write a task of 3+ characters and sign in first (or use the free try).",
+      "costEmpty": "Nothing run yet. Each step appears here as it finishes: what the model cost, and what you pay (cost × 1.08)."
     },
     "bal": {
       "title": "Balance",

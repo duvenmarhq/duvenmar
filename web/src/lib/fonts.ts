@@ -1,4 +1,4 @@
-import { Zalando_Sans, Reddit_Mono, Noto_Sans_SC, Noto_Sans_KR, Noto_Sans_JP } from "next/font/google";
+import { Zalando_Sans, Reddit_Mono } from "next/font/google";
 
 export const zalando = Zalando_Sans({
   subsets: ["latin"],
@@ -14,7 +14,5 @@ export const redditMono = Reddit_Mono({
   display: "swap",
 });
 
-// CJK: loaded per locale only, never preloaded (large files, split by unicode-range).
-export const notoSC = Noto_Sans_SC({ weight: ["300", "400", "500"], variable: "--f-cjk", display: "swap", preload: false });
-export const notoKR = Noto_Sans_KR({ weight: ["300", "400", "500"], variable: "--f-cjk", display: "swap", preload: false });
-export const notoJP = Noto_Sans_JP({ weight: ["300", "400", "500"], variable: "--f-cjk", display: "swap", preload: false });
+// CJK uses the system's own CJK faces (globals.css, by :lang). Web CJK fonts put ~1,000 @font-face
+// rules into every page's CSS, English included, for text most visitors never render.

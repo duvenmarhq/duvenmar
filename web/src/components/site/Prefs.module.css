@@ -13,9 +13,13 @@
   font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--fg-2);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
 }
-.trigger:hover {
-  color: var(--fg);
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  background: var(--btn-bg, #ece8de);
+  border-color: var(--btn-bg, #ece8de);
+  color: var(--btn-fg, #0b0f0d);
 }
 .panel {
   position: absolute;

@@ -41,6 +41,7 @@
 
 :root {
   --font-sans: var(--f-zalando), var(--f-cjk, ui-sans-serif), system-ui, sans-serif;
+  --f-cjk: ui-sans-serif;
   --font-mono: var(--f-reddit-mono), ui-monospace, "SFMono-Regular", monospace;
   --ease: cubic-bezier(0.33, 1, 0.68, 1);
   --t-fast: 150ms;
@@ -149,7 +150,7 @@ video {
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   left: 16px;
   top: -100px;
   z-index: 100;
@@ -224,4 +225,15 @@ html.lenis body {
 }
 .ui-badge[data-s="err"]::before {
   background: var(--err);
+}
+
+/* System CJK faces per language (Apple, Windows, Android/Linux). */
+:lang(ja) {
+  --f-cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP";
+}
+:lang(zh) {
+  --f-cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC";
+}
+:lang(ko) {
+  --f-cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR";
 }

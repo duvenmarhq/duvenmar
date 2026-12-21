@@ -19,6 +19,25 @@
   letter-spacing: -0.02em;
   line-height: 1.35;
 }
+/* The writing area is the card itself: show focus on the card. */
+:global(section):has(> .box:focus-visible),
+:global(section):has(> .box:focus) {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.box:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+.kbd {
+  font: inherit;
+  opacity: 0.6;
+}
+@media (max-width: 800px) {
+  .kbd {
+    display: none;
+  }
+}
 .box::placeholder {
   color: var(--muted);
 }
@@ -177,10 +196,12 @@
   border-color: var(--accent);
 }
 .costRow td {
-  transition: opacity var(--t-med) var(--ease);
+  transition: color var(--t-med) var(--ease);
 }
-.costRow[data-on="false"] td {
-  opacity: 0.4;
+/* Rows not reached yet: muted colour (still 4.5:1+), never faded with opacity. */
+.costRow[data-on="false"] td,
+.costRow[data-on="false"] td * {
+  color: var(--muted);
 }
 .total {
   display: flex;
@@ -245,4 +266,11 @@
 }
 .hist button:hover span:first-child {
   color: var(--accent);
+}
+.costEmpty {
+  padding: 18px 0 !important;
+  color: var(--fg-2);
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: normal;
 }

@@ -152,7 +152,7 @@ export function Records({ lang, t }: { lang: Locale; t: Dictionary }) {
               <div>
                 <dt>Tx</dt>
                 <dd className="num">
-                  <a href={`${EXPLORER}/tx/${open.proof.tx}`} target="_blank" rel="noreferrer">
+                  <a href={`${EXPLORER}/tx/${open.proof.tx}`} target="_blank" rel="noopener noreferrer">
                     {open.proof.tx.slice(0, 12)}… ↗
                   </a>
                 </dd>

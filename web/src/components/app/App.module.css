@@ -1,4 +1,5 @@
 .app {
+  position: relative;
   min-height: 100svh;
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
@@ -25,6 +26,22 @@
   padding: 0 10px;
   font-size: 17px;
   letter-spacing: -0.02em;
+  border-radius: 999px;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.brand:hover {
+  background: var(--glass);
+}
+.brand:hover svg {
+  animation: nod 900ms var(--ease);
+}
+@keyframes nod {
+  30% {
+    transform: rotate(-9deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
 }
 .nav {
   display: grid;
@@ -166,12 +183,23 @@
   border: 1px solid var(--line);
   padding-left: 6px;
 }
+.wbtn {
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+button.wbtn:hover:not(:disabled) {
+  background: #dcc48a;
+  color: #0b0f0d;
+  transform: translateY(2px);
+}
+button.wbtn[data-on]:hover {
+  background: var(--glass);
+  color: var(--fg);
+}
 .wbtn:disabled {
   opacity: 0.6;
 }
 .skel {
-  background: var(--panel-2);
-  animation: pulse 1.2s ease-in-out infinite alternate;
+  opacity: 0.55;
 }
 @keyframes pulse {
   to {
@@ -400,5 +428,55 @@
   }
   .tabs a[aria-current="page"] svg {
     color: var(--accent);
+  }
+}
+
+/* Entering the app: a brass thread drops from the top edge, then the panels settle in behind it. */
+.app::before {
+  content: "";
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #dcc48a 20%, #dcc48a 80%, transparent);
+  pointer-events: none;
+  animation: thread 720ms var(--ease) both;
+}
+@keyframes thread {
+  0% {
+    transform: translateY(0) scaleX(0);
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(0) scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100svh);
+    opacity: 0;
+  }
+}
+.app > * {
+  animation: settle 640ms var(--ease) backwards;
+}
+.app > :nth-child(2) {
+  animation-delay: 90ms;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app::before,
+  .app > * {
+    animation: none;
   }
 }

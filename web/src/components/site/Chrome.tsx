@@ -28,6 +28,27 @@ export function Chrome({ lang, t }: { lang: Locale; t: Dictionary }) {
     };
   }, [open]);
 
+  // Headroom: the floating chrome steps aside while reading down, and returns on any scroll up.
+  useEffect(() => {
+    let last = window.scrollY;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        const away = y > 240 && y > last + 4;
+        if (away || y < last - 4 || y <= 240) document.documentElement.toggleAttribute("data-chrome-away", away);
+        last = y;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.documentElement.removeAttribute("data-chrome-away");
+    };
+  }, []);
+
   const nav: [string, string][] = [
     [t.nav.openApp, "/app"],
     [t.nav.proof, "/proof"],
@@ -39,6 +60,7 @@ export function Chrome({ lang, t }: { lang: Locale; t: Dictionary }) {
 
   return (
     <>
+      <div className={s.scrim} aria-hidden />
       <Link href={`/${lang}`} className={s.logo} aria-label="Duvenmar home">
         <LotMark size={30} />
       </Link>

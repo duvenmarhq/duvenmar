@@ -64,7 +64,22 @@
   color: var(--btn-fg);
   font-size: 14px;
   font-weight: 500;
-  transition: opacity var(--t-fast) var(--ease);
+  transition: opacity var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+/* House hover: the button drops a hair, like a plumb bob settling, and takes the brass fill. */
+.btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: #dcc48a;
+  color: #0b0f0d;
+  transform: translateY(2px);
+  box-shadow: 0 -2px 0 rgba(220, 196, 138, 0.35);
+}
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: help;
+}
+.btn[aria-disabled="true"]:hover {
+  opacity: 0.7;
 }
 .btn:disabled {
   opacity: 0.35;
@@ -76,8 +91,10 @@
   color: var(--fg);
   border: 1px solid var(--line-strong);
 }
-.ghost:hover:not(:disabled) {
-  border-color: var(--accent);
+.ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
 }
 .seg {
   display: inline-flex;
@@ -93,6 +110,11 @@
   border-radius: 7px;
   font-size: 13px;
   color: var(--fg-2);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.seg button:hover:not(:disabled) {
+  background: var(--glass);
+  color: var(--fg);
 }
 .seg button[aria-pressed="true"],
 .seg button[aria-selected="true"] {
@@ -111,8 +133,16 @@
   color: var(--fg-2);
   transition: border-color var(--t-fast) var(--ease);
 }
+.chip {
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
+}
+.chip:hover {
+  transform: translateY(2px);
+}
 .chip:hover,
 .chip[aria-pressed="true"] {
+  background: rgba(220, 196, 138, 0.12);
   border-color: var(--accent);
   color: var(--fg);
 }

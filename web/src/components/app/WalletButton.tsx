@@ -31,8 +31,13 @@ export function WalletButton({ t }: { t: Dictionary["app"]["w"] }) {
     };
   }, [menu]);
 
-  // Until the silent reconnect has had its chance, hold the button's place without flashing "Connect".
-  if (!w.ready) return <span className={`${s.wbtn} ${s.skel}`} aria-hidden />;
+  // Until the silent reconnect has had its chance, show the label quietly instead of an empty pill.
+  if (!w.ready)
+    return (
+      <span className={`${s.wbtn} ${s.skel}`} aria-hidden>
+        {t.connect}
+      </span>
+    );
 
   if (w.address) {
     return (
@@ -54,7 +59,7 @@ export function WalletButton({ t }: { t: Dictionary["app"]["w"] }) {
             >
               {copied ? t.copied : t.copy}
             </button>
-            <a role="menuitem" href={`${EXPLORER}/address/${w.address}`} target="_blank" rel="noreferrer">
+            <a role="menuitem" href={`${EXPLORER}/address/${w.address}`} target="_blank" rel="noopener noreferrer">
               {t.explorer} ↗
             </a>
             <button role="menuitem" onClick={() => (w.disconnect(), setMenu(false))}>

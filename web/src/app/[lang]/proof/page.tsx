@@ -48,7 +48,7 @@ export default async function Proof({ params }: PageProps<"/[lang]/proof">) {
           <div>
             <dt>{p.usdg}</dt>
             <dd>
-              <a href={`${EXPLORER}/address/${USDG}`} target="_blank" rel="noreferrer">
+              <a className={u.line} href={`${EXPLORER}/address/${USDG}`} target="_blank" rel="noopener noreferrer">
                 {USDG.slice(0, 10)}…{USDG.slice(-8)} ↗
               </a>
             </dd>

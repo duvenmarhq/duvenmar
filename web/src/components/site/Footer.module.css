@@ -20,15 +20,25 @@
 }
 .col {
   display: grid;
-  gap: 12px;
+  gap: 0;
   align-content: start;
   font-size: 15px;
 }
+.col > span {
+  margin-bottom: 6px;
+}
 .col a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
   color: var(--fg-2);
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat;
+  transition: color var(--t-fast) var(--ease), background-size var(--t-med) var(--ease);
 }
 .col a:hover {
   color: var(--fg);
+  background-size: 100% 1px;
 }
 .bottom {
   margin-top: 80px;

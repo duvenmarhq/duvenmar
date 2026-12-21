@@ -3,9 +3,9 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 18px;
+  gap: 14px;
   text-align: center;
-  padding: 40px var(--gutter);
+  padding: 24px var(--gutter);
   background: radial-gradient(70% 60% at 50% 30%, #12302b, #0b0f0d 70%);
   color: #ece8de;
 }
@@ -14,16 +14,11 @@
   justify-items: center;
   transform-origin: 50% 0;
   animation: swing 2.8s ease-in-out infinite alternate;
-  margin-bottom: 12px;
-}
-.thread {
-  width: 1px;
-  height: 80px;
-  background: #8c928c;
+  margin-bottom: 4px;
 }
 .swing img {
-  width: 200px;
-  margin-top: -36px;
+  width: min(170px, 22svh);
+  height: auto;
   mask-image: radial-gradient(closest-side, #000 62%, transparent);
 }
 @keyframes swing {
@@ -57,6 +52,18 @@
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  gap: 10px;
+  transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.btn span {
+  transition: transform var(--t-med) var(--ease);
+}
+.btn:hover {
+  background: #dcc48a;
+  transform: translateY(2px);
+}
+.btn:hover span {
+  transform: translateX(4px);
 }
 @media (prefers-reduced-motion: reduce) {
   .swing {

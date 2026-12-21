@@ -1,17 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { hasLocale, locales, localeTag, type Locale } from "@/i18n/config";
+import { hasLocale, locales, localeTag } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { zalando, redditMono, notoSC, notoKR, notoJP } from "@/lib/fonts";
+import { zalando, redditMono } from "@/lib/fonts";
 import { PREFS_SCRIPT } from "@/lib/prefs-script";
 import { SITE_URL } from "@/lib/site";
 
-const cjk: Partial<Record<Locale, string>> = {
-  zh: notoSC.variable,
-  ko: notoKR.variable,
-  ja: notoJP.variable,
-};
+
+const OG = { url: "/og.jpg", width: 1200, height: 630, alt: "Duvenmar: an AI agent with a price on every step" };
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -36,8 +33,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: { default: t.meta.title, template: "%s · Duvenmar" },
     description: t.meta.description,
     alternates: { canonical: `/${lang}`, languages: { ...languages, "x-default": "/en" } },
-    openGraph: { siteName: "Duvenmar", locale: localeTag[lang], type: "website" },
-    twitter: { card: "summary_large_image" },
+    openGraph: { siteName: "Duvenmar", locale: localeTag[lang], type: "website", images: [OG] },
+    twitter: { card: "summary_large_image", images: [OG.url] },
   };
 }
 
@@ -45,7 +42,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
-  const fontVars = [zalando.variable, redditMono.variable, cjk[lang] ?? ""].join(" ");
+  const fontVars = [zalando.variable, redditMono.variable].join(" ");
   return (
     <html lang={localeTag[lang]} data-theme="dark" data-tz="utc" className={fontVars} suppressHydrationWarning>
       <head>

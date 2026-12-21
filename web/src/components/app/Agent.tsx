@@ -166,6 +166,7 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
         <div className={u.stack}>
           <section className={`${u.card} ${a.composer}`} aria-label={g.title}>
             <textarea
+              id="duven-task"
               ref={box}
               className={a.box}
               value={task}
@@ -228,8 +229,13 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
                     ▷ {g.example}
                   </button>
                 )}
-                <button className={u.btn} disabled={!canRun || live || busy} onClick={runLive}>
-                  {g.run} ⌘↵
+                <button
+                  className={u.btn}
+                  aria-disabled={!canRun || live || busy}
+                  title={!canRun && !live && !busy ? g.runWhy : undefined}
+                  onClick={() => (canRun && !live && !busy ? runLive() : document.getElementById("duven-task")?.focus())}
+                >
+                  {g.run} <kbd className={a.kbd}>⌘↵</kbd>
                 </button>
               </div>
             </div>
@@ -315,7 +321,7 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
                       view.sources.map((s) => (
                         <li key={s}>
                           {/^https?:\/\//.test(s) ? (
-                            <a href={s} target="_blank" rel="noreferrer nofollow ugc">
+                            <a href={s} target="_blank" rel="noopener noreferrer nofollow ugc">
                               {s.replace(/^https?:\/\//, "").slice(0, 60)} ↗
                             </a>
                           ) : (
@@ -346,7 +352,14 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((s) => {
+                {!view && (
+                  <tr>
+                    <td colSpan={3} className={a.costEmpty}>
+                      {g.costEmpty}
+                    </td>
+                  </tr>
+                )}
+                {view && rows.map((s) => {
                   const on = s.state === "done";
                   return (
                     <tr key={s.n} className={a.costRow} data-on={on}>

@@ -115,7 +115,7 @@
   justify-self: end;
 }
 .row[data-on="false"] {
-  opacity: 0.12;
+  opacity: 0;
   transform: translateY(6px);
 }
 .row em {
@@ -179,6 +179,7 @@
 }
 .lotHow {
   width: min(300px, 70%);
+  height: auto;
   mask-image: radial-gradient(closest-side, #000 70%, transparent);
 }
 .steps {
@@ -496,7 +497,14 @@
   }
   .step {
     min-height: 0;
-    padding: 40px 0;
+    padding: 32px 0;
+  }
+  .step:last-child {
+    padding-bottom: 0;
+  }
+  /* Phones: one screen of air between sections is plenty. */
+  .section {
+    padding-block: clamp(64px, 9vh, 88px);
   }
   .row,
   .feed .row {
@@ -518,4 +526,27 @@
   .lotSide {
     display: none;
   }
+}
+
+.exRow {
+  background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(220, 196, 138, 0.05) 8px 9px);
+}
+.exTag {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 7px;
+  border: 1px solid rgba(220, 196, 138, 0.5);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #dcc48a !important;
+}
+.feedNote {
+  padding-top: 16px;
+  max-width: 62ch;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
 }

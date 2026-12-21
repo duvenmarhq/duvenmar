@@ -2,8 +2,8 @@
 
 /** Thin client for the agent gateway, reached through our own origin at /api. */
 export type Bal = { onchain: number; unsettled: number; held: number; spendable: number };
-export type Me = { address: string | null; freeLeft: number; vault: boolean; dev: boolean; balance?: Bal };
-export type Health = { ok: boolean; mode: "mock" | "openrouter"; vault: boolean; search: boolean };
+export type Me = { address: string | null; freeLeft: number; vault: boolean; dev: boolean; balance?: Bal; offline?: boolean };
+export type Health = { ok: boolean; mode: "mock" | "openrouter"; vault: boolean; search: boolean; offline?: boolean };
 export type TaskView = { id: string; text: string; tier: string; status: string; cap: number; spent: number; free: boolean; created: number; answer?: string | null; sources?: string[] };
 export type StepEv = { n: number; kind: string; name: string; state: "running" | "done"; tokens?: number; provider?: number; paid?: number; record?: string; text?: string | null; source?: string | null; error?: string | null };
 export type Rec = { id: string; task: string; slot: number; kind: string; name: string; tokensIn: number; tokensOut: number; providerCost: string; paid: string; ts: number; prevHash: string; slotStatus: string };

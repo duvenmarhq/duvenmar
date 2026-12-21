@@ -20,5 +20,14 @@ export async function pageMeta(params: Promise<{ lang: string }>, key: keyof Dic
     title: p.title.replace(/\.$/, ""),
     description: p.lede,
     alternates: { canonical: `/${lang}${path}`, languages: { ...languages, "x-default": `/en${path}` } },
+    openGraph: {
+      siteName: "Duvenmar",
+      type: "website",
+      locale: localeTag[lang],
+      url: `/${lang}${path}`,
+      title: `${p.title.replace(/\.$/, "")} · Duvenmar`,
+      description: p.lede,
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Duvenmar: an AI agent with a price on every step" }],
+    },
   };
 }

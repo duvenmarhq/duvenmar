@@ -83,7 +83,7 @@ function Frame({ lang, t, prefs, children }: { lang: Locale; t: Dictionary["app"
   return (
     <div className={s.app}>
       <aside className={s.side}>
-        <Link href={`/${lang}`} className={s.brand} aria-label={t.nav.site}>
+        <Link href={`/${lang}`} className={s.brand} aria-label={`Duvenmar: ${t.nav.site}`}>
           <LotMark size={26} />
           <span>Duvenmar</span>
         </Link>

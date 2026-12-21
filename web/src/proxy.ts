@@ -12,10 +12,27 @@ function pickLocale(req: NextRequest): Locale {
   return defaultLocale;
 }
 
-export function proxy(req: NextRequest) {
+// First path segment after the locale that has a page. Anything else gets the server-rendered 404.
+const ROUTES = new Set(["", "app", "proof", "analytics", "status", "docs", "roadmap", "brand", "security", "terms", "privacy", "links"]);
+const APP = new Set(["", "balance", "records", "credits", "settings"]);
+
+export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  const hasPrefix = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
-  if (hasPrefix) return;
+  const lang = locales.find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+  if (lang && req.headers.get("x-duven-lost") === "1") return;
+  if (lang) {
+    const [first = "", second = "", ...more] = pathname.slice(lang.length + 2).replace(/\/$/, "").split("/");
+    const known = ROUTES.has(first) && (first === "app" ? APP.has(second) && !more.length : !second);
+    if (known) return;
+    // A rewrite keeps status 200, so fetch the prerendered 404 page from this server and send it as a real 404.
+    const self = `http://127.0.0.1:${process.env.PORT ?? 3000}/${lang}/lost`;
+    const page = await fetch(self, { headers: { "x-duven-lost": "1" } }).catch(() => null);
+    if (!page?.ok) return NextResponse.rewrite(new URL(`/${lang}/lost`, req.url), { status: 404 });
+    return new NextResponse(await page.text(), {
+      status: 404,
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+    });
+  }
   const url = req.nextUrl.clone();
   url.pathname = `/${pickLocale(req)}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);

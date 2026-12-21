@@ -29,6 +29,8 @@
   overflow-wrap: anywhere;
 }
 .kv dd a {
+  display: inline-block;
+  padding: 6px 0;
   border-bottom: 1px solid var(--line-strong);
 }
 .kv dd a:hover {
@@ -64,6 +66,7 @@
   line-height: 1.65;
   color: var(--fg-2);
 }
+.prose h2,
 .prose h3 {
   margin-top: 18px;
   font-size: 22px;
@@ -152,6 +155,28 @@
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: #dcc48a;
+  transform: translateY(2px);
+}
+.ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--fg);
+  color: var(--bg);
+}
+/* Text links: a thread drops in under the word. */
+.line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  background-size: 100% 0;
+  transition: background-size var(--t-med) var(--ease), color var(--t-fast) var(--ease);
+  padding-bottom: 2px;
+}
+.line:hover {
+  background-size: 100% 1px;
+}
+.btn[aria-disabled="true"]:hover {
+  opacity: 0.65;
 }
 .btn[aria-disabled="true"],
 .btn:disabled {

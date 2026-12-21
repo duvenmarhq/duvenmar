@@ -15,7 +15,7 @@ export function VerifyForm({ labels }: { labels: { slot: string; record: string;
         <textarea name="record" placeholder='{"id":"…","slot":…,"paid":"0.0090"}' disabled />
       </label>
       <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
-        <button className={u.btn} disabled>
+        <button type="button" className={u.btn} aria-disabled="true" title={labels.off}>
           {labels.btn}
         </button>
         <span id="verify-off" className={u.note}>

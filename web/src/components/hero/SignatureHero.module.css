@@ -82,11 +82,23 @@
   font-size: 12px;
   letter-spacing: 0.1em;
   color: var(--fg);
-  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+.pill {
+  gap: 10px;
 }
 .pill:hover {
   background: #ece8de;
+  border-color: #ece8de;
   color: #0b0f0d;
+  transform: translateY(2px);
+}
+.arrow {
+  transition: transform var(--t-med) var(--ease);
+}
+.pill:hover .arrow {
+  transform: translateX(5px);
 }
 .bl {
   position: absolute;
@@ -110,7 +122,8 @@
 :global(:lang(zh)) .big,
 :global(:lang(ja)) .big,
 :global(:lang(ko)) .big {
-  font-size: clamp(64px, 8vw, 128px);
+  /* Longest CJK word is 7 characters: keep it left of the card and inside a 375 px screen. */
+  font-size: clamp(40px, 6vw, 92px);
   letter-spacing: -0.03em;
 }
 .cycler {
@@ -125,7 +138,8 @@
   transition-delay: 280ms;
 }
 .word[data-on="false"] {
-  opacity: 0;
+  /* Not 0: every word is painted on first frame, so swapping words never re-times LCP. */
+  opacity: 0.001;
   transform: translateY(-0.12em);
   filter: blur(8px);
   transition-duration: 320ms;
