@@ -1,51 +1,229 @@
-.phases {
-  list-style: none;
+/* Progress meter: one tick per milestone, brass when shipped. */
+.meter {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin: 72px 0;
-  border-top: 1px solid var(--line-strong);
+  gap: 18px;
+  margin: 64px 0 24px;
 }
-.phases li {
+.meterNum {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.meterNum .num,
+.meterNum > span:first-child {
+  font-size: clamp(56px, 7vw, 104px);
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: var(--accent);
+}
+.meterOf {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  height: 22px;
+  align-items: end;
+}
+.track i {
+  height: 10px;
+  border-radius: 1px;
+  background: var(--line-strong);
+}
+.track i[data-st="done"] {
+  height: 22px;
+  background: var(--accent);
+}
+.track i[data-st="now"] {
+  height: 16px;
+  background: color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+/* Timeline: a plumb thread down the left, one bob per phase. */
+.timeline {
+  list-style: none;
   position: relative;
+  margin: 56px 0 40px;
+  padding-left: 40px;
+}
+/* Each phase draws its own stretch of thread: brass where shipped, grey ahead. */
+.phase::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+.phase[data-st="done"]::before {
+  background: var(--accent);
+}
+.phase[data-st="now"]::before {
+  background: linear-gradient(to bottom, var(--accent) 0 52px, var(--line-strong) 52px);
+}
+.phase:first-child::before {
+  top: 12px;
+}
+.phase:last-child::before {
+  bottom: auto;
+  height: 52px;
+}
+.phase {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+  gap: 16px 48px;
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+}
+.phase:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.bob {
+  position: absolute;
+  left: -40px;
+  top: 44px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(220, 196, 138, 0.12);
+}
+.phase:first-child .bob {
+  top: 8px;
+}
+.phase[data-st="now"] .bob {
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.phase[data-st="next"] .bob,
+.phase[data-st="later"] .bob {
+  background: transparent;
+  border: 1px solid var(--muted);
+  box-shadow: none;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 9px rgba(220, 196, 138, 0);
+  }
+}
+.head {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.no {
+  font-size: 11px;
+  color: var(--fg-2);
+}
+.head h2 {
+  font-size: clamp(30px, 3vw, 46px);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.phase[data-st="next"] h2,
+.phase[data-st="later"] h2 {
+  color: var(--fg-2);
+}
+.pill {
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line-strong);
+  color: var(--fg-2);
+}
+.pill[data-st="done"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #14120d;
+}
+.pill[data-st="now"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.items {
+  list-style: none;
   display: grid;
   gap: 14px;
   align-content: start;
-  padding: 40px 28px 40px 0;
 }
-.phases i {
-  position: absolute;
-  top: -4px;
-  left: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--muted);
-}
-.phases li[data-now="true"] i {
-  background: var(--accent);
-  box-shadow: 0 0 0 6px rgba(220, 196, 138, 0.15);
-}
-.phases h2 {
-  font-size: clamp(36px, 3.6vw, 60px);
-  font-weight: 300;
-  letter-spacing: -0.05em;
-}
-.phases li[data-now="true"] h2 {
-  color: var(--accent);
-}
-.phases p {
-  color: var(--fg-2);
+.items li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 12px;
   line-height: 1.5;
+  color: var(--fg);
 }
+.items li[data-st="next"],
+.items li[data-st="later"] {
+  color: var(--fg-2);
+}
+.mark {
+  width: 14px;
+  height: 14px;
+  margin-top: 0.3em;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  position: relative;
+}
+.items li[data-st="done"] .mark {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.items li[data-st="done"] .mark::after {
+  content: "";
+  position: absolute;
+  left: 4.5px;
+  top: 2px;
+  width: 3px;
+  height: 6px;
+  border: solid #14120d;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.items li[data-st="now"] .mark {
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
 .log {
   grid-template-columns: 140px 120px minmax(0, 1fr);
 }
 @media (max-width: 900px) {
-  .phases {
-    grid-template-columns: 1fr 1fr;
+  .timeline {
+    padding-left: 32px;
+  }
+  .bob {
+    left: -32px;
+  }
+  .phase::before {
+    left: -25px;
+  }
+  .phase {
+    grid-template-columns: 1fr;
   }
   .log {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phase[data-st="now"] .bob {
+    animation: none;
   }
 }

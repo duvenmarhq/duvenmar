@@ -397,7 +397,85 @@
       "kicker": "Roadmap",
       "title": "What ships, and when it did.",
       "lede": "Phases in order, then a changelog of what actually landed. Dates are UTC.",
-      "changelog": "Changelog"
+      "changelog": "Changelog",
+      "state": {
+        "done": "Shipped",
+        "now": "In progress",
+        "next": "Next",
+        "later": "Later"
+      },
+      "progress": "shipped",
+      "of": "of",
+      "built": "Built so far",
+      "phases": [
+        [
+          "Foundation",
+          "done",
+          [
+            "Architecture v4: the agent is the only way in to the models, and every step is priced at cost plus 8%.",
+            "DuvenVault contract: prepaid USDG, hourly roots, 20 and 100 USDG hourly caps, a 3-hour withdraw delay, no proxy.",
+            "35 contract tests, a 65,536-call invariant run and a fork test on chain 4663.",
+            "Two review rounds and a focused security audit, with no open high or medium findings."
+          ]
+        ],
+        [
+          "Brand",
+          "done",
+          [
+            "Lot, the plumb bob: logo set, brand kit, eight poses and a hero film."
+          ]
+        ],
+        [
+          "Agent",
+          "done",
+          [
+            "Agent gateway: wallet sign-in, three depth tiers, live runs you can stop at any step.",
+            "Every step is a record chained to the one before, rolled into an hourly Merkle root.",
+            "Tools: Robinhood Chain reads, an isolated page reader and your own files.",
+            "Web search through Brave Search as its own priced step. Results are kept for the task only.",
+            "Keeper: settles each hour on chain, sweeps fees and holds the hourly caps.",
+            "Source code public under the MIT license, with a security policy."
+          ]
+        ],
+        [
+          "Web",
+          "done",
+          [
+            "Landing in four languages: English, Chinese, Korean and Japanese.",
+            "App with agent, records, balance and settings, plus an example run before you sign in.",
+            "Proof, docs, analytics, status and roadmap pages.",
+            "Quality passes: no serious accessibility violations, phone load under one second."
+          ]
+        ],
+        [
+          "Launch",
+          "now",
+          [
+            "Website live at duvenmar.com.",
+            "DuvenVault deployed on Robinhood Chain mainnet.",
+            "Live models and web search switched on.",
+            "Fee splitter, burn, staking for CREDIT and the Desk."
+          ]
+        ],
+        [
+          "Next",
+          "next",
+          [
+            "Overnight mode for Deep tasks.",
+            "Scheduled tasks.",
+            "API and MCP access.",
+            "PDF reading and an indexer for Pons tokens."
+          ]
+        ],
+        [
+          "Later",
+          "later",
+          [
+            "x402 payments.",
+            "ERC-8004 agent identity."
+          ]
+        ]
+      ]
     },
     "docs": {
       "kicker": "Docs",

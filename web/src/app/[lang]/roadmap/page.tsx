@@ -5,34 +5,69 @@ import r from "./roadmap.module.css";
 
 export const generateMetadata = ({ params }: PageProps<"/[lang]/roadmap">) => pageMeta(params, "roadmap", "/roadmap");
 
+// Milestones only, newest first. Small fixes and polish are left out.
 const LOG: [string, string, string][] = [
-  ["2026-12-22", "Web", "Landing with nine sections, living fog per section, four languages. Proof, analytics, status, docs pages."],
-  ["2026-12-21", "Brand", "Mascot Lot locked. Brand kit v1, logo set, master render, eight poses, hero video."],
-  ["2026-12-21", "Contracts", "DuvenVault final: hourly roots, caps, 3-hour withdraw delay. 35 tests, 65,536-call invariant run, fork test on 4663."],
-  ["2026-12-21", "Reviews", "Review round 2: no high or medium findings. Focused security audit: no new findings."],
+  ["2026-12-22", "Agent", "Web search through Brave Search, priced as its own step."],
+  ["2026-12-22", "Web", "Redesign of the landing, proof and docs: plumb-line transitions, ledger chain, Merkle path."],
+  ["2026-12-22", "Keeper", "Hourly settlement on chain, fee sweep, hourly caps held in the gateway."],
+  ["2026-12-22", "Code", "Source code public under the MIT license, with a security policy."],
+  ["2026-12-22", "Agent", "Agent gateway: wallet sign-in, three tiers, priced steps, hourly Merkle roots."],
+  ["2026-12-22", "Web", "Landing in four languages, app dashboard, proof, analytics, status and docs pages."],
+  ["2026-12-21", "Brand", "Mascot Lot locked. Brand kit, logo set, eight poses, hero film."],
+  ["2026-12-21", "Contracts", "DuvenVault final: hourly roots, caps, 3-hour withdraw delay. 35 tests, invariant run, fork test on 4663."],
+  ["2026-12-21", "Reviews", "Review round 2 with no high or medium findings, then a focused security audit."],
   ["2026-12-21", "Architecture", "Architecture v4 approved: agent-only model access, 8% margin, CREDIT as usage."],
 ];
 
 export default async function Roadmap({ params }: PageProps<"/[lang]/roadmap">) {
   const { lang, t } = await loadPage(params);
   const p = t.pg.roadmap;
-  const items = t.land.road.items;
+  const phases = p.phases as [string, "done" | "now" | "next" | "later", string[]][];
+  const all = phases.flatMap(([, st, items]) => items.map(() => st));
+  const done = all.filter((st) => st === "done").length;
   return (
     <Shell lang={lang} t={t} tone="night" no="R" kicker={p.kicker} title={p.title} lede={p.lede} lot="lot-p6-inspect">
-      <ol className={r.phases}>
-        {items.map(([when, what], i) => (
-          <li key={when} data-now={i === 0}>
-            <i aria-hidden />
-            <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-            <h2>{when}</h2>
-            <p>{what}</p>
+      <div className={r.meter} style={{ "--pct": done / all.length } as React.CSSProperties}>
+        <p className={r.meterNum}>
+          <span className="num">{done}</span>
+          <span className={r.meterOf}>
+            {p.of} {all.length} {p.progress}
+          </span>
+        </p>
+        <div className={r.track} aria-hidden>
+          {all.map((st, i) => (
+            <i key={i} data-st={st} />
+          ))}
+        </div>
+      </div>
+
+      <ol className={r.timeline}>
+        {phases.map(([name, st, items], i) => (
+          <li key={name} className={r.phase} data-st={st}>
+            <div className={r.head}>
+              <span className={`mono ${r.no}`}>{String(i + 1).padStart(2, "0")}</span>
+              <h2>{name}</h2>
+              <span className={r.pill} data-st={st}>
+                {p.state[st]}
+              </span>
+            </div>
+            <i className={r.bob} aria-hidden />
+            <ul className={r.items}>
+              {items.map((it) => (
+                <li key={it} data-st={st}>
+                  <span className={r.mark} aria-hidden />
+                  {it}
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ol>
+
       <Block no="·" title={p.changelog}>
         <div>
           {LOG.map(([date, area, text]) => (
-            <div key={date + area} className={`${u.row} ${r.log}`}>
+            <div key={date + area + text} className={`${u.row} ${r.log}`}>
               <span className="num mono">{date}</span>
               <span className="mono" style={{ color: "var(--accent)" }}>
                 {area}
