@@ -5,7 +5,6 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { ScrambleText } from "./ScrambleText";
-import { Scramble } from "./Scramble";
 import { useBlock } from "./useBlock";
 import { useNow, useReducedMotion } from "@/lib/hooks";
 import s from "./SignatureHero.module.css";
@@ -100,7 +99,7 @@ export function SignatureHero({ lang, t }: { lang: Locale; t: Dictionary }) {
           </div>
           <span className={s.reading}>
             <i />
-            <b className="num">{block ? <Scramble value={`#${block.toLocaleString("en-US")}`} ms={1200} delay={2200} /> : "#…"}</b>
+            <b className="num">{block ? `#${block.toLocaleString("en-US")}` : "#…"}</b>
           </span>
         </div>
 

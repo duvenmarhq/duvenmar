@@ -482,7 +482,16 @@
       "free": "free",
       "paused_hour": "Paused: this hour's limit is reached (20 USDG per wallet). Continue next hour.",
       "runWhy": "Write a task of 3+ characters and sign in first (or use the free try).",
-      "costEmpty": "Nothing run yet. Each step appears here as it finishes: what the model cost, and what you pay (cost × 1.08)."
+      "costEmpty": "Nothing run yet. Each step appears here as it finishes: what the model cost, and what you pay (cost × 1.08).",
+      "hour": {
+        "title": "This hour",
+        "sealIn": "Sealed in",
+        "perWallet": "Cap per wallet",
+        "perHour": "Cap for everyone",
+        "late": "Latest settle",
+        "note": "Every step you pay for this hour joins one Merkle root. When the hour closes, the keeper commits that root and the hour's total to the Vault, and the code refuses anything above the caps.",
+        "proof": "How to check a root"
+      }
     },
     "bal": {
       "title": "Balance",

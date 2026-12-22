@@ -187,10 +187,11 @@
   display: grid;
 }
 .step {
-  min-height: 62vh;
+  min-height: 48vh;
   display: grid;
-  align-content: center;
+  align-content: start;
   gap: 18px;
+  padding-top: clamp(28px, 4vh, 48px);
   border-top: 1px solid var(--line);
 }
 .stepNo {
@@ -478,10 +479,25 @@
   font-family: var(--font-mono);
   font-size: 13px;
   letter-spacing: 0.1em;
+  border: 1px solid #ece8de;
+  transition:
+    transform var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+.outroCta .arrow {
+  display: inline-block;
+  margin-left: 10px;
   transition: transform var(--t-fast) var(--ease);
 }
 .outroCta:hover {
-  transform: translateY(-2px);
+  transform: translateY(2px);
+  background: #dcc48a;
+  border-color: #dcc48a;
+}
+.outroCta:hover .arrow {
+  transform: translateX(6px);
 }
 
 @media (max-width: 900px) {

@@ -168,7 +168,10 @@ export function Landing({ lang, t }: { lang: Locale; t: Dictionary }) {
         </p>
         <Clocks labels={L.footer.clocks} />
         <a href={`/${lang}/app`} className={s.outroCta}>
-          {t.sig.cta} →
+          {t.sig.cta}
+          <span className={s.arrow} aria-hidden>
+            →
+          </span>
         </a>
       </section>
     </>

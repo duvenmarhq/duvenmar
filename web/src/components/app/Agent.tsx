@@ -10,6 +10,7 @@ import { useSession } from "@/lib/wallet/Session";
 import { useWallet } from "@/lib/wallet/WalletProvider";
 import u from "./ui.module.css";
 import a from "./Agent.module.css";
+import { HourStrip } from "./HourStrip";
 
 type Row = { n: number; kind: string; name: string; tokens: number; provider: number; paid: number; state: "running" | "done" | "wait"; error?: string | null };
 type View = { tag: "example" | "live"; id?: string; task: string; tier: string; rows: Row[]; status: string; answer: string | null; sources: string[]; plan: string[] };
@@ -418,6 +419,7 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
           </section>
         </div>
       </div>
+      <HourStrip lang={lang} t={g.hour} />
     </>
   );
 }

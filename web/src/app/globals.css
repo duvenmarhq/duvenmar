@@ -237,3 +237,33 @@ html.lenis body {
 :lang(ko) {
   --f-cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR";
 }
+
+/* Page transition (see PlumbTransition): the old page dims while the thread drops, the new one settles. */
+#main {
+  transition:
+    opacity 260ms var(--ease),
+    filter 260ms var(--ease);
+}
+html[data-nav="out"] #main {
+  opacity: 0.4;
+  filter: blur(3px) saturate(0.6);
+}
+html[data-nav="in"] #main {
+  animation: plumb-in 640ms var(--ease) backwards;
+}
+@keyframes plumb-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main {
+    transition: none;
+  }
+  html[data-nav] #main {
+    opacity: 1;
+    filter: none;
+    animation: none;
+  }
+}

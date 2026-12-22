@@ -224,3 +224,19 @@
   font-size: 13px;
   color: var(--muted);
 }
+/* Phones: tighter code, and a shadow on the right edge while more code sits off-screen. */
+@media (max-width: 600px) {
+  .pre {
+    font-size: 12px;
+    line-height: 1.65;
+    padding: 16px;
+    margin-inline: -4px;
+    background:
+      linear-gradient(90deg, rgb(11 15 13), rgb(11 15 13 / 0)) 0 0 / 28px 100% no-repeat local,
+      linear-gradient(270deg, rgb(11 15 13), rgb(11 15 13 / 0)) 100% 0 / 28px 100% no-repeat local,
+      linear-gradient(90deg, rgb(0 0 0 / 0.55), transparent) 0 0 / 16px 100% no-repeat scroll,
+      linear-gradient(270deg, rgb(0 0 0 / 0.55), transparent) 100% 0 / 16px 100% no-repeat scroll,
+      rgba(11, 15, 13, 0.6);
+    -webkit-overflow-scrolling: touch;
+  }
+}

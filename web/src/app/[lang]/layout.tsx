@@ -6,6 +6,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { zalando, redditMono } from "@/lib/fonts";
 import { PREFS_SCRIPT } from "@/lib/prefs-script";
 import { SITE_URL } from "@/lib/site";
+import { PlumbTransition } from "@/components/site/PlumbTransition";
 
 
 const OG = { url: "/og.jpg", width: 1200, height: 630, alt: "Duvenmar: an AI agent with a price on every step" };
@@ -53,6 +54,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {t.a11y.skip}
         </a>
         {children}
+        <PlumbTransition />
       </body>
     </html>
   );

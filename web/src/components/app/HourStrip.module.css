@@ -1,0 +1,126 @@
+.strip {
+  margin-top: 16px;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(220, 196, 138, 0.07), transparent 55%),
+    var(--panel);
+  display: grid;
+  gap: 22px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.label {
+  color: var(--fg-2);
+}
+.track {
+  position: relative;
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+}
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  border-radius: 2px;
+  transition: width 900ms linear;
+}
+.tick {
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 10px;
+  background: var(--line-strong);
+}
+/* The plumb bob riding the hour: a short thread and a brass drop. */
+.bob {
+  position: absolute;
+  top: -14px;
+  width: 10px;
+  height: 22px;
+  margin-left: -5px;
+  transition: left 900ms linear;
+  z-index: 1;
+}
+.bob::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 12px;
+  background: var(--accent);
+}
+.bob::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: 0;
+  width: 8px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  box-shadow: 0 0 14px rgba(220, 196, 138, 0.45);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.facts div {
+  display: grid;
+  gap: 6px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.facts dd {
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 2.2vw, 32px);
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+.note {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 72ch;
+}
+.link {
+  display: inline-block;
+  padding-block: 6px;
+  color: var(--fg);
+  white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--t-fast) var(--ease);
+}
+.link:hover {
+  background-size: 100% 1px;
+}
+@media (max-width: 800px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .bob {
+    transition: none;
+  }
+}

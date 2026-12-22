@@ -274,3 +274,21 @@
   line-height: 1.55;
   white-space: normal;
 }
+/* Phones: example prompts scroll sideways in one row instead of wrapping into a wall. */
+@media (max-width: 640px) {
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+    padding-right: 40px;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}

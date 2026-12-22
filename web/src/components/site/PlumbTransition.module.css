@@ -1,0 +1,50 @@
+.veil {
+  --x: 50vw;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* The thread hangs from the top edge at the click point; the bob rides its lower end. */
+.thread {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, rgb(220 196 138 / 0.15), #dcc48a 60%);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  opacity: 0;
+}
+.bob {
+  position: absolute;
+  left: -5px;
+  bottom: -12px;
+  width: 11px;
+  height: 14px;
+  background: #dcc48a;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  box-shadow: 0 0 22px rgb(220 196 138 / 0.6);
+}
+.veil[data-state="out"] .thread {
+  opacity: 1;
+  transform: scaleY(0.62);
+  transition:
+    transform 320ms cubic-bezier(0.3, 0, 0.2, 1),
+    opacity 120ms linear;
+}
+/* The new page is in: the thread drops through the bottom edge and is gone. */
+.veil[data-state="in"] .thread {
+  opacity: 0;
+  transform: translateY(105%) scaleY(1);
+  transition:
+    transform 620ms cubic-bezier(0.55, 0, 0.25, 1),
+    opacity 300ms linear 320ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .veil {
+    display: none;
+  }
+}

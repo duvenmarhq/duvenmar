@@ -113,7 +113,8 @@
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .seg button:hover:not(:disabled) {
-  background: var(--glass);
+  background: rgb(236 232 222 / 0.1);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
   color: var(--fg);
 }
 .seg button[aria-pressed="true"],
