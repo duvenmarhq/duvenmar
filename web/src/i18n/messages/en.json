@@ -201,6 +201,24 @@
           "Honest edges",
           "USDG can be frozen by its issuer. Prompts pass through our servers and model providers. We say so."
         ]
+      ],
+      "caps": [
+        [
+          "20 USDG",
+          "per wallet, per hour"
+        ],
+        [
+          "100 USDG",
+          "for everyone, per hour"
+        ],
+        [
+          "3 h",
+          "withdraw delay"
+        ],
+        [
+          "0",
+          "proxies or upgrade keys"
+        ]
       ]
     },
     "token": {

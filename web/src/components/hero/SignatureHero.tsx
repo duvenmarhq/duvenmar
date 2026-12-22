@@ -135,7 +135,7 @@ export function SignatureHero({ lang, t }: { lang: Locale; t: Dictionary }) {
               <br />
               <ScrambleText text={g.tr2} delay={450} />
             </p>
-            <Link href={`/${lang}/app`} className={s.pill}>
+            <Link href={`/${lang}/app?example=1`} className={s.pill}>
               <ScrambleText text={g.cta} delay={600} />
               <span className={s.arrow} aria-hidden>
                 →

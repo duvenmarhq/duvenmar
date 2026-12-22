@@ -171,6 +171,7 @@
 }
 :global(html[data-chrome-away]) .logo:not(:focus-within):not(:focus),
 :global(html[data-chrome-away]) .dock:not(:focus-within),
+:global(html[data-chrome-away]) .inline:not(:focus-within),
 :global(html[data-chrome-away]) .scrim {
   transform: translateY(-140%);
   opacity: 0;
@@ -189,5 +190,59 @@
     opacity: 0;
     transform: translateY(-8px);
     pointer-events: none;
+  }
+}
+
+/* Desktop: the three places most people want, one click away; the round menu keeps the rest. */
+.inline {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .inline {
+    position: fixed;
+    z-index: 30;
+    top: 48px;
+    right: 112px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgb(11 15 13 / 0.55);
+    border: 1px solid rgba(236, 232, 222, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+      transform var(--t-med) var(--ease),
+      opacity var(--t-med) var(--ease);
+  }
+  .inline a {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(236, 232, 222, 0.8);
+    transition:
+      background-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease),
+      transform var(--t-fast) var(--ease);
+  }
+  .inline a:hover {
+    background: #ece8de;
+    color: #0b0f0d;
+    transform: translateY(2px);
+  }
+  .inline a[aria-current="page"] {
+    color: #dcc48a;
+  }
+  .inline a[aria-current="page"]:hover {
+    background: #dcc48a;
+    color: #0b0f0d;
   }
 }

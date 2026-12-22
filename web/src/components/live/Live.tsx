@@ -5,15 +5,15 @@ import { useNow } from "@/lib/hooks";
 
 export function LiveBlock() {
   const [v, , down] = usePoll(getBlock, 4000);
-  return <span className="num">{v ? `#${v.toLocaleString("en-US")}` : down ? "—" : "…"}</span>;
+  return <span className="num">{v ? `#${v.toLocaleString("en-US")}` : down ? "·" : "…"}</span>;
 }
 export function LiveGas() {
   const [v, , down] = usePoll(getGasGwei, 10000);
-  return <span className="num">{v !== null ? `${v.toFixed(4)} gwei` : down ? "—" : "…"}</span>;
+  return <span className="num">{v !== null ? `${v.toFixed(4)} gwei` : down ? "·" : "…"}</span>;
 }
 export function LiveSupply() {
   const [v, , down] = usePoll(getUsdgSupply, 30000);
-  return <span className="num">{v !== null ? `${v.toLocaleString("en-US")} USDG` : down ? "—" : "…"}</span>;
+  return <span className="num">{v !== null ? `${v.toLocaleString("en-US")} USDG` : down ? "·" : "…"}</span>;
 }
 export function SlotCountdown() {
   const now = useNow();

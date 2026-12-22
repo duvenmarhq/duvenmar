@@ -4,6 +4,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { Motion } from "@/components/landing/Motion";
 import { Chrome } from "@/components/site/Chrome";
 import { Footer } from "@/components/site/Footer";
+import { LotMark } from "@/components/site/LotMark";
 import s from "./Page.module.css";
 
 type Tone = "hero" | "brass" | "night" | "proof" | "ember" | "ink";
@@ -38,7 +39,9 @@ export function Shell({
         <header className={s.head}>
           <div>
             <p className={s.kick}>
-              <span className="num">{no}</span>
+              <span className={s.kickMark} data-no={no} aria-hidden>
+                <LotMark size={16} />
+              </span>
               <i aria-hidden />
               {kicker}
             </p>

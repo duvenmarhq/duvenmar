@@ -15,7 +15,7 @@ export default async function Analytics({ params }: PageProps<"/[lang]/analytics
           {[a.tasks, a.steps, a.charged, a.wallets, a.roots].map((k) => (
             <div key={k} className={u.tile}>
               <small className="mono">{k}</small>
-              <b style={{ color: "var(--muted)" }}>—</b>
+              <b style={{ color: "var(--muted)" }}>·</b>
               <small>{a.atLaunch}</small>
             </div>
           ))}

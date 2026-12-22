@@ -11,7 +11,7 @@ export function OffPlumb({ home = "/" }: { home?: string }) {
       </div>
       <p className="mono">404</p>
       <h1 className={s.h1}>Off plumb.</h1>
-      <p className={s.lede}>This page does not exist. Lot is still swinging.</p>
+      <p className={s.lede}>This page does not exist. The plumb bob is still swinging.</p>
       <Link href={home} className={s.btn}>
         Back home <span aria-hidden>→</span>
       </Link>

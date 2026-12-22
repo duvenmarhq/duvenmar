@@ -133,6 +133,15 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
     setExN(0);
     setView({ tag: "example", task: g.examples[0], tier: g.tiers[0], rows: [], status: "running", answer: null, sources: [], plan: EX_PLAN });
   };
+  // Arriving from "Run a task" before launch: show what a run looks like straight away.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("example") !== "1") return;
+    window.history.replaceState(null, "", window.location.pathname);
+    const id = setTimeout(() => play(), 700);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const stop = () => {
     if (view?.tag === "live" && view.id) gw.stop(view.id).catch(() => {});
     else setView((v) => (v ? { ...v, status: "stopped" } : v));
@@ -369,9 +378,9 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
                         <br />
                         <span className={u.mut}>{on && s.tokens ? `${s.tokens.toLocaleString("en-US")} ${g.tokens}` : on ? g.free : "·"}</span>
                       </td>
-                      <td className="num">{on ? usd4(s.provider) : "—"}</td>
+                      <td className="num">{on ? usd4(s.provider) : "·"}</td>
                       <td className="num" style={{ textAlign: "right" }}>
-                        {on ? fmtMicro(s.paid) : "—"}
+                        {on ? fmtMicro(s.paid) : "·"}
                       </td>
                     </tr>
                   );

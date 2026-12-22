@@ -66,6 +66,16 @@ export function Chrome({ lang, t }: { lang: Locale; t: Dictionary }) {
       <Link href={`/${lang}`} className={s.logo} aria-label="Duvenmar home">
         <LotMark size={30} />
       </Link>
+      <nav className={s.inline} aria-label={t.a11y.menu}>
+        {["/proof", "/docs", "/app"].map((h) => nav.find(([, x]) => x === h)!).map(([label, href]) => {
+          const to = `/${lang}${href}`;
+          return (
+            <Link key={href} href={to} aria-current={pathname === to ? "page" : undefined}>
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
       <div className={s.dock}>
         <button className={s.round} aria-expanded={open} aria-label={open ? t.a11y.close : t.a11y.menu} onClick={() => setOpen((v) => !v)}>
           <span className={s.dots} data-open={open} aria-hidden>

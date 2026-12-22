@@ -29,7 +29,7 @@ export default async function Roadmap({ params }: PageProps<"/[lang]/roadmap">) 
           </li>
         ))}
       </ol>
-      <Block no="—" title={p.changelog}>
+      <Block no="·" title={p.changelog}>
         <div>
           {LOG.map(([date, area, text]) => (
             <div key={date + area} className={`${u.row} ${r.log}`}>

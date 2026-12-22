@@ -58,12 +58,20 @@
 }
 .rail a::before {
   content: "";
+  transition: width var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
   position: absolute;
   left: -18px;
   top: 50%;
   width: 7px;
   height: 1px;
   background: var(--line-strong);
+}
+.rail a[data-at] {
+  color: var(--fg);
+}
+.rail a[data-at]::before {
+  width: 12px;
+  background: var(--accent);
 }
 .rail a[aria-current] {
   color: var(--fg);

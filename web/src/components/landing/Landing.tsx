@@ -96,9 +96,16 @@ export function Landing({ lang, t }: { lang: Locale; t: Dictionary }) {
         <div className={s.split}>
           <div>
             <Head {...L.diff} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={s.lotSide} src="/img/lot-p7-present.webp" alt="" aria-hidden loading="lazy" width={504} height={504} />
+            <div className={s.signWrap}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={s.lotSide} src="/img/lot-p7-present.webp" alt="" aria-hidden loading="lazy" width={504} height={504} />
+              <span className={s.sign} aria-hidden>
+                20
+                <small>USDG/h</small>
+              </span>
+            </div>
           </div>
+          <div className={s.diffCol}>
           <dl className={s.diff} data-stagger>
             {L.diff.items.map(([title, body], i) => (
               <div key={title}>
@@ -110,6 +117,15 @@ export function Landing({ lang, t }: { lang: Locale; t: Dictionary }) {
               </div>
             ))}
           </dl>
+          <ul className={s.caps} data-stagger>
+            {L.diff.caps.map(([v, label]) => (
+              <li key={label}>
+                <b className="num">{v}</b>
+                <span className="mono">{label}</span>
+              </li>
+            ))}
+          </ul>
+          </div>
         </div>
       </section>
 
@@ -167,7 +183,7 @@ export function Landing({ lang, t }: { lang: Locale; t: Dictionary }) {
           {L.footer.big}
         </p>
         <Clocks labels={L.footer.clocks} />
-        <a href={`/${lang}/app`} className={s.outroCta}>
+        <a href={`/${lang}/app?example=1`} className={s.outroCta}>
           {t.sig.cta}
           <span className={s.arrow} aria-hidden>
             →

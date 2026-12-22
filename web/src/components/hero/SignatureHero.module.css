@@ -89,8 +89,8 @@
   gap: 10px;
 }
 .pill:hover {
-  background: #ece8de;
-  border-color: #ece8de;
+  background: #dcc48a;
+  border-color: #dcc48a;
   color: #0b0f0d;
   transform: translateY(2px);
 }
@@ -390,7 +390,7 @@
 }
 .readings .mono {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--fg-2);
 }
 .headline {
   position: absolute;
@@ -583,7 +583,12 @@
     bottom: calc(14% - 52px);
   }
   .readings > :last-child {
-    justify-self: start;
+    display: none;
+  }
+  /* The plumb line passes behind the headline instead of through it. */
+  .plumb {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0 43%, transparent 45% 62%, #000 64%);
+    mask-image: linear-gradient(to bottom, #000 0 43%, transparent 45% 62%, #000 64%);
   }
   .bl {
     flex-direction: column;

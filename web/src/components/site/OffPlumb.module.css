@@ -15,11 +15,20 @@
   transform-origin: 50% 0;
   animation: swing 2.8s ease-in-out infinite alternate;
   margin-bottom: 4px;
+  /* The bob's dark studio backdrop drops out against the page's own glow. */
+  mix-blend-mode: lighten;
 }
 .swing img {
   width: min(170px, 22svh);
   height: auto;
-  mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0, #000 14%, #000 78%, transparent 96%),
+    linear-gradient(to right, transparent 22%, #000 36%, #000 64%, transparent 78%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0, #000 14%, #000 78%, transparent 96%),
+    linear-gradient(to right, transparent 22%, #000 36%, #000 64%, transparent 78%);
+  mask-composite: intersect;
 }
 @keyframes swing {
   from {
@@ -36,6 +45,7 @@
   line-height: 0.9;
 }
 .lede {
+  margin-top: 20px;
   color: rgba(236, 232, 222, 0.72);
   font-size: 18px;
 }

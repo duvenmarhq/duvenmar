@@ -58,7 +58,7 @@ export function Settings({ lang, t }: { lang: Locale; t: Dictionary }) {
               <span>{g.session}</span>
             </div>
             <div className={u.stack}>
-              <p className="num">{w.address ? short(w.address) : "—"}</p>
+              <p className="num">{w.address ? short(w.address) : "·"}</p>
               <p className={u.mut}>{t.app.w.siwe}</p>
               {ss.signedIn ? (
                 <button className={u.ghost} onClick={ss.signOut}>

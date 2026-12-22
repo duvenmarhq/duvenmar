@@ -18,7 +18,7 @@ export function Credits({ t }: { lang: Locale; t: Dictionary }) {
           <ul style={{ display: "grid", gap: 10, listStyle: "none" }}>
             {g.points.map((p) => (
               <li key={p} className={u.mut} style={{ display: "flex", gap: 10 }}>
-                <span style={{ color: "var(--accent)" }}>—</span>
+                <span style={{ color: "var(--accent)" }}>·</span>
                 {p}
               </li>
             ))}

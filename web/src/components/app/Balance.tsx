@@ -11,7 +11,7 @@ import b from "./Balance.module.css";
 
 const GAS_KEEP = 0.0003; // ETH kept for gas when paying with ETH and pressing Max
 const parse = (v: string) => Number(v.replace(",", "."));
-const fmt = (n: number | null, d: number) => (n === null ? "—" : n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: Math.min(2, d) }));
+const fmt = (n: number | null, d: number) => (n === null ? "·" : n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: Math.min(2, d) }));
 
 export function Balance({ lang, t }: { lang: Locale; t: Dictionary }) {
   const g = t.app.bal;
@@ -44,7 +44,7 @@ export function Balance({ lang, t }: { lang: Locale; t: Dictionary }) {
               </svg>
               <div className={b.read}>
                 <span className={u.label}>{g.vault}</span>
-                <span className={u.big}>{gb ? m2(gb.spendable) : "—"}</span>
+                <span className={u.big}>{gb ? m2(gb.spendable) : "·"}</span>
                 <span className="ui-badge" data-s={gb && ss.me?.vault ? "ok" : "warn"}>
                   {gb && ss.me?.dev ? g.testBalance : g.atLaunch}
                 </span>
@@ -53,7 +53,7 @@ export function Balance({ lang, t }: { lang: Locale; t: Dictionary }) {
             <dl className={b.kv}>
               <div>
                 <dt>{g.spendable}</dt>
-                <dd className="num">{gb ? m2(gb.spendable) : "—"}</dd>
+                <dd className="num">{gb ? m2(gb.spendable) : "·"}</dd>
               </div>
               {gb && (
                 <>
@@ -69,11 +69,11 @@ export function Balance({ lang, t }: { lang: Locale; t: Dictionary }) {
               )}
               <div>
                 <dt>{g.wallet} · USDG</dt>
-                <dd className="num">{w.address ? fmt(w.balances.usdg, 2) : "—"}</dd>
+                <dd className="num">{w.address ? fmt(w.balances.usdg, 2) : "·"}</dd>
               </div>
               <div>
                 <dt>{g.wallet} · ETH</dt>
-                <dd className="num">{w.address ? fmt(w.balances.eth, 5) : "—"}</dd>
+                <dd className="num">{w.address ? fmt(w.balances.eth, 5) : "·"}</dd>
               </div>
             </dl>
             {!w.address && <p className={u.mut}>{g.connectFirst}</p>}

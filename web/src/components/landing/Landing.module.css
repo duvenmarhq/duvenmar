@@ -51,6 +51,7 @@
 }
 .lotSide {
   width: min(260px, 60%);
+  height: auto;
   margin-top: 48px;
   border-radius: 14px;
   mask-image: radial-gradient(closest-side, #000 70%, transparent);
@@ -591,4 +592,82 @@
 }
 .feed .row > * {
   white-space: nowrap;
+}
+/* Why it holds: the claims, then the numbers that back them, read off a ruler. */
+.diffCol {
+  display: grid;
+  gap: clamp(48px, 7vh, 80px);
+  align-content: start;
+}
+.caps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 26px;
+  background:
+    repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 64px) 0 0 / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 8px) 0 0 / 100% 4px no-repeat;
+  border-top: 1px solid var(--line-strong);
+}
+.caps li {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  max-width: 16ch;
+}
+.caps b {
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.caps span {
+  font-size: 11.5px;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+/* Lot holds up the hourly cap, engraved on the brass plate. */
+.signWrap {
+  position: relative;
+  container-type: inline-size;
+  width: min(360px, 72%);
+  margin-top: 48px;
+}
+.signWrap .lotSide {
+  width: 100%;
+  margin-top: 0;
+}
+.sign {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  font-family: var(--font-mono);
+  font-size: 8.5cqi;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgb(52 40 18 / 0.82);
+  text-shadow: 0 1px 0 rgb(255 240 200 / 0.35);
+  pointer-events: none;
+  left: 36%;
+  width: 29%;
+  top: 54%;
+  height: 19%;
+}
+.sign small {
+  margin-top: 1.5cqi;
+  font-size: 3.1cqi;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 900px) {
+  .caps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
 }

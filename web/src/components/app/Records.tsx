@@ -138,7 +138,7 @@ export function Records({ lang, t }: { lang: Locale; t: Dictionary }) {
           <dl className={r.kv}>
             <div>
               <dt>{g.leaf}</dt>
-              <dd className="num">{open.proof?.leaf ?? "—"}</dd>
+              <dd className="num">{open.proof?.leaf ?? "·"}</dd>
             </div>
             <div>
               <dt>{g.root}</dt>
@@ -146,7 +146,7 @@ export function Records({ lang, t }: { lang: Locale; t: Dictionary }) {
             </div>
             <div>
               <dt>{g.path}</dt>
-              <dd className="num">{open.proof?.proof ? `${open.proof.proof.length} × keccak256` : "—"}</dd>
+              <dd className="num">{open.proof?.proof ? `${open.proof.proof.length} × keccak256` : "·"}</dd>
             </div>
             {open.proof?.tx && (
               <div>
