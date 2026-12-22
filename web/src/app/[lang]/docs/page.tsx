@@ -2,6 +2,7 @@ import { Shell } from "@/components/page/Shell";
 import { loadPage, pageMeta } from "@/lib/page";
 import u from "@/components/page/ui.module.css";
 import d from "./docs.module.css";
+import { DocsNav } from "./DocsNav";
 
 export const generateMetadata = ({ params }: PageProps<"/[lang]/docs">) => pageMeta(params, "docs", "/docs");
 
@@ -21,15 +22,7 @@ export default async function Docs({ params }: PageProps<"/[lang]/docs">) {
   return (
     <Shell lang={lang} t={t} tone="ink" no="D" kicker={p.kicker} title={p.title} lede={p.lede}>
       <div className={d.layout}>
-        <nav className={d.nav} aria-label="Docs">
-          <p className="mono">On this page</p>
-          {SECTIONS.map(([id, label], i) => (
-            <a key={id} href={`#${id}`}>
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              {label}
-            </a>
-          ))}
-        </nav>
+        <DocsNav sections={SECTIONS} label="Docs" />
         <article className={`${u.prose} ${d.article}`} lang="en">
           <section id="quickstart">
             <h2>Quickstart</h2>

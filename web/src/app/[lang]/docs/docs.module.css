@@ -37,6 +37,87 @@
 .nav a:hover span {
   color: var(--accent);
 }
+/* The rail: ticks at every section, a brass thread down to the bob at the current one. */
+.rail {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding-left: 22px;
+}
+.rail::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.rail a {
+  position: relative;
+}
+.rail a::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  width: 7px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.rail a[aria-current] {
+  color: var(--fg);
+}
+.rail a[aria-current] span {
+  color: var(--accent);
+}
+.thread {
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, rgb(220 196 138 / 0.15), var(--accent));
+  transition:
+    height 520ms var(--ease),
+    opacity 300ms linear;
+}
+.bob {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 9px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  box-shadow: 0 0 12px rgb(220 196 138 / 0.5);
+  transition:
+    transform 520ms var(--ease),
+    opacity 300ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thread,
+  .bob {
+    transition: none;
+  }
+}
+/* Each section opens with a survey label: its number on a short tick rule. */
+.article {
+  counter-reset: sec;
+}
+.article section {
+  counter-increment: sec;
+}
+.article h2::before {
+  content: "§ " counter(sec, decimal-leading-zero);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
 .article {
   max-width: 720px;
 }
@@ -65,5 +146,9 @@
   }
   .nav {
     position: static;
+  }
+  .thread,
+  .bob {
+    display: none;
   }
 }

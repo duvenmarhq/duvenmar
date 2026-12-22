@@ -39,6 +39,7 @@ export function Chrome({ lang, t }: { lang: Locale; t: Dictionary }) {
         const y = window.scrollY;
         const away = y > 240 && y > last + 4;
         if (away || y < last - 4 || y <= 240) document.documentElement.toggleAttribute("data-chrome-away", away);
+        document.documentElement.toggleAttribute("data-scrolled", y > 240);
         last = y;
       });
     };
@@ -46,6 +47,7 @@ export function Chrome({ lang, t }: { lang: Locale; t: Dictionary }) {
     return () => {
       window.removeEventListener("scroll", onScroll);
       document.documentElement.removeAttribute("data-chrome-away");
+      document.documentElement.removeAttribute("data-scrolled");
     };
   }, []);
 

@@ -67,7 +67,12 @@ export function Block({ title, no, children, id }: { title: string; no?: string;
   return (
     <section className={s.block} id={id}>
       <h2 className={s.h2}>
-        {no && <span className="num">{no}</span>}
+        {no && (
+          <span className={`num ${s.mark}`}>
+            {no}
+            <i className={s.plumb} aria-hidden />
+          </span>
+        )}
         {title}
       </h2>
       <div>{children}</div>

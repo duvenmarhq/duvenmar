@@ -176,3 +176,18 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* Desktop, reading down the page: the language pill tucks away so it never sits on content.
+   It returns at the top, on hover over the menu button, or with keyboard focus. */
+@media (min-width: 901px) {
+  .prefsWrap {
+    transition:
+      opacity var(--t-fast) var(--ease),
+      transform var(--t-fast) var(--ease);
+  }
+  :global(html[data-scrolled]) .dock:not(:hover):not(:focus-within) .prefsWrap {
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+  }
+}

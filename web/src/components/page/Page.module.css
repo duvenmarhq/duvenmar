@@ -76,6 +76,72 @@
   color: var(--accent);
   letter-spacing: 0.06em;
 }
+/* Survey ruler along the top of every block: minor ticks every 12px, a major one every 96px. */
+.block {
+  position: relative;
+}
+.block::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 7px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 12px) 0 0 / 100% 4px no-repeat;
+  opacity: 0.9;
+}
+/* Section mark: the number with a plumb line hanging from it. */
+.mark {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.plumb {
+  position: relative;
+  width: 1px;
+  height: 34px;
+  margin-top: 2px;
+  background: linear-gradient(to bottom, rgb(220 196 138 / 0.2), var(--accent));
+  transform-origin: 50% 0;
+}
+.plumb::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: -9px;
+  width: 9px;
+  height: 11px;
+  background: var(--accent);
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  box-shadow: 0 0 12px rgb(220 196 138 / 0.45);
+}
+/* The line settles as its block scrolls in (where the browser supports scroll-driven animation). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .plumb {
+      animation: swing linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes swing {
+  0% {
+    transform: rotate(14deg);
+  }
+  45% {
+    transform: rotate(-7deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
 @media (max-width: 900px) {
   .head,
   .block {

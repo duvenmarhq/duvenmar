@@ -60,7 +60,7 @@ export default async function Proof({ params }: PageProps<"/[lang]/proof">) {
         </dl>
       </Block>
       <Block no="03" title={p.limits}>
-        <dl className={u.kv}>
+        <dl className={`${u.kv} ${u.gauge}`}>
           {[
             [p.capAcc, "20 USDG"],
             [p.capHour, "100 USDG"],

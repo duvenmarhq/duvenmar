@@ -38,9 +38,9 @@ export function LedgerFeed({ t }: { t: Dictionary["land"]["feed"] }) {
           <span role="cell" className="num">
             {slotLabel(0)}
           </span>
-          <span role="cell" className="num">—</span>
-          <span role="cell" className="num">—</span>
-          <span role="cell" className="num">—</span>
+          <span role="cell" className="num">·</span>
+          <span role="cell" className="num">·</span>
+          <span role="cell" className="num">·</span>
           <span role="cell">
             <i className={s.dot} data-open /> {t.pending}
           </span>

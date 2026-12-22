@@ -222,7 +222,7 @@
   margin-bottom: 12px;
 }
 .feed .row {
-  grid-template-columns: 1.6fr 0.5fr 0.7fr 0.7fr 1fr;
+  grid-template-columns: minmax(0, 1.5fr) 0.5fr 0.7fr 0.9fr max-content;
 }
 .dot {
   display: inline-block;
@@ -524,12 +524,26 @@
   }
   .row,
   .feed .row {
-    grid-template-columns: 1.6fr 0.9fr 0.9fr;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     font-size: 13px;
   }
+  .feed .row > * {
+    white-space: nowrap;
+  }
   .row > :nth-child(2),
-  .row > :nth-child(3) {
+  .row > :nth-child(3),
+  .feed .row > :nth-child(4) {
     display: none;
+  }
+  .feed .row > :nth-child(3) {
+    display: block;
+  }
+  .exRow .exTag {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .exRow {
+    padding-block: 8px;
   }
   .road,
   .clocks {
@@ -565,4 +579,16 @@
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--muted);
+}
+/* The example row keeps slot and root on one line; its tag sits above the slot. */
+.exRow .exTag {
+  display: block;
+  width: max-content;
+  margin-bottom: 4px;
+}
+.exRow {
+  padding-block: 10px;
+}
+.feed .row > * {
+  white-space: nowrap;
 }
