@@ -13,7 +13,7 @@ export default async function Privacy({ params }: PageProps<"/[lang]/privacy">) 
         <h2>What we keep</h2>
         <p>Your wallet address, your task records (task text, steps, tokens, prices, time) and files you upload. Files are deleted automatically after 7 days.</p>
         <h2>What leaves our servers</h2>
-        <p>Prompts and files are sent to the model and search providers needed to run your task. This is not private AI.</p>
+        <p>Prompts and files are sent to the model provider (OpenRouter) needed to run your task. Web search queries the agent writes go to Brave Search; results are used for that task only, and when it ends we keep just the result links. This is not private AI.</p>
         <h2>What is public on chain</h2>
         <p>Hourly Merkle roots, hourly totals and each wallet&apos;s charge per hour. Anyone can see how much a wallet spent in a given hour.</p>
         <h2>What we never ask for</h2>

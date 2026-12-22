@@ -131,7 +131,7 @@ check = root == Vault.slots(slot).root`}</pre>
           <section id="limits">
             <h2>Limits and honesty</h2>
             <ul>
-              <li>Prompts and files pass through Duvenmar and the model and search providers. This is not private AI.</li>
+              <li>Prompts and files pass through Duvenmar and the model provider (OpenRouter); web search queries go to Brave Search. This is not private AI.</li>
               <li>Answers can be wrong. Nothing here is investment advice. Coin answers are facts, risk flags and sources only.</li>
               <li>Per-wallet usage per hour is public in settle data.</li>
               <li>USDG can be frozen by its issuer.</li>
