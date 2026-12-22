@@ -52,8 +52,12 @@ so no work is ever run that the chain cannot charge.
 - Web reader: http(s) on 80/443 only, every resolved address must be public, the socket is pinned to the vetted address
   (no DNS rebinding), redirects re-vetted, 2 MB / 10 s limits. In production run the gateway as its own OS user.
 - Free try: 1 Fast task per IP (/64) per day, no search, $0.02 cap, $2/day global ceiling.
+- Web search (`SEARCH_PROVIDER` = brave, exa or tavily, off by default): each query is its own priced Tool step.
+  Before it runs it holds twice the list price against the task cap, the wallet's hour and the balance.
+  The key is sent only in a request header; redirects are refused; results are clipped to 8 entries.
+  Results are kept for the running task only: when a task ends, or stays paused for a day, only the URLs remain.
 
 ## Not done yet
 
-- Web search provider (off until a provider's terms are checked), PDF reading, Pons token indexer.
+- PDF reading, Pons token indexer.
 - Overnight (batch) mode.

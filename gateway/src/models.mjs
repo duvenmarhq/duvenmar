@@ -77,13 +77,14 @@ export async function chat(tier, messages, tools, signal) {
 /* Deterministic stand-in for tests: plan → one tool call per enabled tool → answer. */
 function mockChat(tier, messages, tools) {
   const toolMsgs = messages.filter((m) => m.role === "tool").length;
-  const names = (tools || []).map((t) => t.function.name);
+  // Search first when it is offered, the way a real run starts.
+  const names = (tools || []).map((t) => t.function.name).sort((a, b) => (b === "web_search") - (a === "web_search"));
   const tokensIn = JSON.stringify(messages).length >> 2;
   const base = { model: tier.models[0], tokensIn, tokensOut: 120 };
   const usd = tokensIn * 1e-7 + 120 * 5e-7;
   if (toolMsgs < Math.min(names.length, 2)) {
     const name = names[toolMsgs];
-    const args = name === "chain_read" ? { address: "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168", what: "token" } : name === "read_file" ? { id: "first" } : { url: "https://example.com/" };
+    const args = name === "chain_read" ? { address: "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168", what: "token" } : name === "read_file" ? { id: "first" } : name === "web_search" ? { query: "Robinhood Chain USDG" } : { url: "https://example.com/" };
     return { ...base, usd, message: { role: "assistant", content: toolMsgs ? null : "Plan: read the sources, then answer.", tool_calls: [{ id: `c${toolMsgs}`, type: "function", function: { name, arguments: JSON.stringify(args) } }] } };
   }
   return { ...base, usd, message: { role: "assistant", content: "Mock answer based on the tool results above.\n\nSources: example" } };

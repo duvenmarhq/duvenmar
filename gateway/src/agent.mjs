@@ -4,6 +4,7 @@ import { db } from "./db.mjs";
 import { config } from "./config.mjs";
 import { TIERS, chat, maxCallUsd, priceOf } from "./models.mjs";
 import { toolDefs, runTool } from "./tools/index.mjs";
+import { searchEnabled, searchUsd } from "./tools/search.mjs";
 import { addRecord, slotOf } from "./records.mjs";
 import { hold, release, releaseTask, paidMicro, balanceOf, hourRoom } from "./ledger.mjs";
 
@@ -58,7 +59,7 @@ async function run(id) {
   const tools = JSON.parse(t.tools);
   const state = JSON.parse(t.state);
   const account = t.account || "";
-  const defs = toolDefs(tools, { search: !t.free && config.searchProvider !== "none" });
+  const defs = toolDefs(tools, { search: !t.free && searchEnabled() });
   const messages = state.messages || [
     { role: "system", content: SYSTEM },
     { role: "user", content: t.text + (state.fileIds.length ? `\n\n(Attached files: ${state.fileIds.join(", ")})` : "") },
@@ -71,6 +72,8 @@ async function run(id) {
 
   const save = () => setTask(id, { spent_micro: spent, sources: JSON.stringify([...sources]), state: JSON.stringify({ ...state, messages }) });
   const finish = (status, extra = {}) => {
+    // Paused tasks keep search results so they can continue; ended tasks keep only the result URLs.
+    if (!status.startsWith("paused")) forgetSearchResults(messages);
     save();
     const cols = { status };
     if (extra.answer !== undefined) cols.answer = extra.answer;
@@ -129,17 +132,31 @@ async function run(id) {
           args = JSON.parse(c.function.arguments || "{}");
         } catch {}
         emit(id, "step", { n: steps + 1, kind: "Tool", name: c.function.name, state: "running", args });
-        const out = await runTool(c.function.name, args, { account, fileIds: state.fileIds }).catch((e) => ({ result: { error: e.message }, usd: 0 }));
+        // A paid tool holds twice its list price first, so a provider that bills a little more still fits.
+        let toolHold = null;
+        let blocked = null;
+        if (c.function.name === "web_search") {
+          const maxTool = paidMicro(searchUsd() * 2);
+          if (spent + maxTool > t.cap_micro) blocked = "task_cap_reached";
+          else if (account && hourRoom(account, slotOf(Date.now())) < maxTool) blocked = "hour_cap_reached";
+          else if (account && !(toolHold = await hold(account, id, maxTool))) blocked = "balance_too_low";
+        }
+        const out = blocked
+          ? { result: { error: blocked }, usd: 0 }
+          : await runTool(c.function.name, args, { account, fileIds: state.fileIds, free: !!t.free, signal: ctl.signal })
+              .catch((e) => ({ result: { error: e.message }, usd: 0 }))
+              .finally(() => release(toolHold));
         const tpaid = paidMicro(out.usd);
         spent += tpaid;
         const trec = addRecord({ taskId: id, account, kind: "Tool", name: c.function.name, providerUsd: out.usd, paid: tpaid });
         steps++;
         if (out.source) sources.add(out.source);
+        // Search result URLs become sources only when the model reads them; the query itself is not a source.
         emit(id, "step", { n: steps, kind: "Tool", name: c.function.name, tokens: 0, provider: out.usd, paid: tpaid, record: trec.id, state: "done", source: out.source || null, error: out.result?.error || null });
         messages.push({
           role: "tool",
           tool_call_id: c.id,
-          content: `<tool_output untrusted="true">\n${JSON.stringify(out.result).slice(0, 24_000)}\n</tool_output>`,
+          content: `<tool_output untrusted="true"${out.search ? ' kind="search"' : ""}>\n${JSON.stringify(out.result).slice(0, 24_000)}\n</tool_output>`,
         });
       }
       save();
@@ -150,10 +167,41 @@ async function run(id) {
   }
 }
 
+const SEARCH_OPEN = '<tool_output untrusted="true" kind="search">';
+/** Replaces stored search results with their URLs only (titles and snippets are not kept after a task ends). */
+export function forgetSearchResults(messages) {
+  for (const m of messages) {
+    if (m.role !== "tool" || typeof m.content !== "string" || !m.content.startsWith(SEARCH_OPEN)) continue;
+    let urls = [];
+    try {
+      urls = (JSON.parse(m.content.slice(SEARCH_OPEN.length, m.content.lastIndexOf("</tool_output>"))).results || []).map((r) => r.url);
+    } catch {}
+    m.content = `<tool_output untrusted="true" kind="search-ended">\n${JSON.stringify({ urls })}\n</tool_output>`;
+  }
+  return messages;
+}
+
 /** On boot: tasks that were mid-run when the process stopped are marked failed (holds released). */
 export function recover() {
   for (const t of db.prepare("SELECT id FROM tasks WHERE status IN ('running','queued')").all()) {
     setTask(t.id, { status: "failed" });
     releaseTask(t.id);
   }
+  sweepSearch();
+  setInterval(sweepSearch, 60 * 60 * 1000).unref();
+}
+
+/** Ended tasks, and tasks left paused for over a day, keep only search result URLs. */
+export function sweepSearch(now = Date.now()) {
+  const rows = db
+    .prepare("SELECT id, state FROM tasks WHERE state LIKE ? AND status NOT IN ('running','queued') AND (status NOT LIKE 'paused%' OR updated < ?)")
+    // Inside the stored JSON the marker's quotes are escaped: kind=\"search\"
+    .all('%kind=\\"search\\"%', now - 24 * 60 * 60 * 1000);
+  for (const r of rows) {
+    const st = JSON.parse(r.state);
+    if (!st.messages) continue;
+    forgetSearchResults(st.messages);
+    db.prepare("UPDATE tasks SET state = ? WHERE id = ?").run(JSON.stringify(st), r.id);
+  }
+  return rows.length;
 }

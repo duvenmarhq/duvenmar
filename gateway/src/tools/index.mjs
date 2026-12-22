@@ -3,6 +3,7 @@ import { client } from "../chain.mjs";
 import { db } from "../db.mjs";
 import { config } from "../config.mjs";
 import { fetchPage } from "./fetcher.mjs";
+import { webSearch } from "./search.mjs";
 
 const ERC20 = parseAbi([
   "function name() view returns (string)",
@@ -48,7 +49,7 @@ export function toolDefs(enabled, { search }) {
         type: "function",
         function: {
           name: "web_search",
-          description: "Search the web. Paid per query.",
+          description: "Search the web. Returns up to 8 results (title, url, snippet, date). Paid per query, so write one precise query and read the best pages with web_read.",
           parameters: { type: "object", properties: { query: { type: "string" } }, required: ["query"] },
         },
       });
@@ -65,7 +66,7 @@ export function toolDefs(enabled, { search }) {
   return d;
 }
 
-/** Runs a tool. Returns { result, usd, source } — usd is upstream cost (0 for our own tools). */
+/** Runs a tool. Returns { result, usd, source } — usd is upstream cost (0 for our own tools). Search also returns `sources` (result URLs). */
 export async function runTool(name, args, ctx) {
   if (name === "chain_read") {
     if (!isAddress(args.address || "")) return { result: { error: "invalid_address" }, usd: 0 };
@@ -92,8 +93,13 @@ export async function runTool(name, args, ctx) {
     }
   }
   if (name === "web_search") {
-    if (config.searchProvider === "none") return { result: { error: "search_unavailable" }, usd: 0 };
-    return { result: { error: "search_provider_not_implemented" }, usd: 0 };
+    if (ctx.free) return { result: { error: "search_unavailable" }, usd: 0 };
+    try {
+      const { results, usd } = await webSearch(String(args.query || ""), { signal: ctx.signal });
+      return { result: { query: String(args.query || "").slice(0, 400), results }, usd, sources: results.map((r) => r.url), search: true };
+    } catch (e) {
+      return { result: { error: e.message }, usd: 0 };
+    }
   }
   if (name === "read_file") {
     const f =
