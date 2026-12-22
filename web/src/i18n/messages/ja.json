@@ -452,7 +452,10 @@
           "now",
           [
             "duvenmar.com でサイト公開。",
-            "Robinhood Chain メインネットに DuvenVault をデプロイ。",
+            [
+              "Robinhood Chain メインネットに DuvenVault をデプロイ。",
+              "done"
+            ],
             "実際のモデルとウェブ検索を有効化。",
             "手数料スプリッター、バーン、CREDIT のステーキング、Desk。"
           ]

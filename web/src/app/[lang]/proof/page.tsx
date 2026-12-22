@@ -7,6 +7,7 @@ import { EXPLORER } from "@/lib/site";
 import u from "@/components/page/ui.module.css";
 
 const USDG = "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168";
+const VAULT = "0x90C934F0CD6DA14C2BA26Ed7C3247de4a0620646";
 export const generateMetadata = ({ params }: PageProps<"/[lang]/proof">) => pageMeta(params, "proof", "/proof");
 
 export default async function Proof({ params }: PageProps<"/[lang]/proof">) {
@@ -41,9 +42,9 @@ export default async function Proof({ params }: PageProps<"/[lang]/proof">) {
           <div>
             <dt>{p.vault}</dt>
             <dd>
-              <span className="ui-badge" data-s="warn">
-                {p.atLaunch}
-              </span>
+              <a className={u.line} href={`${EXPLORER}/address/${VAULT}`} target="_blank" rel="noopener noreferrer">
+                {VAULT.slice(0, 10)}…{VAULT.slice(-8)} ↗
+              </a>
             </dd>
           </div>
           <div>

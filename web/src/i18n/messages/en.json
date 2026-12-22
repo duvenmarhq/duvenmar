@@ -452,7 +452,10 @@
           "now",
           [
             "Website live at duvenmar.com.",
-            "DuvenVault deployed on Robinhood Chain mainnet.",
+            [
+              "DuvenVault deployed on Robinhood Chain mainnet.",
+              "done"
+            ],
             "Live models and web search switched on.",
             "Fee splitter, burn, staking for CREDIT and the Desk."
           ]

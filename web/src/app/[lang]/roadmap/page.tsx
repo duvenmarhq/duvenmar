@@ -7,6 +7,7 @@ export const generateMetadata = ({ params }: PageProps<"/[lang]/roadmap">) => pa
 
 // Milestones only, newest first. Small fixes and polish are left out.
 const LOG: [string, string, string][] = [
+  ["2026-12-22", "Contracts", "DuvenVault live on Robinhood Chain mainnet, caps 20 and 100 USDG per hour."],
   ["2026-12-22", "Agent", "Web search through Brave Search, priced as its own step."],
   ["2026-12-22", "Web", "Redesign of the landing, proof and docs: plumb-line transitions, ledger chain, Merkle path."],
   ["2026-12-22", "Keeper", "Hourly settlement on chain, fee sweep, hourly caps held in the gateway."],
@@ -22,8 +23,12 @@ const LOG: [string, string, string][] = [
 export default async function Roadmap({ params }: PageProps<"/[lang]/roadmap">) {
   const { lang, t } = await loadPage(params);
   const p = t.pg.roadmap;
-  const phases = p.phases as [string, "done" | "now" | "next" | "later", string[]][];
-  const all = phases.flatMap(([, st, items]) => items.map(() => st));
+  type St = "done" | "now" | "next" | "later";
+  // An item is plain text (it takes its phase's state) or [text, state] when it is ahead of its phase.
+  const phases = (p.phases as [string, St, (string | [string, St])[]][]).map(
+    ([name, st, items]) => [name, st, items.map((it) => (typeof it === "string" ? [it, st] : it))] as [string, St, [string, St][]],
+  );
+  const all = phases.flatMap(([, , items]) => items.map(([, s]) => s));
   const done = all.filter((st) => st === "done").length;
   return (
     <Shell lang={lang} t={t} tone="night" no="R" kicker={p.kicker} title={p.title} lede={p.lede} lot="lot-p6-inspect">
@@ -53,8 +58,8 @@ export default async function Roadmap({ params }: PageProps<"/[lang]/roadmap">) 
             </div>
             <i className={r.bob} aria-hidden />
             <ul className={r.items}>
-              {items.map((it) => (
-                <li key={it} data-st={st}>
+              {items.map(([it, ist]) => (
+                <li key={it} data-st={ist}>
                   <span className={r.mark} aria-hidden />
                   {it}
                 </li>

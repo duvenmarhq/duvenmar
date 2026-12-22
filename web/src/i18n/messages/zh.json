@@ -452,7 +452,10 @@
           "now",
           [
             "网站在 duvenmar.com 上线。",
-            "DuvenVault 部署到 Robinhood Chain 主网。",
+            [
+              "DuvenVault 部署到 Robinhood Chain 主网。",
+              "done"
+            ],
             "开启真实模型和网页搜索。",
             "费用分配器、销毁、CREDIT 质押和 Desk。"
           ]

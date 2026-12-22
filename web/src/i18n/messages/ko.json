@@ -452,7 +452,10 @@
           "now",
           [
             "duvenmar.com 웹사이트 공개.",
-            "Robinhood Chain 메인넷에 DuvenVault 배포.",
+            [
+              "Robinhood Chain 메인넷에 DuvenVault 배포.",
+              "done"
+            ],
             "실제 모델과 웹 검색 활성화.",
             "수수료 분배기, 소각, CREDIT 스테이킹, Desk."
           ]
