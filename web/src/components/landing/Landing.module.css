@@ -554,7 +554,8 @@
   .split3 {
     flex-direction: column;
   }
-  .lotSide {
+  .lotSide,
+  .signWrap {
     display: none;
   }
 }

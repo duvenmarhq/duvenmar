@@ -95,12 +95,12 @@
         [
           "Read token data",
           "Chain",
-          "—"
+          "·"
         ],
         [
           "Search the web",
           "Search",
-          "—"
+          "·"
         ],
         [
           "Read 2 sources",
@@ -606,7 +606,7 @@
       "shortcuts": "Keyboard shortcuts",
       "keys": [
         [
-          "1–5",
+          "1-5",
           "Go to a section"
         ],
         [

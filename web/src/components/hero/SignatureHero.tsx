@@ -14,7 +14,13 @@ function Cycler({ words }: { words: string[] }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((x) => (x + 1) % words.length), 2800);
+    // One full pass through the words, then the headline rests on the first one.
+    let n = 0;
+    const id = setInterval(() => {
+      n += 1;
+      setI(n % words.length);
+      if (n >= words.length) clearInterval(id);
+    }, 2800);
     return () => clearInterval(id);
   }, [words.length]);
   return (
@@ -131,12 +137,12 @@ export function SignatureHero({ lang, t }: { lang: Locale; t: Dictionary }) {
           </div>
           <div className={s.bl}>
             <p className={s.mono}>
-              <ScrambleText text={g.tr1} delay={350} />
+              {g.tr1}
               <br />
-              <ScrambleText text={g.tr2} delay={450} />
+              {g.tr2}
             </p>
             <Link href={`/${lang}/app?example=1`} className={s.pill}>
-              <ScrambleText text={g.cta} delay={600} />
+              {g.cta}
               <span className={s.arrow} aria-hidden>
                 →
               </span>
