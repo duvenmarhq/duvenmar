@@ -356,7 +356,9 @@
         "sibling": "証明ハッシュ",
         "root": "Vault のルート",
         "caption": "ブラウザが記録をハッシュし、3つの証明ハッシュで木を上り、keeper がその1時間に記録したルートにぴったり一致する必要があります。1セント違えば別の値になります。"
-      }
+      },
+      "source": "Vault ソース",
+      "sourceVal": "検証済み・完全一致（Sourcify）"
     },
     "analytics": {
       "kicker": "データ",

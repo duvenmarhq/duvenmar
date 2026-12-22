@@ -48,6 +48,14 @@ export default async function Proof({ params }: PageProps<"/[lang]/proof">) {
             </dd>
           </div>
           <div>
+            <dt>{p.source}</dt>
+            <dd>
+              <a className={u.line} href={`https://repo.sourcify.dev/4663/${VAULT}`} target="_blank" rel="noopener noreferrer">
+                {p.sourceVal} ↗
+              </a>
+            </dd>
+          </div>
+          <div>
             <dt>{p.usdg}</dt>
             <dd>
               <a className={u.line} href={`${EXPLORER}/address/${USDG}`} target="_blank" rel="noopener noreferrer">

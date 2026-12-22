@@ -356,7 +356,9 @@
         "sibling": "Proof hash",
         "root": "Root in the Vault",
         "caption": "Your browser hashes your record, climbs the tree with three proof hashes, and has to land exactly on the root the keeper committed for that hour. One changed cent and it lands somewhere else."
-      }
+      },
+      "source": "Vault source",
+      "sourceVal": "Verified, exact match (Sourcify)"
     },
     "analytics": {
       "kicker": "Analytics",

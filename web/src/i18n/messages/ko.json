@@ -356,7 +356,9 @@
         "sibling": "증명 해시",
         "root": "Vault의 루트",
         "caption": "브라우저가 기록을 해시하고 세 개의 증명 해시로 트리를 올라가, keeper가 그 시간에 기록한 루트와 정확히 일치해야 합니다. 1센트만 바뀌어도 다른 값이 나옵니다."
-      }
+      },
+      "source": "Vault 소스",
+      "sourceVal": "검증됨, 완전 일치 (Sourcify)"
     },
     "analytics": {
       "kicker": "통계",

@@ -356,7 +356,9 @@
         "sibling": "证明哈希",
         "root": "Vault 中的根",
         "caption": "浏览器对你的记录做哈希，用三个证明哈希逐层向上，必须恰好得到 keeper 为该小时提交的根。哪怕改动一分钱，结果都会不同。"
-      }
+      },
+      "source": "Vault 源代码",
+      "sourceVal": "已验证，完全匹配（Sourcify）"
     },
     "analytics": {
       "kicker": "数据",
