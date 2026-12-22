@@ -1,10 +1,19 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import os from "node:os";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const envFile = path.join(root, ".env");
 if (existsSync(envFile) && !process.env.GATEWAY_NO_ENV) process.loadEnvFile(envFile);
+
+// One OpenRouter key for all projects lives outside every repo; gateway/.env can still override it.
+const sharedKeyFile = process.env.OPENROUTER_KEY_FILE || path.join(os.homedir(), ".config", "secrets", "openrouter.env");
+if (!process.env.OPENROUTER_API_KEY && !process.env.GATEWAY_NO_ENV && existsSync(sharedKeyFile)) {
+  const line = readFileSync(sharedKeyFile, "utf8").split("\n").find((l) => l.startsWith("OPENROUTER_API_KEY="));
+  const v = line?.slice("OPENROUTER_API_KEY=".length).trim();
+  if (v) process.env.OPENROUTER_API_KEY = v;
+}
 
 const e = process.env;
 const num = (v, d) => (v === undefined || v === "" ? d : Number(v));
