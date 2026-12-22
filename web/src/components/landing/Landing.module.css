@@ -671,3 +671,113 @@
     row-gap: 28px;
   }
 }
+/* Example chain: hours hang on one plumb line; each root names the one below it. */
+.chain {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.chainTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.chainList {
+  list-style: none;
+  position: relative;
+  display: grid;
+}
+.chainList::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), rgb(220 196 138 / 0.25));
+}
+.node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "slot root meta"
+    ". prev prev";
+  column-gap: 16px;
+  row-gap: 4px;
+  align-items: baseline;
+  padding: 12px 0 14px 28px;
+  font-size: 13.5px;
+  color: var(--fg-2);
+}
+.bobDot {
+  position: absolute;
+  left: 1px;
+  top: 15px;
+  width: 9px;
+  height: 11px;
+  background: var(--accent);
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  box-shadow: 0 0 10px rgb(220 196 138 / 0.45);
+}
+.node[data-empty] .bobDot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(220 196 138 / 0.6);
+}
+.nodeSlot {
+  grid-area: slot;
+  color: var(--fg);
+}
+.nodeRoot {
+  grid-area: root;
+  color: var(--fg);
+  font-size: 15px;
+}
+.nodeMeta {
+  grid-area: meta;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+.nodePrev {
+  grid-area: prev;
+  position: relative;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.nodePrev::before {
+  content: "↳";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+.nodePrev b {
+  font-weight: 400;
+  color: var(--fg-2);
+}
+.nodeSkip {
+  grid-column: 2 / -1;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* The prev of each hour is the root printed on the hour below: underline them as one thread. */
+.node:not([data-empty]):hover .nodeRoot,
+.node:not([data-empty]):hover .nodePrev b {
+  color: var(--accent);
+}
+@media (max-width: 600px) {
+  .node {
+    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-areas:
+      "slot root"
+      ". meta"
+      ". prev";
+  }
+}

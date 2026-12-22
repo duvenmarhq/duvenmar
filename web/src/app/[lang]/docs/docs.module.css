@@ -160,3 +160,116 @@
     display: none;
   }
 }
+/* Tier depth: the deeper the tier, the longer the line Lot is let down on. */
+.depth {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 !important;
+  margin-block: 8px;
+}
+.depth li {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  min-height: 200px;
+  padding: 0 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgb(11 15 13 / 0.35);
+  overflow: hidden;
+}
+.depth i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: calc(var(--len) * 0.62);
+  background: linear-gradient(to bottom, rgb(220 196 138 / 0.15), var(--accent));
+}
+.depth i::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  bottom: -12px;
+  width: 11px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  box-shadow: 0 0 14px rgb(220 196 138 / 0.5);
+}
+.depth b {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.depth span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fg-2);
+}
+/* Vault methods as a spec list: signature, who may call it, what it does. */
+.methods {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.methods > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 6px 24px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.methods dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.methods code {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.methods dd {
+  font-size: 15px;
+  color: var(--fg-2);
+}
+.who {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--fg-2);
+}
+.who[data-who="keeper"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 600px) {
+  .methods > div {
+    grid-template-columns: 1fr;
+  }
+  .depth {
+    grid-template-columns: 1fr;
+  }
+  .depth li {
+    min-height: 0;
+    padding: 16px 16px 16px 64px;
+  }
+  .depth i {
+    left: 30px;
+    height: calc(var(--len) * 0.5);
+    max-height: 70%;
+  }
+}

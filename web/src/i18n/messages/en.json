@@ -151,7 +151,14 @@
       "pending": "Pre-launch",
       "now": "Current block",
       "example": "Example",
-      "exampleNote": "Illustrative row. Real slots appear here from the first hour after launch; until then nothing is settled and nothing is shown as settled."
+      "exampleNote": "Illustrative row. Real slots appear here from the first hour after launch; until then nothing is settled and nothing is shown as settled.",
+      "chain": {
+        "title": "Example chain",
+        "note": "Illustrative. Each root carries the one before it, so no hour can be rewritten without breaking every hour after it. Real slots appear from the first hour after launch.",
+        "skipped": "No usage · skipped",
+        "prev": "prev",
+        "steps": "steps"
+      }
     },
     "tiers": {
       "no": "04",
@@ -336,7 +343,20 @@
       "live": "Live from chain",
       "block": "Current block",
       "supply": "USDG total supply",
-      "gas": "Gas price"
+      "gas": "Gas price",
+      "lossScale": {
+        "wallet": "1 wallet",
+        "all": "All wallets",
+        "hour": "h",
+        "perHour": "per hour cap",
+        "slots": "6 hourly slots: 3 h settle window + 3 h withdraw delay"
+      },
+      "merkle": {
+        "leaf": "Your record",
+        "sibling": "Proof hash",
+        "root": "Root in the Vault",
+        "caption": "Your browser hashes your record, climbs the tree with three proof hashes, and has to land exactly on the root the keeper committed for that hour. One changed cent and it lands somewhere else."
+      }
     },
     "analytics": {
       "kicker": "Analytics",

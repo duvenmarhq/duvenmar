@@ -565,17 +565,26 @@
 
 @media (max-width: 800px) {
   .plumb {
-    --x: 72%;
+    --x: 68%;
   }
   .ruler {
     display: none;
   }
   .cardWrap {
-    --cx: 72%;
-    --w0: 34vw;
+    --cx: 68%;
+    --w0: 38vw;
+  }
+  /* On phones the tag sits at the card's top edge, clear of Lot and the floor line. */
+  .live {
+    top: 10px;
+    bottom: auto;
+    left: 10px;
+    height: 24px;
+    padding: 0 9px;
+    font-size: 10px;
   }
   .headline {
-    top: 46%;
+    top: 50%;
   }
   .readings {
     grid-template-columns: 1fr 1fr;
@@ -587,8 +596,8 @@
   }
   /* The plumb line passes behind the headline instead of through it. */
   .plumb {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0 43%, transparent 45% 62%, #000 64%);
-    mask-image: linear-gradient(to bottom, #000 0 43%, transparent 45% 62%, #000 64%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0 47%, transparent 49% 66%, #000 68%);
+    mask-image: linear-gradient(to bottom, #000 0 47%, transparent 49% 66%, #000 68%);
   }
   .bl {
     flex-direction: column;

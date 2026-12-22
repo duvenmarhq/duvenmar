@@ -1,6 +1,7 @@
 import { Shell, Block } from "@/components/page/Shell";
 import { LiveBlock, LiveSupply, LiveGas } from "@/components/live/Live";
 import { VerifyForm } from "./VerifyForm";
+import { LossScale, MerklePath } from "./ProofArt";
 import { loadPage, pageMeta } from "@/lib/page";
 import { EXPLORER } from "@/lib/site";
 import u from "@/components/page/ui.module.css";
@@ -78,16 +79,7 @@ export default async function Proof({ params }: PageProps<"/[lang]/proof">) {
         </dl>
       </Block>
       <Block no="04" title={p.loss}>
-        <div className={u.tiles}>
-          <div className={u.tile}>
-            <small className="mono">1 wallet</small>
-            <b>120 USDG</b>
-          </div>
-          <div className={u.tile}>
-            <small className="mono">all wallets</small>
-            <b>600 USDG</b>
-          </div>
-        </div>
+        <LossScale t={p.lossScale} />
         <p className={u.prose} style={{ marginTop: 24 }}>
           {p.lossBody}
         </p>
@@ -96,6 +88,7 @@ export default async function Proof({ params }: PageProps<"/[lang]/proof">) {
         <p className={u.prose} style={{ marginBottom: 24 }}>
           {p.verifyBody}
         </p>
+        <MerklePath t={p.merkle} />
         <VerifyForm labels={{ slot: p.slotLabel, record: p.recordLabel, btn: p.verifyBtn, off: p.verifyOff }} />
       </Block>
       <Block no="06" title={p.reviews}>

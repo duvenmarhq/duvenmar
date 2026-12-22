@@ -16,6 +16,22 @@ const SECTIONS = [
   ["limits", "Limits and honesty"],
 ] as const;
 
+const METHODS = [
+  ["deposit(amount)", "Add USDG to your balance.", "anyone"],
+  ["requestWithdraw(amount)", "Start the 3-hour delay.", "anyone"],
+  ["withdraw()", "Take it out after the delay.", "anyone"],
+  ["cancelWithdraw()", "Cancel a pending request.", "anyone"],
+  ["spendableOf(account)", "Balance minus matured requests.", "view"],
+  ["settle(slot, root, …)", "Commit one hour; capped per wallet and per hour.", "keeper"],
+  ["sweep()", "Move settled fees to the treasury.", "keeper"],
+] as const;
+
+const DEPTH = [
+  ["Fast", "Small, quick models", 34],
+  ["Balanced", "Mid-size models + web search", 62],
+  ["Deep", "Frontier models, more steps", 100],
+] as const;
+
 export default async function Docs({ params }: PageProps<"/[lang]/docs">) {
   const { lang, t } = await loadPage(params);
   const p = t.pg.docs;
@@ -44,6 +60,15 @@ export default async function Docs({ params }: PageProps<"/[lang]/docs">) {
               search. <strong>Deep</strong> uses frontier models and more steps. Overnight (Deep only) batches sub-questions while you sleep for up
               to 50% lower model cost and finishes within 24 hours.
             </p>
+            <ol className={d.depth} aria-label="Tier depth">
+              {DEPTH.map(([name, what, len]) => (
+                <li key={name} style={{ ["--len" as string]: `${len}%` }}>
+                  <i aria-hidden />
+                  <b>{name}</b>
+                  <span>{what}</span>
+                </li>
+              ))}
+            </ol>
             <p>The exact model list per tier is published here at launch and changes only with a changelog entry.</p>
             <p>The agent has three tools: Robinhood Chain data (indexed Pons tokens and any contract&apos;s status), the web (paid search plus an isolated page reader), and your files (PDF, MD, CSV or pasted text, up to 10 MB, deleted after 7 days).</p>
           </section>
@@ -87,13 +112,19 @@ check = root == Vault.slots(slot).root`}</pre>
           <section id="contracts">
             <h2>The Vault contract</h2>
             <p>Solidity 0.8.28, no proxy, no upgrade path. Ownership cannot be renounced, so the keeper can always be rotated.</p>
-            <pre className={u.pre}>{`deposit(amount)              add USDG to your balance
-requestWithdraw(amount)      start the 3-hour delay
-withdraw()                   take it out after the delay
-cancelWithdraw()             cancel a pending request
-spendableOf(account)         balance minus matured requests
-settle(slot, root, …)        keeper only, capped per hour
-sweep()                      move settled fees to treasury`}</pre>
+            <dl className={d.methods}>
+              {METHODS.map(([sig, what, who]) => (
+                <div key={sig}>
+                  <dt>
+                    <code>{sig}</code>
+                    <span className={d.who} data-who={who}>
+                      {who}
+                    </span>
+                  </dt>
+                  <dd>{what}</dd>
+                </div>
+              ))}
+            </dl>
             <p>Caps written in code: 20 USDG per wallet per hour, 100 USDG for everyone per hour, settle at most 3 hours late.</p>
           </section>
 

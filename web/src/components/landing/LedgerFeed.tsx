@@ -45,21 +45,49 @@ export function LedgerFeed({ t }: { t: Dictionary["land"]["feed"] }) {
             <i className={s.dot} data-open /> {t.pending}
           </span>
         </div>
-        {/* One worked row, labelled as an example, so the columns read before real slots exist. */}
-        <div className={`${s.row} ${s.exRow}`} role="row" data-on>
-          <span role="cell" className="num">
-            <em className={s.exTag}>{t.example}</em>
-            {slotLabel(1)}
-          </span>
-          <span role="cell" className="num">42</span>
-          <span role="cell" className="num">$0.3184</span>
-          <span role="cell" className="num">0x9c1e…4a7d</span>
-          <span role="cell">
-            <i className={s.dot} /> {t.example}
-          </span>
-        </div>
-        <p className={s.feedNote}>{t.exampleNote}</p>
       </div>
+      <SlotChain t={t.chain} label={slotLabel} example={t.example} />
+    </div>
+  );
+}
+
+/* Worked example of how slots chain: every root carries the previous one. Numbers are illustrative. */
+const CHAIN = [
+  { k: 1, steps: 42, paid: "$0.3184", root: "0x9c1e…4a7d", prev: "0x51b0…e2c9" },
+  { k: 2, steps: 0 },
+  { k: 3, steps: 17, paid: "$0.0912", root: "0x51b0…e2c9", prev: "0xd47a…08f3" },
+  { k: 4, steps: 66, paid: "$0.5530", root: "0xd47a…08f3", prev: "0x2f6c…b915" },
+] as const;
+
+function SlotChain({ t, label, example }: { t: Dictionary["land"]["feed"]["chain"]; label: (k: number) => string; example: string }) {
+  return (
+    <div className={s.chain} aria-label={t.title} role="group">
+      <div className={s.chainTop}>
+        <span className="mono">{t.title}</span>
+        <em className={s.exTag}>{example}</em>
+      </div>
+      <ol className={s.chainList}>
+        {CHAIN.map((c) => (
+          <li key={c.k} className={s.node} data-empty={c.steps === 0 || undefined}>
+            <i className={s.bobDot} aria-hidden />
+            <span className={`num ${s.nodeSlot}`}>{label(c.k).slice(-5)}</span>
+            {"root" in c ? (
+              <>
+                <span className={`num ${s.nodeRoot}`}>{c.root}</span>
+                <span className={`num ${s.nodeMeta}`}>
+                  {c.steps} {t.steps} · {c.paid}
+                </span>
+                <span className={`num ${s.nodePrev}`}>
+                  {t.prev} <b>{c.prev}</b>
+                </span>
+              </>
+            ) : (
+              <span className={s.nodeSkip}>{t.skipped}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p className={s.feedNote}>{t.note}</p>
     </div>
   );
 }

@@ -1,0 +1,157 @@
+/* Maximum loss: the total in display size, built from six capped hours. */
+.loss {
+  display: grid;
+  gap: 40px;
+}
+.lossRow {
+  display: grid;
+  gap: 18px;
+}
+.lossHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lossHead .mono {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.lossHead b {
+  font-family: var(--font-mono);
+  font-size: clamp(56px, 7vw, 112px);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  color: var(--fg);
+}
+.lossHead small {
+  margin-left: 12px;
+  font-size: 0.22em;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.hours {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.hours li {
+  display: grid;
+  gap: 8px;
+  animation: fill 700ms var(--ease) both;
+}
+.hours span {
+  font-size: 12px;
+  color: var(--fg-2);
+}
+.hours i {
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(220 196 138 / 0.55), #dcc48a);
+  box-shadow: 0 0 14px rgb(220 196 138 / 0.25);
+}
+.hours small {
+  font-size: 11px;
+  color: var(--muted);
+}
+@keyframes fill {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.lossNote {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--fg-2);
+}
+/* Merkle path */
+.merkle {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 32px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgb(11 15 13 / 0.45);
+}
+.merkle svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.edge {
+  stroke: rgb(236 232 222 / 0.16);
+  stroke-width: 1;
+}
+.edgeOn {
+  stroke: #dcc48a;
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: climb 1.4s var(--ease) 300ms forwards;
+}
+@keyframes climb {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.node {
+  fill: rgb(236 232 222 / 0.05);
+  stroke: rgb(236 232 222 / 0.18);
+}
+.nodeSib {
+  fill: none;
+  stroke: #dcc48a;
+  stroke-dasharray: 3 3;
+}
+.nodeOn {
+  fill: #dcc48a;
+  stroke: #dcc48a;
+}
+.nodeRoot {
+  fill: #ece8de;
+  stroke: #dcc48a;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgb(220 196 138 / 0.5));
+}
+.lbl,
+.lblOn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--fg-2);
+}
+.lblOn {
+  fill: #dcc48a;
+}
+.caption {
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .edgeOn {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .hours li {
+    animation: none;
+  }
+}
+@media (max-width: 600px) {
+  .merkle {
+    padding: 16px;
+  }
+  .lbl,
+  .lblOn {
+    font-size: 16px;
+  }
+}
