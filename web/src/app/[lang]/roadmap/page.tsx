@@ -7,6 +7,7 @@ export const generateMetadata = ({ params }: PageProps<"/[lang]/roadmap">) => pa
 
 // Milestones only, newest first. Small fixes and polish are left out.
 const LOG: [string, string, string][] = [
+  ["2026-12-22", "Launch", "duvenmar.com live, with live models, web search and the hourly keeper."],
   ["2026-12-22", "Contracts", "DuvenVault live on Robinhood Chain mainnet, caps 20 and 100 USDG per hour."],
   ["2026-12-22", "Agent", "Web search through Brave Search, priced as its own step."],
   ["2026-12-22", "Web", "Redesign of the landing, proof and docs: plumb-line transitions, ledger chain, Merkle path."],

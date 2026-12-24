@@ -232,23 +232,23 @@
       "no": "06",
       "kicker": "After launch",
       "title": "CREDIT is usage. Not yield.",
-      "body": "Creator fees flow three ways. CREDIT is backed one-to-one by USDG and can only be spent on tasks or sold on the Desk. There is no APR.",
+      "body": "Creator fees will be split three ways: burn, CREDIT and team. Until the split is live, they go to the team. The numbers are published here first. CREDIT pays for tasks. There is no APR.",
       "split": [
         [
-          "30%",
+          "Soon",
           "Burn"
         ],
         [
-          "40%",
+          "Soon",
           "CREDIT"
         ],
         [
-          "30%",
+          "Soon",
           "Team"
         ]
       ],
       "desk": "Desk price",
-      "deskVal": "0.80 USDG"
+      "deskVal": "Soon"
     },
     "road": {
       "no": "07",
@@ -257,15 +257,15 @@
       "items": [
         [
           "Now",
-          "Vault, Duven Agent with three tools, Records, Balance, public proof."
+          "Live site and agent, mainnet Vault, Records, Balance, public proof."
         ],
         [
           "Launch",
-          "Fee splitter, burn, staking for CREDIT, the Desk."
+          "First paid tasks settled on mainnet."
         ],
         [
           "Next",
-          "Overnight mode, scheduled tasks, API and MCP access."
+          "Fee split, burn, staking for CREDIT, the Desk, overnight mode, API and MCP access."
         ],
         [
           "Later",
@@ -296,7 +296,7 @@
         ],
         [
           "Is the contract audited?",
-          "Not externally. It went through two independent review rounds and a security audit, all published."
+          "Not externally. We ran two internal review rounds and a security check. The source is public and verified, so anyone can read it."
         ]
       ]
     },
@@ -339,7 +339,7 @@
       "verifyBtn": "Verify",
       "verifyOff": "Available once the Vault is live.",
       "reviews": "Reviews",
-      "reviewsBody": "Two independent review rounds and a focused security audit. No external audit yet; we say so everywhere.",
+      "reviewsBody": "Two internal review rounds and a focused security audit. No external audit yet; we say so everywhere.",
       "live": "Live from chain",
       "block": "Current block",
       "supply": "USDG total supply",
@@ -403,7 +403,7 @@
       "state": {
         "done": "Shipped",
         "now": "In progress",
-        "next": "Next",
+        "next": "Soon",
         "later": "Later"
       },
       "progress": "shipped",
@@ -453,23 +453,35 @@
           "Launch",
           "now",
           [
-            "Website live at duvenmar.com.",
+            [
+              "Website live at duvenmar.com.",
+              "done"
+            ],
             [
               "DuvenVault deployed on Robinhood Chain mainnet.",
               "done"
             ],
-            "Live models and web search switched on.",
-            "Fee splitter, burn, staking for CREDIT and the Desk."
+            [
+              "Live models and web search switched on.",
+              "done"
+            ],
+            "First paid task settled on mainnet."
           ]
         ],
         [
           "Next",
           "next",
           [
+            "Public reports: share a result with its steps, costs and proof.",
+            "Fee splitter, burn, staking for CREDIT and the Desk.",
             "Overnight mode for Deep tasks.",
             "Scheduled tasks.",
             "API and MCP access.",
-            "PDF reading and an indexer for Pons tokens."
+            "PDF reading and an indexer for Pons tokens.",
+            "Watchlist and alerts for tokens and wallets.",
+            "Re-run a task and see what changed.",
+            "A daily spending limit, enforced by the server.",
+            "Duven Agent on Telegram."
           ]
         ],
         [

@@ -136,7 +136,7 @@ export function Landing({ lang, t }: { lang: Locale; t: Dictionary }) {
         </p>
         <div className={s.split3} data-stagger>
           {L.token.split.map(([pct, label]) => (
-            <div key={label} className={s.share} style={{ flexGrow: parseInt(pct) }}>
+            <div key={label} className={s.share} style={{ flexGrow: parseInt(pct) || 1 }}>
               <b>{pct}</b>
               <span className="mono">{label}</span>
             </div>
