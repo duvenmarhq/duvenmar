@@ -154,7 +154,7 @@
       "exampleNote": "Illustrative row. Real slots appear here from the first hour after launch; until then nothing is settled and nothing is shown as settled.",
       "chain": {
         "title": "Example chain",
-        "note": "Illustrative. Each root carries the one before it, so no hour can be rewritten without breaking every hour after it. Real slots appear from the first hour after launch.",
+        "note": "Illustrative. Each root carries the one before it, so no hour can be rewritten without breaking every hour after it.",
         "skipped": "No usage · skipped",
         "prev": "prev",
         "steps": "steps"
@@ -337,7 +337,7 @@
       "slotLabel": "Slot (UTC hour)",
       "recordLabel": "Record JSON",
       "verifyBtn": "Verify",
-      "verifyOff": "Available once the Vault is live.",
+      "verifyOff": "The in-browser check is not ready yet. Your Records and any public report already list the hash, path and root.",
       "reviews": "Reviews",
       "reviewsBody": "Two internal review rounds and a focused security audit. No external audit yet; we say so everywhere.",
       "live": "Live from chain",

@@ -5,7 +5,7 @@ import { useBlock } from "@/components/hero/useBlock";
 import { useNow } from "@/lib/hooks";
 import s from "./Landing.module.css";
 
-/** Last hourly slots. Pre-launch: no settles exist yet, so we say so instead of inventing numbers. */
+/** The hour in progress, then a labelled example of how closed hours chain. */
 export function LedgerFeed({ t }: { t: Dictionary["land"]["feed"] }) {
   const block = useBlock();
   const now = useNow();
@@ -42,7 +42,7 @@ export function LedgerFeed({ t }: { t: Dictionary["land"]["feed"] }) {
           <span role="cell" className="num">·</span>
           <span role="cell" className="num">·</span>
           <span role="cell">
-            <i className={s.dot} data-open /> {t.pending}
+            <i className={s.dot} data-open /> {t.open}
           </span>
         </div>
       </div>

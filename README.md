@@ -6,8 +6,15 @@ You write a task, pick a depth (Fast, Balanced, Deep) and a cost cap. The agent 
 with sources. Each step shows the provider's price and the price you pay. Every hour with usage, one Merkle root of
 that hour's cost records is committed to a contract, so anyone can check a charge against its record.
 
-> Status: pre-launch. The Vault is not deployed yet. The agent runs locally in test mode (mock models) or with an
-> OpenRouter key you provide.
+Live at [duvenmar.com](https://duvenmar.com). What ships, and when: [roadmap and changelog](https://duvenmar.com/en/roadmap).
+
+| On Robinhood Chain (4663) | |
+|---|---|
+| `DuvenVault` | [`0x90C934F0CD6DA14C2BA26Ed7C3247de4a0620646`](https://robinhoodchain.blockscout.com/address/0x90C934F0CD6DA14C2BA26Ed7C3247de4a0620646) |
+| Verified source | [Sourcify, exact match](https://repo.sourcify.dev/4663/0x90C934F0CD6DA14C2BA26Ed7C3247de4a0620646) |
+| Hourly roots | `https://duvenmar.com/api/roots/<unix hour>`, first one settled for hour 499428 |
+
+There is no token yet.
 
 ## Repository
 
@@ -20,7 +27,7 @@ that hour's cost records is committed to a contract, so anyone can check a charg
 ## Run it locally
 
 ```bash
-git clone --recurse-submodules <this repo>
+git clone --recurse-submodules https://github.com/duvenmarhq/duvenmar
 
 # contracts
 cd contracts && forge test --no-match-contract Fork

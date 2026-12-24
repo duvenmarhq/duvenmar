@@ -2,7 +2,7 @@
 
 import u from "@/components/page/ui.module.css";
 
-/** Disabled until the Vault is deployed: there is no on-chain root to compare against yet. */
+/** Disabled: the in-browser check is not built yet. Records and public reports already list leaf, path and root. */
 export function VerifyForm({ labels }: { labels: { slot: string; record: string; btn: string; off: string } }) {
   return (
     <form className={u.glass} style={{ display: "grid", gap: 16 }} onSubmit={(e) => e.preventDefault()} aria-describedby="verify-off">

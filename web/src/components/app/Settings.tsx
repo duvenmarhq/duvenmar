@@ -69,7 +69,7 @@ export function Settings({ lang, t }: { lang: Locale; t: Dictionary }) {
                   {t.app.w.signIn}
                 </button>
               )}
-              {!ss.health && <p className={u.mut}>{t.app.w.signInLater}</p>}
+              {!ss.health && <p className={u.mut}>{t.app.agent.offline}</p>}
               {w.address && (
                 <button className={u.ghost} onClick={w.disconnect}>
                   {t.app.w.disconnect}

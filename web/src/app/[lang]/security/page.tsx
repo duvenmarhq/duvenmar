@@ -29,8 +29,11 @@ export default async function Security({ params }: PageProps<"/[lang]/security">
       <Block no="03" title="Reporting a problem">
         <div className={u.prose} lang="en">
           <p>
-            Found a vulnerability? Please do not exploit it or share it publicly. The disclosure contact and a{" "}
-            <code>security.txt</code> file are published here before launch. Until then, nothing holds user funds.
+            Found a vulnerability? Please do not exploit it or share it publicly. Send a private report through{" "}
+            <a href="https://github.com/duvenmarhq/duvenmar/security/advisories/new" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+            .
           </p>
           <p>
             <strong>We will never ask for your seed phrase or private key</strong>, in any channel, for any reason.

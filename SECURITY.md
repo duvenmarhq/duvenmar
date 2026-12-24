@@ -7,8 +7,9 @@ own a wallet; no funds move. Anyone asking for more is not us. Official links ar
 
 ## Reporting a vulnerability
 
-Please do not open a public issue and do not exploit the bug. A private disclosure contact and `security.txt` are
-published before launch. Until the Vault is deployed, no user funds are held.
+Please do not open a public issue and do not exploit the bug. Send a private report through GitHub:
+<https://github.com/duvenmarhq/duvenmar/security/advisories/new>. The Vault is live on mainnet, so please include the contract
+function or endpoint and how to reproduce it on a fork or locally.
 
 ## Scope
 

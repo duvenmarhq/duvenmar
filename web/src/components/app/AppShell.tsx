@@ -128,11 +128,11 @@ function Frame({ lang, t, prefs, children }: { lang: Locale; t: Dictionary["app"
               </span>
             ) : ss.health ? (
               <span className="ui-badge" data-s="warn">
-                {ss.health.mode === "mock" ? t.testMode : t.preLaunch}
+                {ss.health.mode === "mock" ? t.testMode : t.agent.offline}
               </span>
             ) : (
               <span className="ui-badge" data-s="warn">
-                {t.preLaunch}
+                {t.agent.offline}
               </span>
             )}
           </p>

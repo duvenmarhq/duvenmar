@@ -25,7 +25,7 @@ const EX_ROWS: Row[] = [
   { n: 4, kind: "Fast", name: "Answer", tokens: 3980, provider: 0.0013, paid: 1404, state: "wait" },
 ];
 const EX_ANSWER =
-  "Every hour with usage, the keeper commits one Merkle root of that hour's records, the hour's total and the previous root to the Vault. Empty hours are skipped. Charges are capped in code at 20 USDG per wallet and 100 USDG for everyone per hour, and an hour can be settled at most 3 hours late. The Vault is not deployed yet, so no roots exist on chain today.";
+  "Every hour with usage, the keeper commits one Merkle root of that hour's records, the hour's total and the previous root to the Vault. Empty hours are skipped. Charges are capped in code at 20 USDG per wallet and 100 USDG for everyone per hour, and an hour can be settled at most 3 hours late. The Vault is live on Robinhood Chain, and its first root was committed on 22 December 2026.";
 const usd4 = (n: number) => `$${n.toFixed(4)}`;
 
 export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
@@ -156,7 +156,7 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
   };
 
   const hint = !online
-    ? g.runOff
+    ? g.offline
     : ss.signedIn
       ? null
       : free
