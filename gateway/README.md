@@ -30,6 +30,14 @@ The web app proxies `/api/*` to `GATEWAY_URL` (default `http://127.0.0.1:8787`).
   and per-wallet totals — exactly what `DuvenVault.settle` takes. Free-try records (`account: ""`) are in the root but never charged.
 - Public: `GET /api/roots/{slot}`, `GET /api/analytics`. Owner only: `GET /api/records`, `GET /api/records/{id}/proof`.
 
+## Public reports
+
+- `POST /api/tasks/{id}/share` (owner, finished task) returns an unguessable link id; `/unshare` deletes it for good.
+- `GET /api/reports/{id}` is public: question, answer, web sources, steps, costs, leaf hashes with Merkle paths, hourly roots.
+- Never included: wallet, record ids, task id, exact times, file names, tool arguments, step notes. Leaves are public,
+  so a record's id or time would let anyone test known wallets against its hash.
+- Takedown: `node src/takedown.mjs <report id>`. That task cannot be shared again.
+
 ## Keeper
 
 A separate process with its own key (`keeper.env`, chmod 600, its own OS user in production). Every minute it:

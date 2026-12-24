@@ -4,7 +4,7 @@
 export type Bal = { onchain: number; unsettled: number; held: number; spendable: number };
 export type Me = { address: string | null; freeLeft: number; vault: boolean; dev: boolean; balance?: Bal; offline?: boolean };
 export type Health = { ok: boolean; mode: "mock" | "openrouter"; vault: boolean; search: boolean; offline?: boolean };
-export type TaskView = { id: string; text: string; tier: string; status: string; cap: number; spent: number; free: boolean; created: number; answer?: string | null; sources?: string[] };
+export type TaskView = { id: string; text: string; tier: string; status: string; cap: number; spent: number; free: boolean; created: number; answer?: string | null; sources?: string[]; share?: string | null };
 export type StepEv = { n: number; kind: string; name: string; state: "running" | "done"; tokens?: number; provider?: number; paid?: number; record?: string; text?: string | null; source?: string | null; error?: string | null };
 export type Rec = { id: string; task: string; slot: number; kind: string; name: string; tokensIn: number; tokensOut: number; providerCost: string; paid: string; ts: number; prevHash: string; slotStatus: string };
 
@@ -38,6 +38,8 @@ export const gw = {
   tasks: () => call<{ tasks: TaskView[] }>("/tasks"),
   stop: (id: string) => call(`/tasks/${id}/stop`, { json: {} }),
   cont: (id: string, cap: number) => call(`/tasks/${id}/continue`, { json: { cap } }),
+  share: (id: string) => call<{ share: string }>(`/tasks/${id}/share`, { json: {} }),
+  unshare: (id: string) => call<{ share: null }>(`/tasks/${id}/unshare`, { json: {} }),
   records: () => call<{ records: Rec[] }>("/records?limit=500"),
   proof: (id: string) => call<{ leaf: string; proof: string[] | null; root: string | null; status: string; slot: number; tx: string | null }>(`/records/${id}/proof`),
 };

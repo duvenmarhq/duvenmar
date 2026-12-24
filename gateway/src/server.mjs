@@ -10,6 +10,7 @@ import { balanceOf } from "./ledger.mjs";
 import { TIERS } from "./models.mjs";
 import { bus, createTask, stopTask, continueTask, recover } from "./agent.mjs";
 import { closeSlots, proofFor, slotPublic, slotOf } from "./records.mjs";
+import { shareOf, shareTask, unshareTask, reportPublic } from "./reports.mjs";
 
 const day = () => new Date().toISOString().slice(0, 10);
 const usdToMicro = (v) => Math.round(Number(v) * 1e6);
@@ -34,7 +35,7 @@ function taskView(t, withAnswer = true) {
     spent: t.spent_micro,
     free: !!t.free,
     created: t.created,
-    ...(withAnswer ? { answer: t.answer, sources: JSON.parse(t.sources || "[]") } : {}),
+    ...(withAnswer ? { answer: t.answer, sources: JSON.parse(t.sources || "[]"), share: shareOf(t.id) } : {}),
   };
 }
 function ownTask(req, id) {
@@ -122,6 +123,11 @@ const routes = [
     continueTask(id, cap);
     return { ok: true };
   }],
+  ["POST", /^\/api\/tasks\/([\w-]+)\/share$/, (req, res, [id]) => {
+    rateLimit("share:" + ipKey(req), 20);
+    return { share: shareTask(ownTask(req, id)) };
+  }],
+  ["POST", /^\/api\/tasks\/([\w-]+)\/unshare$/, (req, res, [id]) => (unshareTask(ownTask(req, id).id), { share: null })],
 
   ["GET", /^\/api\/records$/, (req, res, m, url) => {
     const a = requireSession(req);
@@ -152,6 +158,12 @@ const routes = [
   }],
 
   // Public, no auth
+  ["GET", /^\/api\/reports\/([0-9a-f]{32})$/, (req, res, [id]) => {
+    rateLimit("report:" + ipKey(req), 120);
+    const r = reportPublic(id);
+    if (!r) throw new HttpError(404, "not_found");
+    return r;
+  }],
   ["GET", /^\/api\/roots\/(\d+)$/, (req, res, [slot]) => slotPublic(Number(slot)) || { slot: Number(slot), status: "empty" }],
   ["GET", /^\/api\/analytics$/, () => {
     const r = db.prepare("SELECT COUNT(*) steps, COALESCE(SUM(paid_micro),0) paid, COUNT(DISTINCT NULLIF(account,'')) wallets FROM records").get();

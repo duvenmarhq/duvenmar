@@ -159,3 +159,14 @@
     display: none;
   }
 }
+/* Long, user-written titles (public reports). */
+.head[data-compact] {
+  padding: clamp(130px, 18vh, 190px) 0 clamp(48px, 7vh, 80px);
+}
+.head[data-compact] .h1 {
+  max-width: 24em;
+  font-size: clamp(32px, 4.2vw, 64px);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}

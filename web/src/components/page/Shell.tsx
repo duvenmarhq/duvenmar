@@ -19,6 +19,7 @@ export function Shell({
   title,
   lede,
   lot,
+  compact,
   children,
 }: {
   lang: Locale;
@@ -29,6 +30,8 @@ export function Shell({
   title: string;
   lede?: string;
   lot?: string;
+  /** Smaller head for long, user-written titles. */
+  compact?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -36,7 +39,7 @@ export function Shell({
       <Motion />
       <Chrome lang={lang} t={t} />
       <main id="main" className={s.main} data-tone={tone}>
-        <header className={s.head}>
+        <header className={s.head} data-compact={compact || undefined}>
           <div>
             <p className={s.kick}>
               <span className={s.kickMark} data-no={no} aria-hidden>

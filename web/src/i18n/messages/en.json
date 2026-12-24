@@ -472,7 +472,10 @@
           "Next",
           "next",
           [
-            "Public reports: share a result with its steps, costs and proof.",
+            [
+              "Public reports: share a result with its steps, costs and proof.",
+              "done"
+            ],
             "Fee splitter, burn, staking for CREDIT and the Desk.",
             "Overnight mode for Deep tasks.",
             "Scheduled tasks.",
@@ -528,6 +531,18 @@
       "title": "Off plumb.",
       "lede": "This page does not exist. Lot is still swinging.",
       "home": "Back home"
+    },
+    "report": {
+      "kicker": "Public report",
+      "note": "Written by Duven Agent for the person who shared it. It can be wrong, and it is not advice.",
+      "question": "Question",
+      "cost": "Steps and cost",
+      "proof": "Proof",
+      "proofBody": "Each step is one record, hashed into the Merkle root of its hour. The JSON lists every hash and its path to that root. The records themselves hold the owner's wallet address, so they stay private, and only the owner can match them to these hashes.",
+      "pending": "Added when the hour closes",
+      "tx": "Settlement transaction",
+      "json": "Open the JSON",
+      "cta": "Run your own task"
     }
   },
   "app": {
@@ -624,6 +639,21 @@
         "late": "Latest settle",
         "note": "Every step you pay for this hour joins one Merkle root. When the hour closes, the keeper commits that root and the hour's total to the Vault, and the code refuses anything above the caps.",
         "proof": "How to check a root"
+      },
+      "share": {
+        "button": "Share as a report",
+        "title": "Make this task public?",
+        "shown": "Anyone with the link will see your question, the answer, web sources, steps, costs and the hour of each step.",
+        "hidden": "Your wallet address and file names are left out. Someone could still match the hour and cost to your wallet on chain. If you used a file, check that the answer does not repeat anything private.",
+        "publish": "Publish link",
+        "cancel": "Cancel",
+        "live": "Public link",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "open": "Open",
+        "stop": "Stop sharing",
+        "failed": "That did not work. Try again.",
+        "removed": "This report was removed by Duvenmar and cannot be shared again."
       }
     },
     "bal": {
