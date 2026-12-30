@@ -1,5 +1,6 @@
 .composer {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   padding: 0;
   overflow: hidden;
@@ -315,4 +316,39 @@
   font-family: var(--font-mono);
   font-size: 13px;
   text-overflow: ellipsis;
+}
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+}
+.files p {
+  flex-basis: 100%;
+}
+.fileChip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding-left: 14px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+.fileChip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fileChip button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}
+.fileChip button:hover {
+  color: var(--accent);
 }

@@ -104,6 +104,19 @@ test("pauses at the cost cap instead of overspending", async () => {
   assert.equal(t.spent, 0);
 });
 
+test("after the cap is raised, a new live stream runs to the end instead of stopping at the old pause", async () => {
+  const { body } = await j("/api/tasks", { method: "POST", body: JSON.stringify({ text: "raise the cap", tier: 2, cap: 0.001, tools: {} }) });
+  assert.equal((await waitDone(body.id)).status, "paused_cap");
+  assert.equal((await j(`/api/tasks/${body.id}/continue`, { method: "POST", body: JSON.stringify({ cap: 0.5 }) })).status, 200);
+  const r = await fetch(`${base}/api/tasks/${body.id}/events`, { headers: { cookie } });
+  const reader = r.body.getReader();
+  let txt = "";
+  while (!/"status":"(done|paused|failed)/.test(txt)) txt += new TextDecoder().decode((await reader.read()).value);
+  reader.cancel();
+  assert.match(txt, /"status":"done"/);
+  assert.doesNotMatch(txt, /paused_cap/);
+});
+
 test("hour closes into a Merkle root and the record's proof verifies", async () => {
   closeSlots(Date.now() + 2 * 3_600_000);
   const p = (await j(`/api/records/${recordId}/proof`)).body;

@@ -11,7 +11,7 @@ export default async function Privacy({ params }: PageProps<"/[lang]/privacy">) 
     <Shell lang={lang} t={t} no="L" kicker={p.kicker} title={p.title} lede={p.lede}>
       <Legal updated="2026-12-24">
         <h2>What we keep</h2>
-        <p>Your wallet address, your task records (task text, steps, tokens, prices, time) and files you upload. Files are deleted automatically after 7 days.</p>
+        <p>Your wallet address, your task records (task text, steps, tokens, prices, time) and files you upload. Files are deleted automatically after 7 days. If you use the free try, your IP address is kept with that task for 7 days, to allow one per day. Our web server&apos;s access logs hold IP addresses for up to 14 days.</p>
         <h2>What leaves our servers</h2>
         <p>Prompts and files are sent to the model provider (OpenRouter) needed to run your task. Web search queries the agent writes go to Brave Search; results are used for that task only, and when it ends we keep just the result links. This is not private AI.</p>
         <h2>What is public on chain</h2>

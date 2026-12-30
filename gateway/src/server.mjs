@@ -104,7 +104,7 @@ const routes = [
       if (own.length !== fileIds.length) throw new HttpError(400, "bad_file");
       if (fileIds.length) tools.file = true;
     }
-    const id = createTask({ account, ipKey: ip, text, tier, tools, capMicro, free, fileIds });
+    const id = createTask({ account, ipKey: account ? "" : ip, text, tier, tools, capMicro, free, fileIds });
     return { id };
   }],
   ["GET", /^\/api\/tasks$/, (req) => {
@@ -190,7 +190,12 @@ async function sse(req, res, id) {
   res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store, no-transform", connection: "keep-alive", "x-accel-buffering": "no" });
   const after = Number(req.headers["last-event-id"]) || 0;
   const write = (e) => res.write(`id: ${e.seq}\nevent: ${e.type}\ndata: ${JSON.stringify(e.data)}\n\n`);
-  for (const e of db.prepare("SELECT seq, type, data FROM events WHERE task_id = ? AND seq > ? ORDER BY seq").all(t.id, after)) write({ ...e, data: JSON.parse(e.data) });
+  const past = db.prepare("SELECT seq, type, data FROM events WHERE task_id = ? AND seq > ? ORDER BY seq").all(t.id, after).map((e) => ({ ...e, data: JSON.parse(e.data) }));
+  past.forEach((e, i) => {
+    // A pause the owner already lifted is history: replaying it would make the page stop listening while the task runs on.
+    const lifted = e.type === "status" && e.data.status.startsWith("paused") && (i < past.length - 1 || t.status !== e.data.status);
+    if (!lifted) write(e);
+  });
   const on = (e) => write(e);
   bus.on(t.id, on);
   const ping = setInterval(() => res.write(": ping\n\n"), 15000);
@@ -227,6 +232,10 @@ recover();
 setInterval(() => {
   closeSlots();
   db.prepare("DELETE FROM files WHERE expires < ?").run(Date.now());
+  // IP addresses serve the one-per-day free try only.
+  const week = Date.now() - 7 * 864e5;
+  db.prepare("UPDATE tasks SET ip_key = '' WHERE ip_key != '' AND (account IS NOT NULL OR updated < ?)").run(week);
+  db.prepare("DELETE FROM free_use WHERE day < ?").run(new Date(week).toISOString().slice(0, 10));
   db.prepare("DELETE FROM sessions WHERE expires < ?").run(Date.now());
 }, 60_000).unref();
 closeSlots();

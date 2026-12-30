@@ -7,6 +7,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { gw, usd, type Rec } from "@/lib/gateway";
 import { useSession } from "@/lib/wallet/Session";
 import { EXPLORER } from "@/lib/chain";
+import { checkRecords } from "@/lib/merkle";
 import u from "./ui.module.css";
 import r from "./Records.module.css";
 
@@ -24,6 +25,7 @@ export function Records({ lang, t }: { lang: Locale; t: Dictionary }) {
   const g = t.app.rec;
   const ss = useSession();
   const [recs, setRecs] = useState<Rec[] | null>(null);
+  const [check, setCheck] = useState<"idle" | "busy" | "ok" | "changed" | "waiting" | "offline">("idle");
   const [open, setOpen] = useState<{ rec: Rec; proof: Proof | null } | null>(null);
 
   useEffect(() => {
@@ -102,7 +104,10 @@ export function Records({ lang, t }: { lang: Locale; t: Dictionary }) {
                       <td>
                         <button
                           className={r.proofBtn}
-                          onClick={async () => setOpen({ rec: x, proof: await gw.proof(x.id).catch(() => null) })}
+                          onClick={async () => {
+                            setCheck("idle");
+                            setOpen({ rec: x, proof: await gw.proof(x.id).catch(() => null) });
+                          }}
                           data-s={x.slotStatus}
                         >
                           {stat(x.slotStatus)}
@@ -159,6 +164,25 @@ export function Records({ lang, t }: { lang: Locale; t: Dictionary }) {
               </div>
             )}
           </dl>
+          <div className={r.check}>
+            <button
+              className={u.btn}
+              disabled={check === "busy"}
+              onClick={async () => {
+                setCheck("busy");
+                setCheck(
+                  await checkRecords([strip(open.rec)])
+                    .then((c) => (c.waiting ? "waiting" : c.ok ? "ok" : "changed") as "waiting" | "ok" | "changed")
+                    .catch(() => "offline" as const),
+                );
+              }}
+            >
+              {check === "busy" ? g.checkBusy : g.checkBtn}
+            </button>
+            <p role="status" data-s={check}>
+              {check === "ok" ? g.checkOk : check === "changed" ? g.checkBad : check === "waiting" ? g.checkWait : check === "offline" ? g.checkOff : null}
+            </p>
+          </div>
           <Link className={u.mut} href={`/${lang}/docs#records`}>
             {g.verify} →
           </Link>

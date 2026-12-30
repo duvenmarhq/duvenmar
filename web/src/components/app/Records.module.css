@@ -65,3 +65,19 @@
   font-size: 12px;
   word-break: break-all;
 }
+.check {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.check p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+.check p[data-s="ok"] {
+  color: var(--ok);
+}
+.check p[data-s="changed"] {
+  color: var(--warn);
+}

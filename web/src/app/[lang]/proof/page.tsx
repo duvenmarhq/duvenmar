@@ -97,7 +97,7 @@ export default async function Proof({ params }: PageProps<"/[lang]/proof">) {
           {p.verifyBody}
         </p>
         <MerklePath t={p.merkle} />
-        <VerifyForm labels={{ slot: p.slotLabel, record: p.recordLabel, btn: p.verifyBtn, off: p.verifyOff }} />
+        <VerifyForm t={p.check} />
       </Block>
       <Block no="06" title={p.reviews}>
         <p className={u.prose} style={{ marginBottom: 24 }}>
@@ -107,7 +107,7 @@ export default async function Proof({ params }: PageProps<"/[lang]/proof">) {
           {[
             ["Review round 1", "1 high, 2 medium, fixed"],
             ["Review round 2", "0 high, 0 medium"],
-            ["Security audit (focused)", "No new findings"],
+            ["Internal security check", "No new findings"],
             ["Tests", "35 passing, 8 invariants"],
             ["Invariant campaign", "65,536 calls"],
             ["Fork test on 4663", "Real USDG, passing"],

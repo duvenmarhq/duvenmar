@@ -76,7 +76,7 @@
       "kicker": "A task, measured",
       "title": "Watch the meter run.",
       "body": "Every step the agent takes has a price. You see it as it happens, next to what the provider charged. When your cap is reached, the agent stops and asks.",
-      "task": "Summarize the three most traded Pons tokens on Robinhood Chain today.",
+      "task": "What changed on Robinhood Chain this week? Cite sources.",
       "tier": "Balanced",
       "cap": "Cap $0.25",
       "cols": [
@@ -151,7 +151,7 @@
       "pending": "Pre-launch",
       "now": "Current block",
       "example": "Example",
-      "exampleNote": "Illustrative row. Real slots appear here from the first hour after launch; until then nothing is settled and nothing is shown as settled.",
+      "exampleNote": "Illustrative row. The first real roots are already in the Vault; this table shows them from launch.",
       "chain": {
         "title": "Example chain",
         "note": "Illustrative. Each root carries the one before it, so no hour can be rewritten without breaking every hour after it.",
@@ -333,13 +333,9 @@
       "loss": "Maximum loss",
       "lossBody": "If the keeper key were stolen and you react at once, the most it can charge is six hourly slots: 120 USDG for one wallet, 600 USDG across everyone. Charged funds go to the treasury, not to the attacker, and can be returned on chain.",
       "verify": "Verify a record",
-      "verifyBody": "Paste a record you exported from the app. Your browser rebuilds the hourly Merkle root and compares it with the root stored in the Vault. No server involved.",
-      "slotLabel": "Slot (UTC hour)",
-      "recordLabel": "Record JSON",
-      "verifyBtn": "Verify",
-      "verifyOff": "The in-browser check is not ready yet. Your Records and any public report already list the hash, path and root.",
+      "verifyBody": "Paste a record you exported from the app. Your browser hashes it, rebuilds that hour's Merkle root and compares it with the root in the Vault. The hour's hash list comes from our server, which cannot fake a match with the chain.",
       "reviews": "Reviews",
-      "reviewsBody": "Two internal review rounds and a focused security audit. No external audit yet; we say so everywhere.",
+      "reviewsBody": "Two internal review rounds and an internal security check. No external audit yet; we say so everywhere.",
       "live": "Live from chain",
       "block": "Current block",
       "supply": "USDG total supply",
@@ -358,7 +354,17 @@
         "caption": "Your browser hashes your record, climbs the tree with three proof hashes, and has to land exactly on the root the keeper committed for that hour. One changed cent and it lands somewhere else."
       },
       "source": "Vault source",
-      "sourceVal": "Verified, exact match (Sourcify)"
+      "sourceVal": "Verified, exact match (Sourcify)",
+      "check": {
+        "label": "Record JSON, or your whole export",
+        "btn": "Check on chain",
+        "busy": "Checking…",
+        "bad": "That is not an exported record. Paste the JSON from the Records page, up to 500 records.",
+        "offline": "The hash list or the chain could not be reached. Try again.",
+        "ok": "{n} of {m} match the root on chain.",
+        "changed": "{n} do not match:",
+        "waiting": "{n} are from an hour that is not on chain yet."
+      }
     },
     "analytics": {
       "kicker": "Analytics",
@@ -377,7 +383,7 @@
       "supply": "USDG supply",
       "slot": "Current slot closes in",
       "method": "How we count",
-      "methodBody": "Every figure on this page is recomputed from public settle events in the Vault. The JSON behind it will be served at /api/analytics with the exact formula next to each number."
+      "methodBody": "Usage figures will be recomputed here from the Vault's public settle events. Network figures are read from the chain by your browser. Totals from our own records are served as JSON at /api/analytics."
     },
     "status": {
       "kicker": "Status",
@@ -417,7 +423,7 @@
             "Architecture v4: the agent is the only way in to the models, and every step is priced at cost plus 8%.",
             "DuvenVault contract: prepaid USDG, hourly roots, 20 and 100 USDG hourly caps, a 3-hour withdraw delay, no proxy.",
             "35 contract tests, a 65,536-call invariant run and a fork test on chain 4663.",
-            "Two review rounds and a focused security audit, with no open high or medium findings."
+            "Two internal review rounds and an internal security check, with no open high or medium findings."
           ]
         ],
         [
@@ -446,7 +452,7 @@
             "Landing in four languages: English, Chinese, Korean and Japanese.",
             "App with agent, records, balance and settings, plus an example run before you sign in.",
             "Proof, docs, analytics, status and roadmap pages.",
-            "Quality passes: no serious accessibility violations, phone load under one second."
+            "Quality passes: no serious accessibility violations, checked on phone sizes in every language."
           ]
         ],
         [
@@ -474,6 +480,10 @@
           [
             [
               "Public reports: share a result with its steps, costs and proof.",
+              "done"
+            ],
+            [
+              "Check any record against the chain in your browser.",
               "done"
             ],
             "Fee splitter, burn, staking for CREDIT and the Desk.",
@@ -575,15 +585,16 @@
       "signInLater": "Sign-in opens with the agent at launch.",
       "rpcDown": "Network trouble. Balances may be out of date.",
       "neverSeed": "We never ask for your seed phrase.",
-      "signFailed": "Sign-in failed. Try again."
+      "signFailed": "Sign-in failed. Try again.",
+      "signOut": "Sign out"
     },
     "agent": {
       "title": "Agent",
       "placeholder": "What should Duven find out?",
       "examples": [
-        "Summarise how hourly settlement works",
-        "Is this contract verified, and who owns it?",
-        "Compare two Pons tokens by liquidity and holders"
+        "Summarise how hourly settlement works, from duvenmar.com/en/docs",
+        "What is USDG, and who issues it? Cite sources.",
+        "What changed on Robinhood Chain this week? Cite sources."
       ],
       "tier": "Tier",
       "tiers": [
@@ -658,7 +669,22 @@
       },
       "srcRead": "Read",
       "srcFound": "Search result only",
-      "srcCited": "Not opened"
+      "srcCited": "Not opened",
+      "file": {
+        "add": "Attach a file",
+        "busy": "Uploading…",
+        "remove": "Remove",
+        "hint": "TXT, MD, CSV or JSON, up to 10 MB each, 5 files. Deleted after 7 days.",
+        "bad": "Use up to 5 TXT, MD, CSV or JSON files, 10 MB each at most.",
+        "full": "Your file space is full. Files are deleted after 7 days.",
+        "failed": "The upload did not work. Try again."
+      },
+      "errs": {
+        "rate_limited": "Too many tries in a short time. Wait a minute, then run it again.",
+        "free_pool_empty": "The free tries for everyone are used up today. Connect a wallet, or come back tomorrow.",
+        "other": "That did not go through. Check your connection and try again.",
+        "bad_file": "An attached file has expired or was removed. Attach it again."
+      }
     },
     "bal": {
       "title": "Balance",
@@ -725,7 +751,7 @@
         "Paid",
         "Proof"
       ],
-      "empty": "No records yet. Every step you run lands here and is committed on chain within the hour.",
+      "empty": "No records yet. Every step you run lands here and is committed on chain after its hour closes.",
       "export": "Export JSON",
       "exportCsv": "Export CSV",
       "verify": "How to verify",
@@ -738,7 +764,13 @@
       "leaf": "Leaf",
       "root": "Root",
       "path": "Path",
-      "close": "Close"
+      "close": "Close",
+      "checkBtn": "Check on chain",
+      "checkBusy": "Checking…",
+      "checkOk": "Match. Your browser rebuilt this hour's root and it equals the one in the Vault.",
+      "checkBad": "No match. This record does not fit the root on chain.",
+      "checkWait": "This hour is not on chain yet. Try again after it settles.",
+      "checkOff": "The hash list or the chain could not be reached. Try again."
     },
     "cr": {
       "title": "Credits",

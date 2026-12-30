@@ -7,6 +7,11 @@ export const generateMetadata = ({ params }: PageProps<"/[lang]/roadmap">) => pa
 
 // Milestones only, newest first. Small fixes and polish are left out.
 const LOG: [string, string, string][] = [
+  ["2026-12-30", "Proof", "Check a record, or your whole export, against the chain in your browser."],
+  ["2026-12-30", "Agent", "Attach TXT, MD, CSV or JSON files to a task."],
+  ["2026-12-30", "Web", "Reports open with the answer and mark each source as read or search result only."],
+  ["2026-12-30", "Balance", "Deposit and withdraw USDG from the app. The Vault takes USDG only."],
+  ["2026-12-30", "Security", "Page reader and task limits hardened after an internal review. Content Security Policy on every page."],
   ["2026-12-24", "Agent", "Public reports: share a finished task with its answer, steps, costs and hourly proof."],
   ["2026-12-22", "Launch", "duvenmar.com live, with live models, web search and the hourly keeper."],
   ["2026-12-22", "Contracts", "DuvenVault live on Robinhood Chain mainnet, caps 20 and 100 USDG per hour."],
@@ -18,7 +23,7 @@ const LOG: [string, string, string][] = [
   ["2026-12-22", "Web", "Landing in four languages, app dashboard, proof, analytics, status and docs pages."],
   ["2026-12-21", "Brand", "Mascot Lot locked. Brand kit, logo set, eight poses, hero film."],
   ["2026-12-21", "Contracts", "DuvenVault final: hourly roots, caps, 3-hour withdraw delay. 35 tests, invariant run, fork test on 4663."],
-  ["2026-12-21", "Reviews", "Review round 2 with no high or medium findings, then a focused security audit."],
+  ["2026-12-21", "Reviews", "Review round 2 with no high or medium findings, then an internal security check."],
   ["2026-12-21", "Architecture", "Architecture v4 approved: agent-only model access, 8% margin, CREDIT as usage."],
 ];
 

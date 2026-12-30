@@ -51,4 +51,4 @@ cd web && npm install && npm run dev
 - Prompts and files pass through the gateway and the model providers. This is not private AI.
 - Answers can be wrong. Nothing here is financial advice; answers about tokens are facts, risk flags and sources only.
 - Per-wallet usage per hour is public in settle data. USDG can be frozen by its issuer.
-- Two internal review rounds and a focused security audit; no external audit yet.
+- Two internal review rounds and an internal security check; no external audit yet.

@@ -470,12 +470,7 @@ button.wbtn[data-on]:hover {
 }
 @keyframes settle {
   from {
-    opacity: 0;
     transform: translateY(-14px);
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
   }
 }
 /* Arriving through the page transition: its own thread already ran. */

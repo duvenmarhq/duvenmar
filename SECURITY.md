@@ -22,4 +22,4 @@ function or endpoint and how to reproduce it on a fork or locally.
 - Charges are capped in code: 20 USDG per wallet and 100 USDG in total per hour; an hour settles at most 3 hours late.
 - Withdrawals wait 3 hours, then work even if our servers are offline.
 - The keeper is trusted within those caps. Worst case if its key leaked and you react at once: 120 USDG per wallet, 600 USDG in total.
-- No external audit yet (two internal review rounds and a focused security audit).
+- No external audit yet (two internal review rounds and an internal security check).

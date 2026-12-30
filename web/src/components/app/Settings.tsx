@@ -62,7 +62,7 @@ export function Settings({ lang, t }: { lang: Locale; t: Dictionary }) {
               <p className={u.mut}>{t.app.w.siwe}</p>
               {ss.signedIn ? (
                 <button className={u.ghost} onClick={ss.signOut}>
-                  Sign out
+                  {t.app.w.signOut}
                 </button>
               ) : (
                 <button className={u.btn} disabled={!w.address || !ss.health || ss.signing} onClick={ss.signIn}>

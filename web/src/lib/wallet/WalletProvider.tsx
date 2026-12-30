@@ -25,7 +25,7 @@ type Ctx = {
   error: string | null;
   balances: Balances;
   ready: boolean;
-  connect: (w: WalletInfo) => Promise<void>;
+  connect: (w: WalletInfo) => Promise<boolean>;
   disconnect: () => void;
   switchChain: () => Promise<void>;
   addUsdg: () => Promise<void>;
@@ -149,8 +149,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       setAddress(acc[0] ?? null);
       setChainId(parseInt((await w.provider.request({ method: "eth_chainId" })) as string, 16));
       localStorage.setItem(LAST, w.rdns);
+      return true;
     } catch (e) {
       setError((e as { code?: number }).code === 4001 ? "rejected" : "failed");
+      return false;
     } finally {
       setConnecting(false);
     }

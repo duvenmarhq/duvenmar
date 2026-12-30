@@ -33,7 +33,14 @@ export const gw = {
   message: (address: string) => call<{ message: string }>(`/auth/message?address=${address}`),
   verify: (message: string, signature: string) => call<{ address: string }>("/auth/verify", { json: { message, signature } }),
   logout: () => call("/auth/logout", { json: {} }),
-  createTask: (b: { text: string; tier: number; cap: number; tools: { chain: boolean; web: boolean; file: boolean } }) => call<{ id: string }>("/tasks", { json: b }),
+  createTask: (b: { text: string; tier: number; cap: number; tools: { chain: boolean; web: boolean; file: boolean }; files?: string[] }) => call<{ id: string }>("/tasks", { json: b }),
+  /** Raw upload; the gateway takes plain text, Markdown, CSV and JSON. */
+  upload: async (f: File, type: string) => {
+    const r = await fetch(`/api/files?name=${encodeURIComponent(f.name)}`, { method: "POST", headers: { "content-type": type }, body: f, credentials: "same-origin" });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw new GwError(r.status, body.error || "unavailable");
+    return body as { id: string; name: string; bytes: number };
+  },
   task: (id: string) => call<TaskView>(`/tasks/${id}`),
   tasks: () => call<{ tasks: TaskView[] }>("/tasks"),
   stop: (id: string) => call(`/tasks/${id}/stop`, { json: {} }),

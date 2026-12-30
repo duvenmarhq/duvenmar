@@ -27,6 +27,7 @@ const EX_ROWS: Row[] = [
 ];
 const EX_ANSWER =
   "Every hour with usage, the keeper commits one Merkle root of that hour's records, the hour's total and the previous root to the Vault. Empty hours are skipped. Charges are capped in code at 20 USDG per wallet and 100 USDG for everyone per hour, and an hour can be settled at most 3 hours late. The Vault is live on Robinhood Chain, and its first root was committed on 22 December 2026.";
+const FILE_TYPES: Record<string, string> = { txt: "text/plain", md: "text/markdown", csv: "text/csv", json: "application/json" };
 const usd4 = (n: number) => `$${n.toFixed(4)}`;
 
 export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
@@ -43,6 +44,10 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
   const [err, setErr] = useState<string | null>(null);
   const [history, setHistory] = useState<TaskView[]>([]);
   const [busy, setBusy] = useState(false);
+  const [files, setFiles] = useState<{ id: string; name: string }[]>([]);
+  const [fileErr, setFileErr] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   const es = useRef<EventSource | null>(null);
   const tierV = tier ?? def.tier;
@@ -119,11 +124,33 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
     });
   };
 
+  const attach = async (list: FileList | null) => {
+    setFileErr(null);
+    setUploading(true);
+    let room = 5 - files.length;
+    for (const f of Array.from(list ?? [])) {
+      const type = FILE_TYPES[f.name.split(".").pop()?.toLowerCase() ?? ""];
+      if (!type || f.size > 10 * 1024 * 1024 || !f.size || room < 1) {
+        setFileErr(g.file.bad);
+        continue;
+      }
+      try {
+        const { id, name } = await gw.upload(f, type);
+        room--;
+        setFiles((x) => [...x, { id, name }]);
+      } catch (e) {
+        setFileErr(e instanceof GwError && e.code === "file_quota" ? g.file.full : g.file.failed);
+      }
+    }
+    setUploading(false);
+    if (picker.current) picker.current.value = "";
+  };
+
   const runLive = async () => {
     setErr(null);
     setBusy(true);
     try {
-      const { id } = await gw.createTask({ text: task.trim(), tier: free ? 0 : tierV, cap: capN, tools: { chain: tools[0], web: tools[1], file: tools[2] } });
+      const { id } = await gw.createTask({ text: task.trim(), tier: free ? 0 : tierV, cap: capN, tools: { chain: tools[0], web: tools[1], file: tools[2] && files.length > 0 }, files: tools[2] ? files.map((f) => f.id) : [] });
       follow(id, task.trim(), g.tiers[free ? 0 : tierV]);
     } catch (e) {
       setErr(e instanceof GwError ? e.code : "unavailable");
@@ -168,13 +195,13 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
           ? g.freeUsed
           : g.signInToRun;
   const statusText: Record<string, string> = { running: g.running, queued: g.running, done: g.done, stopped: g.stopped, failed: g.failed, paused_cap: g.paused_cap, paused_balance: g.paused_balance, paused_hour: g.paused_hour };
-  const errText = err === "free_used" ? g.freeUsed : err === "sign_in" ? g.signInToRun : err ? `${g.failed} · ${err}` : null;
+  const errText = err === "free_used" ? g.freeUsed : err === "sign_in" ? g.signInToRun : err ? (g.errs[err as keyof typeof g.errs] ?? g.errs.other) : null;
 
   return (
     <>
       <div className={u.head}>
         <h1 className={u.h1}>{g.title}</h1>
-        <span className={u.mut}>{g.shortcut}</span>
+        <span className={`${u.mut} ${a.kbd}`}>{g.shortcut}</span>
       </div>
       <div className={u.grid}>
         <div className={u.stack}>
@@ -229,6 +256,25 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
                 </span>
               </label>
             </div>
+            {tools[2] && (
+              <div className={a.files}>
+                <input ref={picker} type="file" hidden multiple accept=".txt,.md,.csv,.json" onChange={(e) => attach(e.target.files)} aria-label={g.file.add} />
+                <button className={u.ghost} disabled={!ss.signedIn || uploading || files.length >= 5} onClick={() => picker.current?.click()}>
+                  {uploading ? g.file.busy : `+ ${g.file.add}`}
+                </button>
+                {files.map((f) => (
+                  <span key={f.id} className={a.fileChip}>
+                    <span>{f.name}</span>
+                    <button onClick={() => setFiles((x) => x.filter((y) => y.id !== f.id))} aria-label={`${g.file.remove} ${f.name}`}>
+                      ×
+                    </button>
+                  </span>
+                ))}
+                <p className={fileErr ? u.errMsg : u.mut} role={fileErr ? "alert" : undefined}>
+                  {fileErr ?? (ss.signedIn ? g.file.hint : g.signInToRun)}
+                </p>
+              </div>
+            )}
             <div className={a.runRow}>
               <p className={errText ? u.errMsg : u.mut} role={errText ? "alert" : undefined}>
                 {errText || hint || "\u00a0"}

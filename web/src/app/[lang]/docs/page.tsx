@@ -28,8 +28,8 @@ const METHODS = [
 
 const DEPTH = [
   ["Fast", "Small, quick models", 34],
-  ["Balanced", "Mid-size models + web search", 62],
-  ["Deep", "Frontier models, more steps", 100],
+  ["Balanced", "Mid-size models, more steps", 62],
+  ["Deep", "Frontier models, most steps", 100],
 ] as const;
 
 export default async function Docs({ params }: PageProps<"/[lang]/docs">) {
@@ -56,9 +56,8 @@ export default async function Docs({ params }: PageProps<"/[lang]/docs">) {
           <section id="tiers">
             <h2>Tiers and models</h2>
             <p>
-              You choose depth, not a model. <strong>Fast</strong> uses small, quick models. <strong>Balanced</strong> adds mid-size models and web
-              search. <strong>Deep</strong> uses frontier models and more steps. Overnight (Deep only) batches sub-questions while you sleep for up
-              to 50% lower model cost and finishes within 24 hours.
+              You choose depth, not a model. <strong>Fast</strong> uses small, quick models. <strong>Balanced</strong> uses mid-size models and more
+              steps. <strong>Deep</strong> uses frontier models and the most steps. Paid web search works on every tier.
             </p>
             <ol className={d.depth} aria-label="Tier depth">
               {DEPTH.map(([name, what, len]) => (
@@ -69,8 +68,11 @@ export default async function Docs({ params }: PageProps<"/[lang]/docs">) {
                 </li>
               ))}
             </ol>
-            <p>The exact model list per tier is published here at launch and changes only with a changelog entry.</p>
-            <p>The agent has three tools: Robinhood Chain data (indexed Pons tokens and any contract&apos;s status), the web (paid search plus an isolated page reader), and your files (PDF, MD, CSV or pasted text, up to 10 MB, deleted after 7 days).</p>
+            <p>
+              Models today, with the fallback second. <strong>Fast</strong>: Claude Haiku 5.5, DeepSeek V4.1 Flash. <strong>Balanced</strong>: Gemini 3.8
+              Flash, Claude Haiku 5.5. <strong>Deep</strong>: Claude Opus 5.5, Gemini 3.8 Flash. Each step shows the model that answered.
+            </p>
+            <p>The agent has three tools: Robinhood Chain reads (whether an address is a contract, token name, supply and owner, and a holder&apos;s balance), the web (paid search plus an isolated page reader), and your files (TXT, MD, CSV or JSON, up to 10 MB each, the first 30,000 characters are read, deleted after 7 days).</p>
           </section>
 
           <section id="costs">
@@ -103,7 +105,7 @@ you pay   $0.0066`}</pre>
               with usage, the keeper commits one Merkle root of that hour&apos;s records, the hour&apos;s total and the previous root to the Vault. Empty
               hours are skipped.
             </p>
-            <p>To check a record, export it from the app and paste it on the proof page. Your browser rebuilds the root and compares it with the chain. You can also run the standalone script that ships with every export.</p>
+            <p>To check a record, open it in the app and press Check on chain, or paste your export on the proof page. Your browser hashes the record, rebuilds the hour&apos;s root and compares it with the Vault. The hour&apos;s hash list comes from our server, which cannot fake a match.</p>
             <pre className={u.pre}>{`leaf  = keccak256(record)
 root  = merkle(leaves of slot)
 check = root == Vault.slots(slot).root`}</pre>
@@ -135,7 +137,7 @@ check = root == Vault.slots(slot).root`}</pre>
               <li>Answers can be wrong. Nothing here is investment advice. Coin answers are facts, risk flags and sources only.</li>
               <li>Per-wallet usage per hour is public in settle data.</li>
               <li>USDG can be frozen by its issuer.</li>
-              <li>The contracts have had two review rounds and a security audit, but no external audit yet.</li>
+              <li>The contracts have had two internal review rounds and an internal security check, but no external audit yet.</li>
             </ul>
           </section>
         </article>

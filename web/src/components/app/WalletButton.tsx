@@ -10,6 +10,7 @@ import s from "./App.module.css";
 export function WalletButton({ t }: { t: Dictionary["app"]["w"] }) {
   const w = useWallet();
   const [pick, setPick] = useState(false);
+  const [asked, setAsked] = useState(false);
   const [menu, setMenu] = useState(false);
   const [copied, setCopied] = useState(false);
   const dlg = useRef<HTMLDialogElement>(null);
@@ -30,14 +31,6 @@ export function WalletButton({ t }: { t: Dictionary["app"]["w"] }) {
       document.removeEventListener("keydown", close);
     };
   }, [menu]);
-
-  // Until the silent reconnect has had its chance, show the label quietly instead of an empty pill.
-  if (!w.ready)
-    return (
-      <span className={`${s.wbtn} ${s.skel}`} aria-hidden>
-        {t.connect}
-      </span>
-    );
 
   if (w.address) {
     return (
@@ -73,7 +66,8 @@ export function WalletButton({ t }: { t: Dictionary["app"]["w"] }) {
 
   return (
     <>
-      <button ref={btn} className={s.wbtn} onClick={() => setPick(true)} disabled={w.connecting}>
+      {/* Same element before and after the silent reconnect: swapping it made the browser count a late paint. */}
+      <button ref={btn} className={w.ready ? s.wbtn : `${s.wbtn} ${s.skel}`} onClick={() => setPick(true)} disabled={!w.ready || w.connecting}>
         {w.connecting ? t.connecting : t.connect}
       </button>
       {pick && (
@@ -83,6 +77,7 @@ export function WalletButton({ t }: { t: Dictionary["app"]["w"] }) {
           aria-label={t.choose}
           onClose={() => {
             setPick(false);
+            setAsked(false);
             btn.current?.focus();
           }}
         >
@@ -93,8 +88,9 @@ export function WalletButton({ t }: { t: Dictionary["app"]["w"] }) {
                 <li key={x.uuid}>
                   <button
                     onClick={async () => {
-                      await w.connect(x);
-                      dlg.current?.close();
+                      setAsked(true);
+                      // Stay open on a refusal, so the reason can be read and the wallet tried again.
+                      if (await w.connect(x)) dlg.current?.close();
                     }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -110,7 +106,7 @@ export function WalletButton({ t }: { t: Dictionary["app"]["w"] }) {
               <p className={s.mut}>{t.noneHint}</p>
             </div>
           )}
-          {w.error && <p className={s.err}>{w.error === "rejected" ? t.rejected : t.failed}</p>}
+          {asked && w.error && <p className={s.err} role="alert">{w.error === "rejected" ? t.rejected : t.failed}</p>}
           <p className={s.mut}>{t.siwe}</p>
           <p className={s.mut}>{t.neverSeed}</p>
           <form method="dialog">
