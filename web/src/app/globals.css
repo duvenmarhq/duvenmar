@@ -123,6 +123,10 @@ video {
   display: block;
   max-width: 100%;
 }
+/* width and height attributes reserve the space; the ratio always follows the file. */
+img {
+  height: auto;
+}
 
 :focus-visible {
   outline: 2px solid var(--accent);

@@ -53,7 +53,7 @@
     "chain": "Robinhood Chain · 4663"
   },
   "sig": {
-    "brandTag": "DUVENMAR®",
+    "brandTag": "DUVENMAR",
     "tr1": "一个 AI 代理",
     "tr2": "每一步都有标价",
     "topWord": "度量",
@@ -471,7 +471,10 @@
               "开启真实模型和网页搜索。",
               "done"
             ],
-            "首个付费任务在主网结算。"
+            [
+              "首个付费任务在主网结算。",
+              "done"
+            ]
           ]
         ],
         [

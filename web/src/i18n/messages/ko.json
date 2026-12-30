@@ -53,7 +53,7 @@
     "chain": "Robinhood Chain · 4663"
   },
   "sig": {
-    "brandTag": "DUVENMAR®",
+    "brandTag": "DUVENMAR",
     "tr1": "모든 단계에",
     "tr2": "가격이 붙는 AI 에이전트",
     "topWord": "측정",
@@ -471,7 +471,10 @@
               "실제 모델과 웹 검색 활성화.",
               "done"
             ],
-            "첫 유료 작업을 메인넷에서 정산."
+            [
+              "첫 유료 작업을 메인넷에서 정산.",
+              "done"
+            ]
           ]
         ],
         [

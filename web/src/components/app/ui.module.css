@@ -218,7 +218,7 @@
   text-align: center;
 }
 .empty img {
-  width: 120px;
+  width: 160px;
   mask-image: radial-gradient(closest-side, #000 62%, transparent);
 }
 .empty p {

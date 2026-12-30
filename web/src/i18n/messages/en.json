@@ -53,7 +53,7 @@
     "chain": "Robinhood Chain · 4663"
   },
   "sig": {
-    "brandTag": "DUVENMAR®",
+    "brandTag": "DUVENMAR",
     "tr1": "AN AI AGENT WITH",
     "tr2": "A PRICE ON EVERY STEP",
     "topWord": "measure",
@@ -471,7 +471,10 @@
               "Live models and web search switched on.",
               "done"
             ],
-            "First paid task settled on mainnet."
+            [
+              "First paid task settled on mainnet.",
+              "done"
+            ]
           ]
         ],
         [

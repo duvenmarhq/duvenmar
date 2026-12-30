@@ -54,7 +54,7 @@
   color: var(--fg-2);
 }
 .lot {
-  width: clamp(160px, 18vw, 260px);
+  width: clamp(240px, 27vw, 400px);
   mask-image: radial-gradient(closest-side, #000 68%, transparent);
 }
 .block {
