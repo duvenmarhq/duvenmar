@@ -59,12 +59,23 @@ export function cookies(req) {
       .split(";")
       .map((c) => c.trim().split("="))
       .filter((p) => p.length === 2)
-      .map(([k, v]) => [k, decodeURIComponent(v)]),
+      .map(([k, v]) => {
+        try {
+          return [k, decodeURIComponent(v)];
+        } catch {
+          return [k, v]; // malformed cookie from the client
+        }
+      }),
   );
 }
 
 /* Small per-key token bucket for abuse limits. */
 const buckets = new Map();
+// A bucket untouched for a minute is full again, so dropping it changes nothing and keeps memory flat.
+setInterval(() => {
+  const old = Date.now() - 60_000;
+  for (const [k, b] of buckets) if (b.t < old) buckets.delete(k);
+}, 60_000).unref();
 export function rateLimit(key, perMin) {
   const now = Date.now();
   const b = buckets.get(key) || { t: now, n: perMin };

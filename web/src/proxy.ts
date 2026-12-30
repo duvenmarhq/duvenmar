@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, hasLocale, locales, type Locale } from "@/i18n/config";
+import { noncePolicy, staticPolicy } from "@/lib/server/csp";
 
 function pickLocale(req: NextRequest): Locale {
   const saved = req.cookies.get("lang")?.value;
@@ -24,6 +25,9 @@ async function reportExists(id: string, req: NextRequest) {
   return r?.status !== 404;
 }
 
+const CSP = "content-security-policy";
+const secure = process.env.NODE_ENV === "production"; // next dev needs eval and inline scripts
+
 const APP = new Set(["", "balance", "records", "credits", "settings"]);
 
 export async function proxy(req: NextRequest) {
@@ -36,14 +40,24 @@ export async function proxy(req: NextRequest) {
       first === "report"
         ? !more.length && (await reportExists(second, req))
         : ROUTES.has(first) && (first === "app" ? APP.has(second) && !more.length : !second);
-    if (known) return;
+    if (known) {
+      if (!secure) return;
+      if (first === "report") {
+        // Next reads the nonce from the request header, the browser from the response header.
+        const csp = await noncePolicy(`${lang}/report/[id]`);
+        const headers = new Headers(req.headers);
+        headers.set(CSP, csp);
+        return NextResponse.next({ request: { headers }, headers: { [CSP]: csp } });
+      }
+      return NextResponse.next({ headers: { [CSP]: await staticPolicy([lang, first, second].filter(Boolean).join("/")) } });
+    }
     // A rewrite keeps status 200, so fetch the prerendered 404 page from this server and send it as a real 404.
     const self = `http://127.0.0.1:${process.env.PORT ?? 3000}/${lang}/lost`;
     const page = await fetch(self, { headers: { "x-duven-lost": "1" } }).catch(() => null);
     if (!page?.ok) return NextResponse.rewrite(new URL(`/${lang}/lost`, req.url), { status: 404 });
     return new NextResponse(await page.text(), {
       status: 404,
-      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...(secure && { [CSP]: await staticPolicy(`${lang}/lost`) }) },
     });
   }
   const url = req.nextUrl.clone();

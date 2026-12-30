@@ -43,6 +43,9 @@ export const config = {
   capPerHourMicro: Math.round(num(e.CAP_PER_HOUR_USD, 100) * 1e6),
   sessionDays: 7,
   maxFileBytes: 10 * 1024 * 1024,
+  // Wallets are free to make, so stored files are capped per wallet and for everyone.
+  maxAccountFileBytes: 30 * 1024 * 1024,
+  maxAllFileBytes: num(e.MAX_ALL_FILES_MB, 2048) * 1024 * 1024,
 };
 
 if (!["none", "brave", "exa", "tavily"].includes(config.searchProvider)) {

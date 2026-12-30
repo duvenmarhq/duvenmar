@@ -30,6 +30,7 @@ type Ctx = {
   switchChain: () => Promise<void>;
   addUsdg: () => Promise<void>;
   sign: (message: string) => Promise<string>;
+  send: (tx: { to: string; data: string }) => Promise<string>;
   refresh: () => void;
 };
 const WalletCtx = createContext<Ctx | null>(null);
@@ -202,6 +203,19 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     [active, address],
   );
 
+  /** Sends from the address on screen, on Robinhood Chain only: both are asked of the wallet again right before. */
+  const send = useCallback(
+    async (tx: { to: string; data: string }) => {
+      if (!active || !address) throw new Error("no_wallet");
+      const p = active.provider;
+      const [acc, id] = (await Promise.all([p.request({ method: "eth_accounts" }), p.request({ method: "eth_chainId" })])) as [string[], string];
+      if (parseInt(id, 16) !== CHAIN_ID) throw new Error("wrong_chain");
+      if (!acc.some((a) => a.toLowerCase() === address.toLowerCase())) throw new Error("account_changed");
+      return (await p.request({ method: "eth_sendTransaction", params: [{ from: address, to: tx.to, data: tx.data, value: "0x0" }] })) as string;
+    },
+    [active, address],
+  );
+
   const value = useMemo<Ctx>(
     () => ({
       wallets,
@@ -217,9 +231,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       switchChain,
       addUsdg,
       sign,
+      send,
       refresh: () => setTick((x) => x + 1),
     }),
-    [wallets, address, chainId, connecting, error, balances, ready, connect, disconnect, switchChain, addUsdg, sign],
+    [wallets, address, chainId, connecting, error, balances, ready, connect, disconnect, switchChain, addUsdg, sign, send],
   );
   return <WalletCtx.Provider value={value}>{children}</WalletCtx.Provider>;
 }

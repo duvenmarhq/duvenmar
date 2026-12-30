@@ -1,31 +1,131 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { EXPLORER } from "@/lib/chain";
+import { allowanceReached, fromUnits, readAllowance, toUnits, tx, useVault, waitFor } from "@/lib/vault";
 import { useWallet } from "@/lib/wallet/WalletProvider";
 import { useSession } from "@/lib/wallet/Session";
 import u from "./ui.module.css";
 import b from "./Balance.module.css";
 
-const GAS_KEEP = 0.0003; // ETH kept for gas when paying with ETH and pressing Max
-const parse = (v: string) => Number(v.replace(",", "."));
-const fmt = (n: number | null, d: number) => (n === null ? "·" : n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: Math.min(2, d) }));
+const DELAY = 3 * 3600;
+const ZERO = BigInt(0);
+const eth = (n: number | null) => (n === null ? "·" : n.toLocaleString("en-US", { maximumFractionDigits: 5, minimumFractionDigits: 2 }));
+const hms = (s: number) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x, i) => (i ? String(x).padStart(2, "0") : x)).join(":");
+
+type Note = { kind: "busy" | "ok" | "err"; text: string; hash?: string };
+
+/** Seconds left on the chain's clock. Ticks once a second while a withdrawal is waiting. */
+function useLeft(readyAt: number, skew: number) {
+  const [now, setNow] = useState<number | null>(null); // set after mount: the page itself is prerendered
+  useEffect(() => {
+    if (!readyAt) return;
+    const tick = () => setNow(Date.now() / 1000);
+    const first = setTimeout(tick, 0);
+    const id = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
+  }, [readyAt]);
+  if (!readyAt) return 0;
+  return now === null ? DELAY : Math.max(0, Math.ceil(readyAt - (now + skew)));
+}
+
+function Amount({ id, label, value, onChange, max, maxLabel, error, disabled }: { id: string; label: string; value: string; onChange: (v: string) => void; max: bigint | null; maxLabel: string; error: string | null; disabled: boolean }) {
+  return (
+    <div className={u.field}>
+      <label className={u.label} htmlFor={id}>
+        {label}
+      </label>
+      <span className={u.input} data-err={!!error}>
+        <input id={id} inputMode="decimal" autoComplete="off" placeholder="0.00" value={value} disabled={disabled} onChange={(e) => onChange(e.target.value.replace(/[^\d.,]/g, ""))} aria-invalid={!!error} aria-describedby={`${id}-msg`} />
+        <span className={u.mut}>USDG</span>
+        <button type="button" className={u.chip} disabled={disabled || !max} onClick={() => max && onChange(fromUnits(max))}>
+          {maxLabel}
+        </button>
+      </span>
+      <p id={`${id}-msg`} className={u.errMsg} hidden={!error}>
+        {error}
+      </p>
+    </div>
+  );
+}
 
 export function Balance({ lang, t }: { lang: Locale; t: Dictionary }) {
   const g = t.app.bal;
   const w = useWallet();
   const ss = useSession();
-  const gb = ss.signedIn ? ss.me?.balance : undefined;
-  const m2 = (v: number) => (v / 1e6).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  const { vault: v, reload } = useVault(w.address);
   const [tab, setTab] = useState<"dep" | "wd">("dep");
-  const [token, setToken] = useState<"USDG" | "ETH">("USDG");
-  const [amt, setAmt] = useState("");
-  const have = token === "USDG" ? w.balances.usdg : w.balances.eth;
-  const n = parse(amt);
-  const over = !!amt && have !== null && n > have;
-  const bad = !!amt && (!Number.isFinite(n) || n <= 0);
+  const [dep, setDep] = useState("");
+  const [wd, setWd] = useState("");
+  const [note, setNote] = useState<Note | null>(null);
+  const left = useLeft(v?.requested ? v.readyAt : 0, v?.skew ?? 0);
+
+  const gb = ss.signedIn ? ss.me?.balance : undefined;
+  const dev = !!ss.me?.dev && !!gb;
+  const used = gb ? BigInt(gb.unsettled + gb.held) : ZERO;
+  // The chain is the source; our server only knows what is used but not settled yet.
+  const spendable = dev ? BigInt(gb.spendable) : v ? (v.spendable > used ? v.spendable - used : ZERO) : null;
+  const show = (x: bigint | null | undefined) => (x === null || x === undefined ? "·" : fromUnits(x));
+
+  const busy = note?.kind === "busy";
+  const depN = toUnits(dep);
+  const wdN = toUnits(wd);
+  const depErr = !dep ? null : !depN ? g.invalid : v && depN > v.wallet ? g.over : null;
+  const wdErr = !wd ? null : !wdN ? g.invalid : v && wdN > v.balance ? g.overVault : null;
+  const canSend = !!w.address && !!v && !w.wrongChain && !busy;
+  const online = !!ss.health;
+
+  /** Asks the wallet, waits for the chain, reports in words. True only when the chain confirmed success. */
+  const run = async (what: { to: string; data: string }, ask: string, done?: string) => {
+    let hash: string | undefined;
+    try {
+      setNote({ kind: "busy", text: ask });
+      hash = await w.send(what);
+      setNote({ kind: "busy", text: g.waiting, hash });
+      const r = await waitFor(hash);
+      if (r !== "ok") {
+        setNote({ kind: "err", text: g[r], hash });
+        return false;
+      }
+      if (done) setNote({ kind: "ok", text: done, hash });
+      return true;
+    } catch (e) {
+      const { code, message } = e as { code?: number; message?: string };
+      setNote({ kind: "err", hash, text: code === 4001 ? g.rejected : message === "wrong_chain" ? g.wrongChain : message === "account_changed" ? g.changed : g.failed });
+      return false;
+    } finally {
+      reload();
+      w.refresh();
+      ss.refresh();
+    }
+  };
+
+  const deposit = async () => {
+    if (!canSend || !w.address || !depN || depErr) return;
+    const from = w.address;
+    setNote({ kind: "busy", text: g.waiting });
+    const allowed = await readAllowance(from).catch(() => ZERO);
+    if (allowed < depN) {
+      if (!(await run(tx.approve(depN), g.approve.replace("{n}", fromUnits(depN))))) return;
+      setNote({ kind: "busy", text: g.waiting });
+      if (!(await allowanceReached(from, depN))) return setNote({ kind: "err", text: g.lowAllowance });
+    }
+    if (await run(tx.deposit(depN), g.sendDeposit, g.depDone)) setDep("");
+  };
+  const request = async () => {
+    if (canSend && wdN && !wdErr && (await run(tx.requestWithdraw(wdN), g.confirm, g.reqDone))) setWd("");
+  };
+  const cancel = () => canSend && run(tx.cancelWithdraw(), g.confirm, g.cancelDone);
+  const withdraw = () => canSend && run(tx.withdraw(), g.confirm, g.wdDone);
+
+  const payout = v ? (v.requested < v.balance ? v.requested : v.balance) : ZERO;
+  const stage = !v?.requested ? 0 : left > 0 ? 1 : 2;
 
   return (
     <>
@@ -35,45 +135,55 @@ export function Balance({ lang, t }: { lang: Locale; t: Dictionary }) {
       <div className={u.grid}>
         <div className={u.stack}>
           <section className={`${u.card} ${b.dial}`}>
-            <div className={b.ring} aria-hidden>
-              <svg viewBox="0 0 200 200">
+            <div className={b.ring}>
+              <svg viewBox="0 0 200 200" aria-hidden>
                 <circle cx="100" cy="100" r="88" />
                 {Array.from({ length: 60 }, (_, i) => (
                   <line key={i} x1="100" y1="6" x2="100" y2={i % 5 ? 12 : 18} transform={`rotate(${i * 6} 100 100)`} />
                 ))}
               </svg>
               <div className={b.read}>
-                <span className={u.label}>{g.vault}</span>
-                <span className={u.big}>{gb ? m2(gb.spendable) : "·"}</span>
-                <span className="ui-badge" data-s={gb && ss.me?.vault ? "ok" : "warn"}>
-                  {gb && ss.me?.dev ? g.testBalance : g.atLaunch}
+                <span className={u.label}>{g.spendable}</span>
+                <span className={u.big} data-long={show(spendable).length > 7 || undefined}>
+                  {show(spendable)}
                 </span>
+                {(dev || v) && (
+                  <span className="ui-badge" data-s={dev ? "warn" : "ok"}>
+                    {dev ? g.testBalance : g.onchain}
+                  </span>
+                )}
               </div>
             </div>
             <dl className={b.kv}>
               <div>
-                <dt>{g.spendable}</dt>
-                <dd className="num">{gb ? m2(gb.spendable) : "·"}</dd>
+                <dt>{g.vault} · USDG</dt>
+                <dd className="num">{show(v?.balance)}</dd>
               </div>
+              {!!v?.requested && (
+                <div>
+                  <dt>{g.requested}</dt>
+                  <dd className="num">{show(v.requested)}</dd>
+                </div>
+              )}
               {gb && (
                 <>
                   <div>
                     <dt>{g.unsettled}</dt>
-                    <dd className="num">{m2(gb.unsettled)}</dd>
+                    <dd className="num">{fromUnits(BigInt(gb.unsettled))}</dd>
                   </div>
                   <div>
                     <dt>{g.held}</dt>
-                    <dd className="num">{m2(gb.held)}</dd>
+                    <dd className="num">{fromUnits(BigInt(gb.held))}</dd>
                   </div>
                 </>
               )}
               <div>
                 <dt>{g.wallet} · USDG</dt>
-                <dd className="num">{w.address ? fmt(w.balances.usdg, 2) : "·"}</dd>
+                <dd className="num">{show(v?.wallet)}</dd>
               </div>
               <div>
                 <dt>{g.wallet} · ETH</dt>
-                <dd className="num">{w.address ? fmt(w.balances.eth, 5) : "·"}</dd>
+                <dd className="num">{w.address ? eth(w.balances.eth) : "·"}</dd>
               </div>
             </dl>
             {!w.address && <p className={u.mut}>{g.connectFirst}</p>}
@@ -88,82 +198,97 @@ export function Balance({ lang, t }: { lang: Locale; t: Dictionary }) {
 
         <section className={u.card}>
           <div className={u.seg} role="tablist" style={{ marginBottom: 22 }}>
-            <button role="tab" aria-selected={tab === "dep"} onClick={() => setTab("dep")}>
+            <button role="tab" aria-selected={tab === "dep"} disabled={busy} onClick={() => (setTab("dep"), setNote(null))}>
               {g.deposit}
             </button>
-            <button role="tab" aria-selected={tab === "wd"} onClick={() => setTab("wd")}>
+            <button role="tab" aria-selected={tab === "wd"} disabled={busy} onClick={() => (setTab("wd"), setNote(null))}>
               {g.withdraw}
             </button>
           </div>
 
           {tab === "dep" ? (
-            <form className={u.stack} onSubmit={(e) => e.preventDefault()}>
-              <div className={u.field}>
-                <span className={u.label}>{g.pay}</span>
-                <div className={u.seg}>
-                  {(["USDG", "ETH"] as const).map((x) => (
-                    <button type="button" key={x} aria-pressed={token === x} onClick={() => setToken(x)}>
-                      {x}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <label className={u.field}>
-                <span className={u.label}>{g.amount}</span>
-                <span className={u.input} data-err={over || bad}>
-                  <input
-                    inputMode="decimal"
-                    autoComplete="off"
-                    placeholder="0.00"
-                    value={amt}
-                    onChange={(e) => setAmt(e.target.value.replace(/[^\d.,]/g, ""))}
-                    aria-invalid={over || bad}
-                    aria-describedby="amt-msg"
-                  />
-                  <span className={u.mut}>{token}</span>
-                  <button
-                    type="button"
-                    className={u.chip}
-                    disabled={have === null}
-                    onClick={() => have !== null && setAmt(String(Math.max(0, token === "ETH" ? have - GAS_KEEP : have).toFixed(token === "ETH" ? 6 : 2)))}
-                  >
-                    {g.max}
-                  </button>
-                </span>
-              </label>
-              <p id="amt-msg" className={over ? u.errMsg : u.mut}>
-                {over ? g.over : token === "ETH" ? g.gasLeft : "\u00a0"}
-              </p>
-              <button className={u.btn} disabled>
-                {g.depositBtn}
+            <form
+              className={u.stack}
+              onSubmit={(e) => {
+                e.preventDefault();
+                deposit();
+              }}
+            >
+              <Amount id="dep" label={g.amount} value={dep} onChange={setDep} max={v?.wallet ?? null} maxLabel={g.max} error={depErr} disabled={busy} />
+              <button className={u.btn} disabled={!canSend || !online || !depN || !!depErr}>
+                {depN && !depErr ? g.depositN.replace("{n}", fromUnits(depN)) : g.depositBtn}
               </button>
-              <p className={u.mut}>{g.atLaunch}</p>
+              <p className={u.mut}>{!w.address ? g.connectFirst : !online ? g.paused : g.noAudit}</p>
             </form>
           ) : (
             <div className={u.stack}>
               <ol className={b.timeline}>
                 {g.withdrawSteps.map((s, i) => (
-                  <li key={s}>
+                  <li key={s} aria-current={!!w.address && i === stage ? "step" : undefined}>
                     <span className="num">{i + 1}</span>
                     {s}
                   </li>
                 ))}
               </ol>
-              <p className={u.mut}>{g.withdrawBody}</p>
-              <div className={b.countdown}>
-                <span className={u.label}>3:00:00</span>
-                <div className={b.track} aria-hidden>
-                  <i />
-                </div>
-              </div>
-              <button className={u.btn} disabled>
-                {g.requestBtn}
-              </button>
+              {stage === 0 ? (
+                <form
+                  className={u.stack}
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    request();
+                  }}
+                >
+                  <p className={b.avail}>
+                    <span className={u.mut}>{g.available}</span>
+                    <span className="num">{show(v?.balance)} USDG</span>
+                  </p>
+                  <Amount id="wd" label={g.amount} value={wd} onChange={setWd} max={v?.balance ?? null} maxLabel={g.max} error={wdErr} disabled={busy} />
+                  <button className={u.btn} disabled={!canSend || !wdN || !!wdErr}>
+                    {g.requestBtn}
+                  </button>
+                </form>
+              ) : (
+                <>
+                  <div className={b.countdown}>
+                    <p className={b.avail}>
+                      <span className={u.mut}>{left > 0 ? g.requested : g.ready}</span>
+                      <span className="num">{show(payout)} USDG</span>
+                    </p>
+                    <span className={`${u.label} num`}>{hms(left)}</span>
+                    <div className={b.track} aria-hidden>
+                      <i style={{ width: `${Math.min(100, 100 - (left / DELAY) * 100)}%` }} />
+                    </div>
+                  </div>
+                  <button className={u.btn} disabled={!canSend || left > 0} onClick={withdraw}>
+                    {g.withdrawN.replace("{n}", show(payout))}
+                  </button>
+                  <button className={u.ghost} disabled={!canSend} onClick={cancel}>
+                    {g.cancel}
+                  </button>
+                </>
+              )}
+              <p className={u.mut}>
+                {g.withdrawBody} {g.less}
+              </p>
               <Link href={`/${lang}/docs#balance`} className={u.mut}>
                 /docs → {g.withdraw}
               </Link>
             </div>
           )}
+
+          {w.address && w.balances.eth === 0 && <p className={`${u.errMsg} ${b.after}`}>{g.noGas}</p>}
+          <div role="status" aria-live="polite">
+            {note && (
+              <p className={b.status} data-k={note.kind}>
+                {note.text}
+                {note.hash && (
+                  <a href={`${EXPLORER}/tx/${note.hash}`} target="_blank" rel="noopener noreferrer">
+                    {g.viewTx} ↗
+                  </a>
+                )}
+              </p>
+            )}
+          </div>
         </section>
       </div>
     </>

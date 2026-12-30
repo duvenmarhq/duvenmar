@@ -5,8 +5,8 @@ import { config } from "./config.mjs";
 import { TIERS, chat, maxCallUsd, priceOf } from "./models.mjs";
 import { toolDefs, runTool } from "./tools/index.mjs";
 import { searchEnabled, searchUsd } from "./tools/search.mjs";
-import { addRecord, slotOf } from "./records.mjs";
-import { hold, release, releaseTask, paidMicro, balanceOf, hourRoom } from "./ledger.mjs";
+import { addRecord } from "./records.mjs";
+import { hold, release, releaseTask, paidMicro, balanceOf } from "./ledger.mjs";
 
 export const bus = new EventEmitter();
 bus.setMaxListeners(1000);
@@ -20,6 +20,12 @@ Rules:
 - If asked about Duvenmar's own token, politely decline.
 - Answer in the user's language, in plain text (no HTML). End with a "Sources:" list of URLs or chain addresses you used.
 - Be concise. Say when something could not be checked.`;
+
+/** High guess for holds: about 3 characters a token in Latin text, up to 1.5 tokens a character in Chinese, Japanese or Korean. */
+export function estimateTokens(text) {
+  const wide = (text.match(/[^\x00-\x7f]/g) || []).length;
+  return Math.ceil((text.length - wide) / 3 + wide * 1.5);
+}
 
 function emit(taskId, type, data) {
   const seq = (db.prepare("SELECT COALESCE(MAX(seq),0) m FROM events WHERE task_id = ?").get(taskId).m || 0) + 1;
@@ -91,13 +97,14 @@ async function run(id) {
         messages.push({ role: "user", content: "Step limit reached. Answer now with what you have." });
       }
       // Hold the worst case of the next model call; stop and ask when it would cross the cap.
-      const promptTokens = Math.ceil(JSON.stringify(messages).length / 3);
+      const promptTokens = estimateTokens(JSON.stringify(messages) + JSON.stringify(defs));
       const maxMicro = paidMicro(await maxCallUsd(tier, promptTokens));
       if (spent + maxMicro > t.cap_micro) return finish("paused_cap", { need: spent + maxMicro });
       let holdId = null;
-      if (account && hourRoom(account, slotOf(Date.now())) < maxMicro) return finish("paused_hour", { need: maxMicro });
       if (account) {
-        holdId = await hold(account, id, maxMicro);
+        const h = await hold(account, id, maxMicro);
+        if (h.blocked === "hour") return finish("paused_hour", { need: maxMicro });
+        holdId = h.id;
         if (!holdId) return finish("paused_balance", { need: maxMicro, balance: (await balanceOf(account)).spendable });
       }
       emit(id, "step", { n: steps + 1, kind: tier.name, name: "model", state: "running" });
@@ -138,8 +145,11 @@ async function run(id) {
         if (c.function.name === "web_search") {
           const maxTool = paidMicro(searchUsd() * 2);
           if (spent + maxTool > t.cap_micro) blocked = "task_cap_reached";
-          else if (account && hourRoom(account, slotOf(Date.now())) < maxTool) blocked = "hour_cap_reached";
-          else if (account && !(toolHold = await hold(account, id, maxTool))) blocked = "balance_too_low";
+          else if (account) {
+            const h = await hold(account, id, maxTool);
+            toolHold = h.id;
+            if (h.blocked) blocked = h.blocked === "hour" ? "hour_cap_reached" : "balance_too_low";
+          }
         }
         const out = blocked
           ? { result: { error: blocked }, usd: 0 }

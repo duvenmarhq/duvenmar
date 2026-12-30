@@ -86,7 +86,7 @@ export async function runTool(name, args, ctx) {
   }
   if (name === "web_read") {
     try {
-      const p = await fetchPage(String(args.url || ""));
+      const p = await fetchPage(String(args.url || ""), { signal: ctx.signal });
       return { result: p, usd: 0, source: p.url };
     } catch (e) {
       return { result: { error: e.message }, usd: 0 };

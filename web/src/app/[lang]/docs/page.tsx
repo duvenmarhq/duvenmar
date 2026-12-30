@@ -44,7 +44,7 @@ export default async function Docs({ params }: PageProps<"/[lang]/docs">) {
             <h2>Quickstart</h2>
             <ol>
               <li>Connect a wallet on Robinhood Chain (4663) and sign in. Your account is your wallet; there is no email and no card.</li>
-              <li>Deposit USDG into the Vault, or pay with ETH and let the app swap it first.</li>
+              <li>Deposit USDG into the Vault on the Balance page. You need a little ETH for gas.</li>
               <li>Write a task, pick a tier, set a cost cap (default $0.25) and run it.</li>
               <li>Watch each step: the tool or tier used, tokens, the provider&apos;s price and the price you pay.</li>
             </ol>

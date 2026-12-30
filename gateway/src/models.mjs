@@ -43,7 +43,7 @@ export async function chat(tier, messages, tools, signal) {
   if (config.modelMode === "mock") return mockChat(tier, messages, tools);
   const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
-    signal,
+    signal: AbortSignal.any([signal, AbortSignal.timeout(180_000)]),
     headers: {
       authorization: `Bearer ${config.openrouterKey}`,
       "content-type": "application/json",

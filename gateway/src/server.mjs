@@ -145,10 +145,14 @@ const routes = [
   ["POST", /^\/api\/files$/, async (req, res, m, url) => {
     const a = requireSession(req);
     rateLimit("file:" + a, 10);
+    rateLimit("fileip:" + ipKey(req), 10);
     const name = String(url.searchParams.get("name") || "file").slice(0, 120);
     const mime = String(req.headers["content-type"] || "");
     if (!/^(text\/(plain|markdown|csv)|application\/json)/.test(mime)) throw new HttpError(415, "file_type");
     const buf = await readBody(req, config.maxFileBytes);
+    const used = db.prepare("SELECT COALESCE(SUM(bytes),0) total, COALESCE(SUM(CASE WHEN account = ? THEN bytes END),0) mine FROM files WHERE expires > ?").get(a, Date.now());
+    if (used.mine + buf.length > config.maxAccountFileBytes) throw new HttpError(413, "file_quota");
+    if (used.total + buf.length > config.maxAllFileBytes) throw new HttpError(503, "storage_full");
     const text = buf.toString("utf8").replace(/\u0000/g, "");
     const id = randomUUID();
     db.prepare("INSERT INTO files (id, account, name, mime, bytes, text, created, expires) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").run(
@@ -177,8 +181,12 @@ const routes = [
   }],
 ];
 
+const streams = new Map(); // ip key -> open live streams
 async function sse(req, res, id) {
   const t = ownTask(req, id);
+  const ip = ipKey(req);
+  if ((streams.get(ip) || 0) >= 20) throw new HttpError(429, "too_many_streams");
+  streams.set(ip, (streams.get(ip) || 0) + 1);
   res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store, no-transform", connection: "keep-alive", "x-accel-buffering": "no" });
   const after = Number(req.headers["last-event-id"]) || 0;
   const write = (e) => res.write(`id: ${e.seq}\nevent: ${e.type}\ndata: ${JSON.stringify(e.data)}\n\n`);
@@ -189,6 +197,8 @@ async function sse(req, res, id) {
   req.on("close", () => {
     bus.off(t.id, on);
     clearInterval(ping);
+    if (streams.get(ip) > 1) streams.set(ip, streams.get(ip) - 1);
+    else streams.delete(ip);
   });
 }
 
