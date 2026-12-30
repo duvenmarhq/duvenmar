@@ -9,8 +9,10 @@ export type Report = {
   date: string;
   answer: string;
   sources: string[];
+  /** Search results the answer names but the agent did not open. */
+  found?: string[];
   spent: number;
-  steps: { n: number; kind: string; name: string; tokens: number; provider: number; paid: number; slot: number; leaf: string; proof: string[] | null }[];
+  steps: { n: number; kind: string; name: string; tokens: number; provider: number; paid: number; slot: number; leaf: string; proof: string[] | null; host?: string | null; failed?: boolean }[];
   hours: { slot: number; root: string | null; status: string; tx: string | null }[];
 };
 

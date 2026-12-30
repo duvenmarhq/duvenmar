@@ -542,7 +542,8 @@
       "pending": "Added when the hour closes",
       "tx": "Settlement transaction",
       "json": "Open the JSON",
-      "cta": "Run your own task"
+      "cta": "Run your own task",
+      "unopened": "could not be opened"
     }
   },
   "app": {
@@ -654,7 +655,10 @@
         "stop": "Stop sharing",
         "failed": "That did not work. Try again.",
         "removed": "This report was removed by Duvenmar and cannot be shared again."
-      }
+      },
+      "srcRead": "Read",
+      "srcFound": "Search result only",
+      "srcCited": "Not opened"
     },
     "bal": {
       "title": "Balance",

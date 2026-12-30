@@ -542,7 +542,8 @@
       "pending": "该小时结束后添加",
       "tx": "结算交易",
       "json": "打开 JSON",
-      "cta": "运行你自己的任务"
+      "cta": "运行你自己的任务",
+      "unopened": "无法打开"
     }
   },
   "app": {
@@ -654,7 +655,10 @@
         "stop": "停止分享",
         "failed": "操作失败，请重试。",
         "removed": "该报告已被 Duvenmar 移除，无法再次分享。"
-      }
+      },
+      "srcRead": "已阅读",
+      "srcFound": "仅搜索结果",
+      "srcCited": "未打开"
     },
     "bal": {
       "title": "余额",

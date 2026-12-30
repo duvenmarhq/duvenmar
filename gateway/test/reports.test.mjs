@@ -115,3 +115,22 @@ test("a removed report stays down and cannot be shared again", async () => {
   assert.equal((await call("/api/tasks/task-d/share", { post: true, cookie: me.cookie })).status, 403);
   assert.equal((await call("/api/reports/not-an-id")).status, 404);
 });
+
+test("a report says which page failed and which cited links were search results, without other tool input", async () => {
+  const me = await signIn();
+  seed("task-src", me.address);
+  const found = "https://news.example/a";
+  const answer = `Yes.\n\nSources:\nhttps://docs.example/usdg\n${found} (snippet)\nhttps://made-up.example/x`;
+  const state = { fileIds: [], messages: [{ role: "tool", content: `<tool_output untrusted="true" kind="search-ended">\n${JSON.stringify({ urls: [found, "https://unused.example/b"] })}\n</tool_output>` }] };
+  db.prepare("UPDATE tasks SET answer = ?, state = ? WHERE id = 'task-src'").run(answer, JSON.stringify(state));
+  addRecord({ taskId: "task-src", account: me.address, kind: "Tool", name: "web_read" });
+  const ev = db.prepare("INSERT INTO events (task_id, seq, type, data, ts) VALUES ('task-src', ?, 'step', ?, 0)");
+  ev.run(1, JSON.stringify({ n: 2, name: "read_file", state: "running", args: { id: "secret-file" } }));
+  ev.run(2, JSON.stringify({ n: 3, name: "web_read", state: "running", args: { url: "https://blocked.example/path?token=secret" } }));
+  ev.run(3, JSON.stringify({ n: 3, name: "web_read", state: "done", error: "http_403" }));
+  const { share } = (await call("/api/tasks/task-src/share", { post: true, cookie: me.cookie })).body;
+  const { body } = await call(`/api/reports/${share}`);
+  assert.deepEqual(body.found, [found]);
+  assert.deepEqual(body.steps.map((s) => [s.host, s.failed]), [[null, false], [null, false], ["blocked.example", true]]);
+  assert.doesNotMatch(JSON.stringify(body), /secret|unused\.example/);
+});

@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { useDefaults } from "@/lib/defaults";
 import { gw, GwError, usd as fmtMicro, type StepEv, type TaskView } from "@/lib/gateway";
+import { splitAnswer } from "@/lib/answer";
 import { useSession } from "@/lib/wallet/Session";
 import { useWallet } from "@/lib/wallet/WalletProvider";
 import u from "./ui.module.css";
@@ -14,7 +15,7 @@ import { HourStrip } from "./HourStrip";
 import { ShareReport } from "./ShareReport";
 
 type Row = { n: number; kind: string; name: string; tokens: number; provider: number; paid: number; state: "running" | "done" | "wait"; error?: string | null };
-type View = { tag: "example" | "live"; id?: string; task: string; tier: string; rows: Row[]; status: string; answer: string | null; sources: string[]; plan: string[] };
+type View = { tag: "example" | "live"; id?: string; task: string; tier: string; rows: Row[]; status: string; answer: string | null; sources: string[]; found?: string[]; plan: string[] };
 
 /* Worked example about Duvenmar itself, so every statement in it is true. Prices are illustrative. */
 const EX_PLAN = ["Read the Duvenmar docs on records and settlement", "Check the Vault status on Robinhood Chain", "Write a short answer with sources"];
@@ -87,6 +88,8 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
   const exampleRows = EX_ROWS.map((r, i) => ({ ...r, state: (i < exN ? "done" : i === exN && view?.status === "running" ? "running" : "wait") as Row["state"] }));
   const rows = view?.tag === "live" ? view.rows : exampleRows;
   const total = rows.filter((r) => r.state === "done").reduce((s, r) => s + r.paid, 0) / 1e6;
+  const shown = view?.answer ? (view.tag === "live" ? splitAnswer(view.answer, view.task, view.sources, view.found) : { body: view.answer, sources: [] }) : null;
+  const srcLabel = { read: g.srcRead, found: g.srcFound, cited: g.srcCited };
   const pct = capN ? Math.min(100, (total / capN) * 100) : 0;
 
   const follow = (id: string, text: string, tierName: string) => {
@@ -106,8 +109,8 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
       });
     });
     src.addEventListener("status", (e) => {
-      const d = JSON.parse((e as MessageEvent).data) as { status: string; answer?: string; sources?: string[] };
-      setView((v) => (v && v.id === id ? { ...v, status: d.status, answer: d.answer ?? v.answer, sources: d.sources ?? v.sources } : v));
+      const d = JSON.parse((e as MessageEvent).data) as { status: string; answer?: string; sources?: string[]; found?: string[] };
+      setView((v) => (v && v.id === id ? { ...v, status: d.status, answer: d.answer ?? v.answer, sources: d.sources ?? v.sources, found: d.found ?? v.found } : v));
       if (!["queued", "running"].includes(d.status)) {
         src.close();
         ss.refresh();
@@ -306,11 +309,11 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
                   </button>
                 </div>
               )}
-              {view.answer && (
+              {shown && (
                 <div className={a.block}>
                   <p className={u.label}>{g.answer}</p>
                   <p className={a.answer} lang={view.tag === "example" ? "en" : undefined}>
-                    {view.answer}
+                    {shown.body}
                   </p>
                   <p className={u.label} style={{ marginTop: 18 }}>
                     {g.sources}
@@ -329,14 +332,16 @@ export function Agent({ lang, t }: { lang: Locale; t: Dictionary["app"] }) {
                         </li>
                       </>
                     ) : (
-                      view.sources.map((s) => (
-                        <li key={s}>
-                          {/^https?:\/\//.test(s) ? (
-                            <a href={s} target="_blank" rel="noopener noreferrer nofollow ugc">
-                              {s.replace(/^https?:\/\//, "").slice(0, 60)} ↗
+                      shown.sources.map(({ url, state }) => (
+                        <li key={url}>
+                          {state !== "cited" && /^https?:\/\//.test(url) ? (
+                            <a href={url} title={url} target="_blank" rel="noopener noreferrer nofollow ugc">
+                              {url.replace(/^https?:\/\//, "").slice(0, 60)} · {srcLabel[state]} ↗
                             </a>
                           ) : (
-                            <span>{s}</span>
+                            <span>
+                              {url.replace(/^https?:\/\//, "")} · {srcLabel[state]}
+                            </span>
                           )}
                         </li>
                       ))

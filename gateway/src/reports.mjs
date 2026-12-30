@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { db } from "./db.mjs";
 import { TIERS } from "./models.mjs";
 import { proofFor } from "./records.mjs";
+import { citedResults } from "./agent.mjs";
 import { HttpError } from "./http.mjs";
 
 /**
@@ -28,15 +29,29 @@ export const unshareTask = (taskId) => db.prepare("DELETE FROM reports WHERE tas
 /** Operator takedown: node src/takedown.mjs <report id>. The owner cannot share that task again. */
 export const removeReport = (id) => db.prepare("UPDATE reports SET removed = 1 WHERE id = ?").run(id).changes;
 
+/** Per step: did the tool fail, and which site did a page read go to. Only the host leaves here, never other tool input. */
+function stepNotes(taskId) {
+  const notes = new Map();
+  for (const e of db.prepare("SELECT data FROM events WHERE task_id = ? AND type = 'step' ORDER BY seq").all(taskId)) {
+    const d = JSON.parse(e.data);
+    const n = notes.get(d.n) || { host: null, failed: false };
+    if (d.name === "web_read" && typeof d.args?.url === "string") n.host = URL.parse(d.args.url)?.hostname || null;
+    if (d.state === "done") n.failed = !!d.error;
+    notes.set(d.n, n);
+  }
+  return notes;
+}
+
 export function reportPublic(id) {
   const t = db.prepare("SELECT t.* FROM reports r JOIN tasks t ON t.id = r.task_id WHERE r.id = ? AND r.removed = 0 AND t.status = 'done'").get(id);
   if (!t) return null;
   const hours = new Map();
+  const notes = stepNotes(t.id);
   const steps = db.prepare("SELECT id FROM records WHERE task_id = ? ORDER BY seq").all(t.id).map(({ id: rid }, i) => {
     const p = proofFor(rid);
     const { kind, name, tokensIn, tokensOut, providerCost, paid } = p.record;
     if (!hours.has(p.slot)) hours.set(p.slot, { slot: p.slot, root: p.root, status: p.status, tx: p.tx });
-    return { n: i + 1, kind, name, tokens: tokensIn + tokensOut, provider: Number(providerCost), paid: Number(paid), slot: p.slot, leaf: p.leaf, proof: p.proof };
+    return { n: i + 1, kind, name, tokens: tokensIn + tokensOut, provider: Number(providerCost), paid: Number(paid), slot: p.slot, leaf: p.leaf, proof: p.proof, host: null, failed: false, ...notes.get(i + 1) };
   });
   return {
     id,
@@ -46,6 +61,7 @@ export function reportPublic(id) {
     answer: t.answer,
     // Attached file names stay private; only web pages and chain addresses are listed.
     sources: JSON.parse(t.sources || "[]").filter((s) => /^https?:\/\//.test(s)),
+    found: citedResults(JSON.parse(t.state || "{}").messages, t.answer || ""),
     spent: t.spent_micro,
     steps,
     hours: [...hours.values()],
